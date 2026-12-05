@@ -163,3 +163,17 @@ def test_alignment_helpers_do_not_eagerly_import_model_frameworks():
             "import stemlab.analysis.evidence.alignment_models; "
             "assert not any(m in sys.modules for m in ('torch','lightning','transformers'))")
     subprocess.run([sys.executable, "-I", "-c", code, str(source)], check=True, timeout=30)
+
+
+def test_evidence_worker_log_handles_upstream_unicode_on_windows(tmp_path,monkeypatch):
+    from stemlab.analysis.evidence import runner
+
+    captured = {}
+    def start(command, **kwargs):
+        captured["command"] = command
+        (tmp_path/"backend.json").write_text('{"files": []}',encoding="utf-8")
+        return SimpleNamespace(returncode=0,poll=lambda:0)
+    monkeypatch.setattr(runner.subprocess,"Popen",start)
+    runner._invoke({"model":"parakeet_ctc"},tmp_path,EvidenceConfig(models=("parakeet_ctc",)))
+    command = captured["command"]
+    assert command[1:4] == ["-I","-X","utf8"]

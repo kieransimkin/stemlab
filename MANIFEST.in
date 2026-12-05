@@ -18,6 +18,7 @@ include docs/midi.md
 include scripts/smoke_midi.py
 include docs/cue-alignment.md
 include docs/evidence-models.md
+include docs/known-text-aligners.md docs/known-text-alignment-flow.svg
 include scripts/benchmark_evidence_corpus.py
 
 recursive-include docs/branding *.svg *.png *.md

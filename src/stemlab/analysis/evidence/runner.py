@@ -64,7 +64,8 @@ def _terminate(proc: subprocess.Popen) -> None:
 def _invoke(request: dict, folder: Path, config: EvidenceConfig) -> dict:
     write_json(folder / "request.json", request)
     python = config.backend_pythons.get(request["model"], sys.executable)
-    command = [str(Path(python).expanduser().resolve()), "-I", str(Path(__file__).with_name("worker.py")),
+    command = [str(Path(python).expanduser().resolve()), "-I", "-X", "utf8",
+               str(Path(__file__).with_name("worker.py")),
                "--request", str(folder / "request.json")]
     started = time.monotonic()
     log_path = folder / "backend.log"

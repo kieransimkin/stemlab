@@ -109,3 +109,31 @@ for reviewed observations; map crops to the master explicitly and preserve
 weakness/crop flags. Disagreement measures model spread. It does not identify a
 winner without independent listening annotations. Keep artist-approved LRCs and
 word tracks read-only until review.
+
+## Share trusted worker bindings with CLI, Python and MCP
+
+An operator can set `STEMLAB_PROJECT_BACKENDS` to an absolute local JSON inventory
+with schema `stemlab.local-backend-inventory.v1` and an `evidence` object:
+
+```json
+{
+  "schema": "stemlab.local-backend-inventory.v1",
+  "evidence": {
+    "parakeet_ctc": {
+      "python": "/project/models/parakeet-worker/bin/python",
+      "model_path": "/project/models/parakeet-snapshot",
+      "dependency_status": "import_and_closure_verified"
+    }
+  }
+}
+```
+
+Set this in the **trusted host environment before starting the server**.
+`EvidenceConfig` fills missing bindings for selected models on every new request,
+so the CLI, Python API and MCP evidence job use the same operator-provisioned
+worker. Explicit CLI/API mappings win. No model, device or download is enabled
+by the inventory. Unavailable workers fail explicitly. Inventory and checkpoint
+paths must exist; keep this configuration and its executable paths private.
+MCP clients still cannot supply arbitrary backend executables, model paths or
+an inventory path. An already running service needs its ordinary controlled
+restart before it can inherit a changed host environment.

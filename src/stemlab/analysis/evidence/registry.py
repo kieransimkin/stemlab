@@ -140,9 +140,13 @@ class EvidenceConfig:
     prompt: str | None = None
 
     def __post_init__(self) -> None:
+        from .inventory import worker_defaults
+
         unknown = [model for model in self.models if model not in EVIDENCE_MODELS]
         if unknown:
             raise ValueError("Unknown evidence model(s): " + ", ".join(unknown))
+        self.backend_pythons, self.model_paths = worker_defaults(
+            self.models, self.backend_pythons, self.model_paths)
         if self.target not in {"auto", "master", "vocals", "stems"}:
             raise ValueError("Evidence target must be auto, master, vocals or stems")
         if not self.timeout_seconds > 0:

@@ -23,7 +23,7 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: python -m pip install -e ".[dev,server,evidence]"
-      - name: Registry, routing, CLI and Codex integration tests
-        run: python -m pytest tests/test_evidence_models.py
-      - run: ruff check src/stemlab/analysis/evidence src/stemlab/cli.py src/stemlab/pipeline.py src/stemlab/codex tests/test_evidence_models.py scripts/benchmark_evidence_corpus.py
+      - name: Registry, routing, CTC alignment and host-configured Codex integration tests
+        run: python -m pytest tests/test_evidence_models.py tests/test_lyric_ctc.py tests/test_lyric_alignment_models.py tests/test_host_evidence_inventory.py
+      - run: ruff check src/stemlab/analysis/evidence src/stemlab/cli.py src/stemlab/pipeline.py src/stemlab/codex tests/test_evidence_models.py tests/test_lyric_alignment_models.py tests/test_host_evidence_inventory.py scripts/benchmark_evidence_corpus.py
       - run: python -m compileall -q src tests scripts
