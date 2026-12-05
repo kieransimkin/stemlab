@@ -39,6 +39,23 @@ reconciliation. It proposes starts and clears alongside the observed word
 edges. Add `--reference-lrc` to compare against authored display timing for the
 same recording. An optional short gap hold extends the display alone. See the
 [command and worked example](docs/lyric-boundaries.md#draft-and-score-line-display-timing).
+For a line that should be readable before singing begins, explicitly use
+`--no-pickup-adjustment --lead-in-seconds 0.25`. This advances line visibility
+without moving word highlights; it cannot repair a wrongly aligned word onset.
+
+Before using a separate karaoke word track, run
+`stemlab lyric-word-check word-timings.json --output word-quality.json --frame-rate 60`.
+The check preserves missing canonical words and holds a truncated, invalid,
+overlapping or frame-invisible track with exit code 2. A successful line LRC or
+a high recognition score does not establish complete word highlighting.
+Line exports also hold when the first word has no observed anchor, or observed
+words have invalid or overlapping intervals. Explicit saved first-word recovery
+evidence remains supported. [Coverage checks and synthetic example](docs/lyric-word-quality.md).
+
+For a reviewed spelling variant, `reconcile(..., spelling_aliases={"grey": ["gray"]})`
+can retain the actual single-word observation and its clock while preserving
+canonical wording. The match remains flagged for review; aliases never split a
+merged timestamp or override an occurrence window.
 
 ## Canonical song example — Star Lights Glow (Mystery Liquid Kick)
 

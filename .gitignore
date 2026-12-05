@@ -37,3 +37,4 @@ stemlab-codex-results/
 # Local test scratch is never source or release evidence.
 .pytest_cache/
 .test-tmp/
+/.task-temp/

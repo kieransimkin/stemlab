@@ -134,6 +134,13 @@ observation, every crop check, the chosen edges, and unsupported words. Run
 `stemlab lyric-display ensemble.json --output display-review.json` to propose
 the line visibility from those word edges.
 
+Each observation can also supply a `review_reasons` list, for example
+`["weak_letter_evidence", "touches_search_edge"]`. The adapter preserves these
+flags alongside crop diagnostics. Flagged observations remain available for
+review but do not establish corroboration or strong complete-interval support.
+Run [the complete-word check](lyric-word-quality.md) before using a separate
+highlight track.
+
 ## Draft and score line display timing
 
 Run `stemlab lyric-display` on an ensemble draft or the `word-timings.json`

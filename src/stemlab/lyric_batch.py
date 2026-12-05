@@ -30,6 +30,14 @@ def candidate_lines(alignment: dict) -> list[dict]:
                 "start": valid[0]["start"] if valid and valid[0] is words[0] else None,
                 "end": max((w["end"] for w in valid), default=None),
                 "canonical_word_count": len(words),
+                "invalid_word_count": sum(
+                    w.get("start") is not None and w.get("end") is not None and w not in valid
+                    for w in words
+                ),
+                "overlapping_or_backward_words": any(
+                    following["start"] < previous["end"]
+                    for previous, following in zip(valid, valid[1:])
+                ),
                 "timing_source": "observed_asr",
             }
         )
@@ -120,6 +128,7 @@ def main():
                 "audio": r["audio_path"],
                 "quality": r["quality"],
                 "match_ratio": r["alignment"]["match_ratio"],
+                "word_quality": r["alignment"]["word_quality"],
             }
             for r in results
         ],

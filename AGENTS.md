@@ -7,6 +7,7 @@
 - Keep acoustic known-text alignment, free recognition, canonical spelling, independent vocal parts and artist approval separate. A single chronological fusion or phrase-loop boundary fix does not resolve simultaneous voices.
 - Retain original observations and part assignments. No global match score, forced text coverage or shared duplicate observation overrides a failed section or establishes independent performances.
 - Treat artist LRC starts and clears as display references. Use `stemlab lyric-display` to score a draft against the same recording, keeping the reference read-only and word edges intact. Measure acoustic word error only against listening-verified word annotations.
+- When line appearance feels late, audition an explicit display lead separately from acoustic onset corrections. Preserve word edges, original drafts and artist feedback; word completeness is not timing approval.
 - Use `stemlab lyric-ensemble` for source-bound saved observations. Keep crops and repeated views of a model in one family, and compare disputed edges with extra real context before using them as corroboration.
 
 - Read README.md, docs/, plugins/stemlab/skills/ and the CLI help before selecting an analysis route. Check analysis, timing, evidence, MIDI, loop and agent integrations.
@@ -25,8 +26,8 @@
 
 ## Released viewers and coordinated CI/CD
 
-- The current source snapshot consumes React Timeline Sequence 0.8.0 and DanceRudiments
-  0.3.0. Preserve real HTTP audio, beat-control and MIDI-lane verification when
+- The current source snapshot consumes React Timeline Sequence 0.8.1 and DanceRudiments
+  0.4.11. Preserve real HTTP audio, beat-control and MIDI-lane verification when
   synchronizing newer releases; do not enable unrelated opt-in UI implicitly.
 - Read [docs/released-viewers.md](docs/released-viewers.md) before changing dependency, build or release behaviour. The sibling layout is `DanceRudiments/`, `react-timeline-sequence/`, and `stemlab/` under one parent.
 - When the companion tools changed, release React Timeline Sequence and then DanceRudiments before synchronizing and releasing StemLab. For a StemLab-only release, use the coordinator's `-ReusePublishedCompanions` option to verify the existing stable tags and registries before rebuilding. A merge or tag alone is not a verified release.

@@ -69,6 +69,25 @@ def repair_spectrograms(
     )
 
 
+@app.command("lyric-word-check")
+def lyric_word_check_command(
+    alignment: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Complete canonical-word reconciliation JSON")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New word coverage and presentation report")],
+    frame_rate: Annotated[float, typer.Option(min=0.001, max=1000, help="Intended presentation frame rate")] = 60,
+):
+    """Hold incomplete or frame-invisible word tracks before karaoke rendering."""
+    from .lyric_word_quality import write_word_quality_report
+
+    try:
+        report = write_word_quality_report(alignment, output, frame_rate=frame_rate)
+    except (KeyError, OSError, TypeError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    console.print(f"Word timing: {report['timed_words']}/{report['canonical_words']} observed; "
+                  f"highlight export {'eligible' if report['highlight_export_eligible'] else 'held'}")
+    if not report["highlight_export_eligible"]:
+        raise typer.Exit(2)
+
+
 @app.command("lyric-display")
 def lyric_display_command(
     alignment: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Word reconciliation or lyric ensemble draft JSON")],
@@ -76,6 +95,7 @@ def lyric_display_command(
     reference_lrc: Annotated[Path | None, typer.Option(exists=True, dir_okay=False, help="Same-recording artist LRC to score as a display reference")] = None,
     pickup_adjustment: Annotated[bool, typer.Option(help="Adjust display starts for unusually long first-word spans")] = True,
     hold_until_next_within: Annotated[float, typer.Option(min=0, max=10, help="Optional display hold through gaps up to this many seconds")] = 0,
+    lead_in_seconds: Annotated[float, typer.Option(min=0, max=10, help="Show each line this long before its proposed start; preserve acoustic word edges")] = 0,
 ):
     """Propose lyric display starts and clears from retained word evidence."""
     from .lyric_display import DisplayPolicy, write_display_report
@@ -84,6 +104,7 @@ def lyric_display_command(
         policy = DisplayPolicy(
             pickup_fraction=DisplayPolicy().pickup_fraction if pickup_adjustment else 0,
             hold_until_next_within=hold_until_next_within,
+            lead_in_seconds=lead_in_seconds,
         )
         report = write_display_report(alignment, output, reference_lrc=reference_lrc, policy=policy)
     except (KeyError, OSError, TypeError, ValueError) as exc:

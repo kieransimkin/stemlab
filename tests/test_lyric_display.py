@@ -35,6 +35,30 @@ def test_display_shift_does_not_pass_next_anchored_occurrence():
     assert proposed[0]["last_word_end"] == 13
 
 
+def test_explicit_display_lead_in_preserves_word_edges_and_clips_previous_clear():
+    lines = [
+        {"first_word_start": .1, "first_word_end": .3, "last_word_end": 2.1},
+        {"first_word_start": 2.2, "first_word_end": 2.5, "last_word_end": 3.5},
+        {},
+    ]
+    before = deepcopy(lines)
+    result = propose_display(lines, 5, policy=DisplayPolicy(pickup_fraction=0, lead_in_seconds=.25))
+    assert lines == before
+    assert result[0]["display_start"] == 0
+    assert result[0]["display_clear"] == pytest.approx(1.95)
+    assert result[0]["last_word_end"] == 2.1
+    assert result[1]["display_start"] == pytest.approx(1.95)
+    assert result[1]["first_word_start"] == 2.2
+    assert result[1]["display_start_method"] == "display_lead_in"
+    assert result[2]["display_start"] is None
+
+
+@pytest.mark.parametrize("lead", [-.1, float("nan"), float("inf"), 10.01])
+def test_invalid_display_lead_is_rejected(lead):
+    with pytest.raises(ValueError):
+        DisplayPolicy(lead_in_seconds=lead)
+
+
 def test_unknown_line_does_not_inherit_times_and_following_long_gap_does_not_hold():
     proposed = propose_display([
         {"first_word_start": 1, "first_word_end": 1.4, "last_word_end": 2},

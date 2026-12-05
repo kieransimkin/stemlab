@@ -24,7 +24,7 @@ def normal(word):
     return value.casefold().replace('’', "'")
 
 
-def reconcile(text, observed, duration, *, line_windows=None):
+def reconcile(text, observed, duration, *, line_windows=None, spelling_aliases=None):
     """Match single-word observations, optionally bounded by occurrence.
 
     Windows map one-based physical lyric line numbers to source seconds. An
@@ -33,6 +33,15 @@ def reconcile(text, observed, duration, *, line_windows=None):
     """
     canonical = [(line, m.group()) for line, value in enumerate(text.splitlines(), 1)
                  for m in TOKEN.finditer(value)]
+    aliases = {}
+    if spelling_aliases is not None and not isinstance(spelling_aliases, dict):
+        raise ValueError("Reviewed spelling aliases must be a mapping")
+    for word, variants in (spelling_aliases or {}).items():
+        if (not isinstance(word, str) or len(TOKEN.findall(word)) != 1
+                or not isinstance(variants, (list, tuple)) or not variants or len(variants) > 32
+                or any(not isinstance(v, str) or len(TOKEN.findall(v)) != 1 for v in variants)):
+            raise ValueError("Reviewed spelling aliases must map one canonical word to single-word observations")
+        aliases[normal(word)] = {normal(v) for v in variants}
     windows = {} if line_windows is None else line_windows
     if not isinstance(windows, dict):
         raise ValueError("Line windows must map lyric line numbers to source-second pairs")
@@ -58,6 +67,8 @@ def reconcile(text, observed, duration, *, line_windows=None):
     def similarity(x, y):
         if x == y:
             return 2.0
+        if y in aliases.get(x, ()):
+            return 1.9
         ratio = SequenceMatcher(None, x, y).ratio()
         return 0.6 if min(len(x), len(y)) >= 4 and ratio >= .86 else -2.1
 
@@ -95,9 +106,12 @@ def reconcile(text, observed, duration, *, line_windows=None):
         reasons = []
         kind = 'unmatched'
         if source:
-            kind = 'exact' if a[idx] == b[mapping[idx]] else 'fuzzy'
+            kind = ('exact' if a[idx] == b[mapping[idx]] else
+                    'reviewed_spelling_variant' if b[mapping[idx]] in aliases.get(a[idx], ()) else 'fuzzy')
             if kind == 'fuzzy':
                 reasons.append('fuzzy_text_match')
+            if kind == 'reviewed_spelling_variant':
+                reasons.append('observed_spelling_variant')
             if not (0 <= start < end <= duration):
                 reasons.append('invalid_or_zero_duration')
             if start < previous_end - .001:
@@ -111,17 +125,22 @@ def reconcile(text, observed, duration, *, line_windows=None):
             reasons.append('no_observed_word_in_line_window' if line in windows else 'no_observed_word')
         rows.append(dict(index=idx, line=line, word=word, start=start, end=end,
                          observed_index=mapping.get(idx), match=kind,
+                         observed_word=source.get('word', source.get('text')) if source else None,
                          probability=source.get('probability') if source else None,
                          review_reasons=reasons, state='review' if reasons else 'provisional'))
-    return dict(schema='stemlab.canonical-word-reconciliation.v1', canonical_text=text,
+    result = dict(schema='stemlab.canonical-word-reconciliation.v1', canonical_text=text,
                 duration=duration, words=rows, canonical_words=n,
                 matched_words=len(mapping), match_ratio=len(mapping)/max(n, 1),
                 exact_words=sum(r['match']=='exact' for r in rows),
                 review_words=sum(bool(r['review_reasons']) for r in rows),
                 threshold_pass=len(mapping)/max(n, 1) >= .7,
                 **({'line_windows_seconds': windows} if windows else {}),
+                **({'reviewed_spelling_aliases': {k: sorted(v) for k, v in aliases.items()}} if aliases else {}),
                 listening_qa='pending', accepted=False,
                 policy='No interpolation; matched ASR timings remain provisional until listening QA.')
+    from .lyric_word_quality import assess_word_timing
+    result['word_quality'] = assess_word_timing(result)
+    return result
 
 
 def export_alignment(analysis: Path, lyrics: Path, output: Path):

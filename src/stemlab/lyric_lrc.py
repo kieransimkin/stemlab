@@ -11,9 +11,10 @@ from .lyric_quality import assess_lines
 def build_lrc(alignment: dict, *, title: str, artist: str, line_anchors: dict | None = None) -> tuple[str, dict]:
     """Keep every canonical line; flag late anchors and refuse missing lines.
 
-    Word timestamps are evidence, not listening approval. A line with an untimed
-    first word can use its first observed word, explicitly recorded as a late
-    anchor. No time is manufactured for a line without usable observed words.
+    Word timestamps are evidence, not listening approval. A missing first word
+    requires explicit observed recovery evidence; a later word cannot silently
+    supply the start of the whole line. Internal word gaps remain visible in the
+    separate word-quality report even when the line itself has a valid anchor.
     """
     if not alignment.get("threshold_pass"):
         raise ValueError("Canonical word coverage is below the 70% threshold")
@@ -36,6 +37,8 @@ def build_lrc(alignment: dict, *, title: str, artist: str, line_anchors: dict | 
         override = (line_anchors or {}).get(number)
         if not usable and not override:
             raise ValueError(f"Canonical line {number} has no usable observed timing")
+        if not override and usable[0] is not words[0]:
+            raise ValueError(f"Canonical line {number} has no usable first-word anchor; observed recovery required")
         anchor = override or usable[0]
         if not 0 <= float(anchor["start"]) < float(anchor["end"]) <= duration:
             raise ValueError(f"Canonical line {number} has invalid observed recovery timing")
@@ -58,12 +61,19 @@ def build_lrc(alignment: dict, *, title: str, artist: str, line_anchors: dict | 
         output.append(stamp + line)
         quality_rows.append({'text': line, 'start': float(anchor['start']),
                              'end': max([float(anchor['end']), *[float(w['end']) for w in usable]]),
+                             'invalid_word_count': sum(
+                                 w.get('start') is not None and w.get('end') is not None and w not in usable
+                                 for w in words),
+                             'overlapping_or_backward_words': any(
+                                 following['start'] < previous['end']
+                                 for previous, following in zip(usable, usable[1:])),
                              'canonical_word_count': len(words), 'timing_source': 'observed_asr'})
     if not cues:
         raise ValueError("No canonical lyric lines")
     quality = assess_lines(quality_rows, duration)
     if not quality['export_eligible']:
         raise ValueError(f"Line-level timing gates failed: {quality['issues']}")
+    from .lyric_word_quality import assess_word_timing
     report = {"schema": "stemlab.canonical-line-lrc.v1", "line_count": len(cues),
               "canonical_nonempty_lines": sum(bool(line.strip()) for line in text.splitlines()),
               "canonical_word_match_ratio": alignment["match_ratio"],
@@ -72,8 +82,9 @@ def build_lrc(alignment: dict, *, title: str, artist: str, line_anchors: dict | 
               "canonical_text_parity": True, "strictly_increasing": True,
               "duration_seconds": duration, "cues": cues,
               "listening_qa": "pending", "accepted": False, "line_quality": quality,
+              "word_quality": assess_word_timing(alignment),
               "policy": "Observed ASR word anchors only; no interpolation or beat snapping. "
-                        "Late anchors are flagged; listening QA remains required."}
+                        "Missing first-word anchors require observed recovery; listening QA remains required."}
     return "\n".join(output) + "\n", report
 
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">A missing word remains a visible timing hold</title>
+  <desc id="desc">A synthetic twelve-word lyric with eleven observed intervals passes the text-match floor but fails complete karaoke coverage. Word seven remains untimed.</desc>
+  <rect width="960" height="300" rx="18" fill="#121b29"/>
+  <g font-family="sans-serif" fill="#f4f6fa">
+    <text x="36" y="48" font-size="25">Keep the missing word in the review</text>
+    <text x="36" y="84" font-size="18" fill="#c1cad7">Synthetic fixture: 11 observed intervals / 12 canonical words</text>
+    <g font-size="16" text-anchor="middle">
+      <g fill="#45bba6"><rect x="36" y="112" width="64" height="52" rx="6"/><rect x="110" y="112" width="64" height="52" rx="6"/><rect x="184" y="112" width="64" height="52" rx="6"/><rect x="258" y="112" width="64" height="52" rx="6"/><rect x="332" y="112" width="64" height="52" rx="6"/><rect x="406" y="112" width="64" height="52" rx="6"/><rect x="554" y="112" width="64" height="52" rx="6"/><rect x="628" y="112" width="64" height="52" rx="6"/><rect x="702" y="112" width="64" height="52" rx="6"/><rect x="776" y="112" width="64" height="52" rx="6"/><rect x="850" y="112" width="74" height="52" rx="6"/></g>
+      <rect x="480" y="112" width="64" height="52" rx="6" fill="#7a3343" stroke="#ffb2b2" stroke-width="2"/>
+      <g fill="#081721"><text x="68" y="144">one</text><text x="142" y="144">two</text><text x="216" y="144">three</text><text x="290" y="144">four</text><text x="364" y="144">five</text><text x="438" y="144">six</text><text x="586" y="144">eight</text><text x="660" y="144">nine</text><text x="734" y="144">ten</text><text x="808" y="144">eleven</text><text x="887" y="144">twelve</text></g>
+      <text x="512" y="144">seven</text>
+    </g>
+    <text x="36" y="213" font-size="20" fill="#9de3d7">Text recognition floor: passed</text>
+    <text x="36" y="251" font-size="20" fill="#ffb2b2">Complete word highlighting: held — “seven” has no observed interval</text>
+  </g>
+</svg>
