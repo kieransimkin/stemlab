@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.1
+
+- Retain Qwen's raw timestamp predictions beside upstream-repaired word times,
+  flag changed edges (including interpolation), and report unavailable audits
+  explicitly. Preserve the upstream output and keep invalid mappings visible.
+- Preserve supplied acoustic review flags through canonical reconciliation so
+  repaired estimates cannot silently become clean ensemble corroboration.
+- Add a reproducible synthetic audit example and regression coverage without
+  downloading models or exposing artist recordings.
+
 ## 1.15.0
 
 - Add explicit Parakeet CTC and SOFA-SynthGT known-text evidence adapters using

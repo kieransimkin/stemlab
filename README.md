@@ -28,6 +28,12 @@ inference, so a hyphenated pair can receive two actual word observations. Report
 retain the exact original lyric and the model input. Merged or missing backend
 timestamps still fail the strict gate; no interval is split to fill a gap.
 
+Qwen evidence also retains its timestamp predictions before upstream repair.
+Every changed word edge is flagged, including values repaired by interpolation;
+reconciliation preserves those flags. An unavailable audit point is explicit.
+These candidates cannot independently corroborate a clean boundary in the
+ensemble. [Synthetic audit example and limits](docs/evidence-models.md#qwen-timestamp-repair-provenance).
+
 Read [the commands, synthetic demonstration and limits](docs/lyric-line-gates.md).
 
 For merged words or disputed pickups, use [bounded letter alignment and boundary

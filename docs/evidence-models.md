@@ -74,6 +74,42 @@ The pass runs after stems, lyrics and the normal deep analysis inputs exist. Qwe
 - **lv-chordia:** use chord progressions to review loop continuity; do not require identical end/start chord labels as a simplistic acceptance test.
 - **ADTOF:** percussion hits support rhythmic review but never manufacture or replace beats.
 
+### Qwen timestamp repair provenance
+
+The upstream Qwen processor repairs non-monotonic predictions. Its repair can
+repeat a nearby timestamp or interpolate across an anomalous run. StemLab
+observes that processor call on the worker's own instance and retains the
+original predictions beside the unchanged returned word times. It restores
+the processor after success or failure; it does not replace the upstream
+alignment or repair algorithm.
+
+`alignment.json` adds `timestamp_provenance` with raw/repaired millisecond
+arrays and repair counts. Each item includes `raw_start`, `raw_end`,
+`repaired_edges` and `review_reasons`. Changed words carry
+`qwen_upstream_timestamp_repair`. If the upstream API provides no audit point,
+the report says `unavailable` and every returned word carries
+`qwen_timestamp_repair_audit_unavailable`. A mismatched prediction inventory,
+nonfinite value or unexpected output fails visibly.
+
+![Synthetic audit output showing the second word's raw 0.5-second start repaired to 0.8 seconds](screenshots/qwen-timestamp-repair.svg)
+
+*Actual wrapper output on a synthetic repair fixture, not Qwen model inference
+or an artist recording. The word times stay unchanged; the previously hidden
+repair becomes visible.* Reproduce with
+[`examples/qwen-timestamp-provenance/generate.py`](../examples/qwen-timestamp-provenance/generate.py).
+The JSON audit is the useful evidence for this static metadata change; a new
+video of timestamp serialization adds no timing evidence. For listening,
+use the existing [StemEdit audition demonstration](lyric-audition.md).
+
+`word_alignment.reconcile()` retains supplied observation review flags, so
+these reasons survive canonical-word matching. Pass them on when composing
+ensemble observations. Flagged estimates remain visible alternatives but
+cannot corroborate clean edges or supply strong complete-interval support.
+Retain zero-length, out-of-recording and missing words as separate failures.
+Older Qwen reports without this provenance cannot establish whether a returned
+edge was repaired; they remain unaudited comparisons. None of these checks
+establishes sung-word accuracy or artist approval.
+
 ## Downloads and trust
 
 `--allow-model-downloads` removes StemLab's offline environment guard for model workers. It is explicit because model code/checkpoints are third-party executable inputs. FireRed and Heart currently require an explicit local model directory in this integration; Qwen may resolve its model id through its upstream library when downloads are enabled. SongFormer is deliberately bridged through a separately provisioned command rather than cloned by StemLab.

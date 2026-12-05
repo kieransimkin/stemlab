@@ -126,6 +126,11 @@ def reconcile(text, observed, duration, *, line_windows=None, spelling_aliases=N
         reasons = []
         kind = 'unmatched'
         if source:
+            supplied_reasons = source.get('review_reasons', [])
+            if (not isinstance(supplied_reasons, (list, tuple))
+                    or any(not isinstance(reason, str) or not reason for reason in supplied_reasons)):
+                raise ValueError('Observed review reasons must be a list of nonempty strings')
+            reasons.extend(dict.fromkeys(supplied_reasons))
             kind = ('exact' if a[idx] == b[mapping[idx]] else
                     'reviewed_spelling_variant' if b[mapping[idx]] in aliases.get(a[idx], ()) else 'fuzzy')
             if kind == 'fuzzy':

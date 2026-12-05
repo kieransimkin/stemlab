@@ -120,6 +120,7 @@ def run_qwen(request: dict, out: Path) -> dict:
     import torch
     from qwen_asr import Qwen3ForcedAligner
     from ...word_alignment import alignment_input_text
+    from .qwen_timestamps import TimestampRepairAudit, annotate_timestamp_repairs
     model_id = request.get("model_path") or "Qwen/Qwen3-ForcedAligner-0.6B"
     device_name = request.get("device", "auto")
     device_map = "cuda:0" if device_name == "auto" and torch.cuda.is_available() else (
@@ -127,17 +128,20 @@ def run_qwen(request: dict, out: Path) -> dict:
     dtype = torch.bfloat16 if str(device_map).startswith("cuda") else torch.float32
     aligner = Qwen3ForcedAligner.from_pretrained(model_id, dtype=dtype, device_map=device_map)
     model_text = alignment_input_text(request["canonical_text"])
-    results = aligner.align(audio=str(request["source"]), text=model_text,
-                            language=request.get("language", "English"))
+    with TimestampRepairAudit(getattr(aligner, "aligner_processor", None)) as audit:
+        results = aligner.align(audio=str(request["source"]), text=model_text,
+                                language=request.get("language", "English"))
     result = results[0]
     rows = [{"text": item.text, "start": float(item.start_time), "end": float(item.end_time)}
             for item in result.items]
+    timestamp_provenance = annotate_timestamp_repairs(rows, audit)
     payload = {"model": "qwen_forced_aligner", "language": request.get("language", "English"),
-               "canonical_text": request["canonical_text"], "model_input_text": model_text, "items": rows}
+               "canonical_text": request["canonical_text"], "model_input_text": model_text, "items": rows,
+               "timestamp_provenance": timestamp_provenance}
     (out / "alignment.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _write_csv(out / "alignment.csv", rows)
     return {"files": ["alignment.json", "alignment.csv"], "word_count": len(rows),
-            "package_version": _pkg("qwen-asr")}
+            "package_version": _pkg("qwen-asr"), "timestamp_audit": timestamp_provenance["status"]}
 
 
 def run_swift(request: dict, out: Path) -> dict:
