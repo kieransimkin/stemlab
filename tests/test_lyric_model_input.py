@@ -80,4 +80,6 @@ def test_qwen_input_and_raw_observations_remain_auditable(tmp_path, monkeypatch)
     payload = json.loads((tmp_path / "alignment.json").read_text(encoding="utf-8"))
     assert calls[0]["text"] == "Self medicate gently"
     assert payload["canonical_text"] == "Self-medicate gently…"
-    assert payload["items"] == [{"text": "Self", "start": .2, "end": .4}]
+    assert payload["items"] == [{"text": "Self", "start": .2, "end": .4,
+                                 "review_reasons": ["qwen_timestamp_repair_audit_unavailable"]}]
+    assert payload["timestamp_provenance"]["status"] == "unavailable"
