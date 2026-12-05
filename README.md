@@ -1146,6 +1146,10 @@ See **[viewer controls](docs/viewer-controls.md)** and the
 **[released-viewer workflow](docs/released-viewers.md)**. Release both companion
 
 For a StemLab-only release, the coordinator can verify and reuse the current published companions with `-ReusePublishedCompanions`.
+If a path filter omits a required workflow for the preparation commit, execution
+dispatches that workflow after a one-minute registration window and waits for
+its actual result on the same source SHA and ref. Preview never dispatches;
+failed, skipped, missing and older-source builds remain release holds.
 When main already contains the planned version and verified build inputs, the
 coordinator validates and tags that commit through the usual CI checks.
 packages first; StemLab resolves the latest stable official npm/PyPI releases and

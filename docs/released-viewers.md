@@ -64,6 +64,14 @@ publishing; the terminal does not run `npm publish`, upload wheels, or create a
 second GitHub release. A tag or GitHub release alone does not establish registry
 availability. Package/index propagation is checked before proceeding.
 
+Some push workflows have path filters. A metadata-only preparation commit can
+therefore have green source checks while its required standalone build is
+absent. After a one-minute registration window, an executing coordinator
+dispatches only missing required workflows on the planned ref, after checking
+that the ref still names the planned SHA. It waits for the real result with the
+same SHA and ref. A dispatch request alone is not success. Preview never starts
+workflows; failed/skipped runs, missing results and older commits remain holds.
+
 ## Latest stable releases, with an auditable build snapshot
 
 **StemLab always targets the latest stable official viewer releases.** Neither a
