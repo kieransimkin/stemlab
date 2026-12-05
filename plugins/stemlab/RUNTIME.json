@@ -1,8 +1,8 @@
 {
   "distribution": "danceflow-stemlab",
-  "version": "1.14.3",
+  "version": "1.14.4",
   "extra": "codex",
-  "requirement": "danceflow-stemlab[codex]==1.14.3",
+  "requirement": "danceflow-stemlab[codex]==1.14.4",
   "command": "stemlab-codex",
   "args": [
     "serve"
