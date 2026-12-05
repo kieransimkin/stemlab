@@ -8,6 +8,7 @@ build/
 dist/
 *.egg-info/
 *.wav
+!examples/known-text-aligners/synthetic-speech.wav
 *.ckpt
 *.pt
 *.pth

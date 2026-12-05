@@ -266,6 +266,9 @@ _RUNNERS = {
 
 def run_backend(request: dict, out: Path) -> dict:
     slug = request["model"]
+    if slug in {"parakeet_ctc", "sofa_synthgt"}:
+        from .alignment_models import run_parakeet, run_sofa
+        return (run_parakeet if slug == "parakeet_ctc" else run_sofa)(request, out)
     if slug not in _RUNNERS:
         raise ValueError(f"Unknown evidence backend: {slug}")
     return _RUNNERS[slug](request, out)

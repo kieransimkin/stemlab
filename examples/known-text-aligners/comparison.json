@@ -1,0 +1,365 @@
+{
+  "schema": "stemlab.synthetic-alignment-comparison.v1",
+  "canonical_text": "Hello world this is an alignment test",
+  "fixture": "Synthetic Windows SAPI speech; not singing or annotated timing ground truth",
+  "source_sha256": "2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582",
+  "sample_rate": 22050,
+  "source_frames": 99633,
+  "word_count": 7,
+  "tracks": {
+    "parakeet_ctc": [
+      {
+        "word_index": 0,
+        "text": "Hello",
+        "start_frame": 5292,
+        "end_frame": 12348
+      },
+      {
+        "word_index": 1,
+        "text": "world",
+        "start_frame": 14112,
+        "end_frame": 15876
+      },
+      {
+        "word_index": 2,
+        "text": "this",
+        "start_frame": 45864,
+        "end_frame": 47628
+      },
+      {
+        "word_index": 3,
+        "text": "is",
+        "start_frame": 49392,
+        "end_frame": 51156
+      },
+      {
+        "word_index": 4,
+        "text": "an",
+        "start_frame": 54684,
+        "end_frame": 56448
+      },
+      {
+        "word_index": 5,
+        "text": "alignment",
+        "start_frame": 58212,
+        "end_frame": 68796
+      },
+      {
+        "word_index": 6,
+        "text": "test",
+        "start_frame": 72324,
+        "end_frame": 74088
+      }
+    ],
+    "sofa_synthgt": [
+      {
+        "word_index": 0,
+        "text": "Hello",
+        "start_frame": 2113,
+        "end_frame": 11264
+      },
+      {
+        "word_index": 1,
+        "text": "world",
+        "start_frame": 11264,
+        "end_frame": 23231
+      },
+      {
+        "word_index": 2,
+        "text": "this",
+        "start_frame": 44416,
+        "end_frame": 51455
+      },
+      {
+        "word_index": 3,
+        "text": "is",
+        "start_frame": 51455,
+        "end_frame": 59072
+      },
+      {
+        "word_index": 4,
+        "text": "an",
+        "start_frame": 59072,
+        "end_frame": 62080
+      },
+      {
+        "word_index": 5,
+        "text": "alignment",
+        "start_frame": 62080,
+        "end_frame": 71864
+      },
+      {
+        "word_index": 6,
+        "text": "test",
+        "start_frame": 71864,
+        "end_frame": 82944
+      }
+    ],
+    "qwen_forced_aligner": [
+      {
+        "word_index": 0,
+        "text": "Hello",
+        "start_frame": 3528,
+        "end_frame": 10584
+      },
+      {
+        "word_index": 1,
+        "text": "world",
+        "start_frame": 10584,
+        "end_frame": 22932
+      },
+      {
+        "word_index": 2,
+        "text": "this",
+        "start_frame": 45864,
+        "end_frame": 51156
+      },
+      {
+        "word_index": 3,
+        "text": "is",
+        "start_frame": 51156,
+        "end_frame": 54684
+      },
+      {
+        "word_index": 4,
+        "text": "an",
+        "start_frame": 54684,
+        "end_frame": 56448
+      },
+      {
+        "word_index": 5,
+        "text": "alignment",
+        "start_frame": 56448,
+        "end_frame": 70560
+      },
+      {
+        "word_index": 6,
+        "text": "test",
+        "start_frame": 70560,
+        "end_frame": 82908
+      }
+    ],
+    "wav2vec2_ctc": [
+      {
+        "word_index": 0,
+        "text": "Hello",
+        "start_frame": 4024,
+        "end_frame": 9757
+      },
+      {
+        "word_index": 1,
+        "text": "world",
+        "start_frame": 12403,
+        "end_frame": 20341
+      },
+      {
+        "word_index": 2,
+        "text": "this",
+        "start_frame": 46360,
+        "end_frame": 49888
+      },
+      {
+        "word_index": 3,
+        "text": "is",
+        "start_frame": 52534,
+        "end_frame": 53857
+      },
+      {
+        "word_index": 4,
+        "text": "an",
+        "start_frame": 55621,
+        "end_frame": 56503
+      },
+      {
+        "word_index": 5,
+        "text": "alignment",
+        "start_frame": 57826,
+        "end_frame": 68851
+      },
+      {
+        "word_index": 6,
+        "text": "test",
+        "start_frame": 71497,
+        "end_frame": 79435
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "models": [
+        "parakeet_ctc",
+        "sofa_synthgt"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 118.26368642695174,
+      "release_mean_absolute_disagreement_ms": 244.49627470035634,
+      "onset_max_absolute_disagreement_ms": 199.00226757369614,
+      "release_max_absolute_disagreement_ms": 401.6326530612245
+    },
+    {
+      "models": [
+        "parakeet_ctc",
+        "qwen_forced_aligner"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 68.57142857142857,
+      "release_mean_absolute_disagreement_ms": 171.42857142857142,
+      "onset_max_absolute_disagreement_ms": 160.0,
+      "release_max_absolute_disagreement_ms": 400.0
+    },
+    {
+      "models": [
+        "parakeet_ctc",
+        "wav2vec2_ctc"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 56.78652413346291,
+      "release_mean_absolute_disagreement_ms": 113.2102364755426,
+      "onset_max_absolute_disagreement_ms": 142.49433106575964,
+      "release_max_absolute_disagreement_ms": 242.49433106575964
+    },
+    {
+      "models": [
+        "sofa_synthgt",
+        "qwen_forced_aligner"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 98.25720764496275,
+      "release_mean_absolute_disagreement_ms": 81.87884677680596,
+      "onset_max_absolute_disagreement_ms": 255.41950113378684,
+      "release_max_absolute_disagreement_ms": 255.41950113378684
+    },
+    {
+      "models": [
+        "sofa_synthgt",
+        "wav2vec2_ctc"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 91.64237123420797,
+      "release_mean_absolute_disagreement_ms": 150.81308713961775,
+      "onset_max_absolute_disagreement_ms": 192.9251700680272,
+      "release_max_absolute_disagreement_ms": 252.9251700680272
+    },
+    {
+      "models": [
+        "qwen_forced_aligner",
+        "wav2vec2_ctc"
+      ],
+      "paired_words": 7,
+      "onset_mean_absolute_disagreement_ms": 48.208616780045354,
+      "release_mean_absolute_disagreement_ms": 69.64690638160026,
+      "onset_max_absolute_disagreement_ms": 82.49433106575964,
+      "release_max_absolute_disagreement_ms": 157.50566893424036
+    }
+  ],
+  "runtimes": {
+    "parakeet_ctc": {
+      "elapsed_seconds": 676.640999999945,
+      "state": "new native run",
+      "limit": "Worker startup and inference combined; not a controlled speed benchmark"
+    },
+    "sofa_synthgt": {
+      "elapsed_seconds": 302.31299999996554,
+      "state": "new native run",
+      "limit": "Worker startup and inference combined; not a controlled speed benchmark"
+    },
+    "qwen_forced_aligner": {
+      "elapsed_seconds": 233.5470000000205,
+      "state": "retained earlier native run",
+      "limit": "Worker startup and inference combined; not a controlled speed benchmark"
+    }
+  },
+  "native_provenance": {
+    "parakeet_ctc": {
+      "raw_alignment_sha256": "2c1871e47f8839279314ae22db86b0b19571d4839151de216f57d065ecaa392c"
+    },
+    "sofa_synthgt": {
+      "phoneme_intervals": 27,
+      "pronunciations": [
+        {
+          "word_index": 0,
+          "text": "Hello",
+          "phones": [
+            "hh",
+            "ah",
+            "l",
+            "ow"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 1,
+          "text": "world",
+          "phones": [
+            "w",
+            "er",
+            "l",
+            "d"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 2,
+          "text": "this",
+          "phones": [
+            "dh",
+            "ih",
+            "s"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 3,
+          "text": "is",
+          "phones": [
+            "ih",
+            "z"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 4,
+          "text": "an",
+          "phones": [
+            "ae",
+            "n"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 5,
+          "text": "alignment",
+          "phones": [
+            "ah",
+            "l",
+            "ay",
+            "n",
+            "m",
+            "ah",
+            "n",
+            "t"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        },
+        {
+          "word_index": 6,
+          "text": "test",
+          "phones": [
+            "t",
+            "eh",
+            "s",
+            "t"
+          ],
+          "origin": "cmudict_first_pronunciation"
+        }
+      ],
+      "global_score": 0.5082134935636561,
+      "raw_alignment_sha256": "2877c18ded42321c567162e902dc71592a741aed4e450b716b1495d50c8e6532"
+    },
+    "qwen_forced_aligner": {
+      "raw_alignment_sha256": "6ee71f3a581b987996fc437e04ff10a72c28f2c5a09fc3a50d7dad42bd7cd0f6"
+    }
+  },
+  "listening_qa": "pending",
+  "interpretation": "Pairwise disagreement is not accuracy or evidence of a winning model"
+}

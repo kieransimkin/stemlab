@@ -23,19 +23,31 @@ MAX_WINDOW_SECONDS = 18
 MAX_TOKENS = 256
 
 
-def ctc_spans(log_probs: np.ndarray, targets: list[int], *, blank: int = 0) -> list[tuple[int, int]]:
+def ctc_spans(
+    log_probs: np.ndarray, targets: list[int], *, blank: int = 0,
+    max_frames: int = MAX_WINDOW_SECONDS * MODEL_RATE // STRIDE,
+    max_tokens: int = MAX_TOKENS, max_cells: int = 1_000_000,
+    gain_cap: float | None = 4.0,
+) -> list[tuple[int, int]]:
     """Return half-open frame spans for the best ordered CTC path in a window.
 
     Initial/final blank state permits an unknown amount of untranscribed audio
     around a line. Repeated adjacent labels still require an intervening blank.
     Scores are relative to blank; capping gains limits the effect of a single
-    frame with an unusually small blank probability.
+    frame with an unusually small blank probability. Explicit callers can use
+    gain_cap=None for ordinary CTC log likelihood and expand the checked frame,
+    token and cell limits; legacy defaults remain bounded and unchanged.
     """
     values = np.asarray(log_probs, dtype=np.float64)
+    if (any(type(limit) is not int or limit <= 0 for limit in (max_frames, max_tokens, max_cells))
+            or (gain_cap is not None and (isinstance(gain_cap, bool)
+                or not isinstance(gain_cap, (int, float))
+                or not math.isfinite(gain_cap) or gain_cap <= 0))):
+        raise ValueError("Invalid CTC resource or score limits")
     if (
         values.ndim != 2 or not 0 <= blank < values.shape[1]
-        or len(values) > MAX_WINDOW_SECONDS * MODEL_RATE // STRIDE
-        or not 0 < len(targets) <= MAX_TOKENS
+        or len(values) > max_frames or len(values) * (2 * len(targets) + 1) > max_cells
+        or not 0 < len(targets) <= max_tokens
         or any(not 0 <= t < values.shape[1] or t == blank for t in targets)
         or not np.isfinite(values).all() or (values > 0).any()
     ):
@@ -47,7 +59,9 @@ def ctc_spans(log_probs: np.ndarray, targets: list[int], *, blank: int = 0) -> l
     symbols = np.full(2 * len(targets) + 1, blank, dtype=int)
     symbols[1::2] = targets
     can_skip = (symbols[2:] != blank) & (symbols[2:] != symbols[:-2])
-    gains = np.minimum(values[:, symbols] - values[:, [blank]], 4.0)
+    gains = values[:, symbols] - values[:, [blank]]
+    if gain_cap is not None:
+        gains = np.minimum(gains, gain_cap)
     back = np.empty(gains.shape, dtype=np.uint8)
     score = np.full(len(symbols), -np.inf)
     score[0] = 0

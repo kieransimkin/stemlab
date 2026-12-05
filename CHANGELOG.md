@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.15.0
+
+- Add explicit Parakeet CTC and SOFA-SynthGT known-text evidence adapters using
+  the existing isolated runner. Preserve every canonical word occurrence,
+  native source-frame bounds, independent model families and listening holds.
+- Reuse the bounded ordered CTC decoder for Parakeet's token emissions, with
+  explicit resource limits and unchanged legacy wav2vec2 defaults.
+- Allow a trusted host inventory to provide selected evidence-worker defaults
+  consistently to CLI, Python and MCP jobs. Explicit mappings take precedence;
+  MCP requests cannot inject executable paths or enable extra models.
+- Force UTF-8 for isolated evidence workers so upstream Unicode diagnostics do
+  not abort model imports on Windows hosts using legacy console encodings.
+- Retain SOFA's native phoneme intervals, pronunciation origins and word
+  mappings, with safe tensor checkpoint loading and a reviewed local bundle.
+  Keep the non-commercial SynthGT checkpoint opt-in, reject unknown words and
+  oversized inputs explicitly, and qualify a modern inference dependency set.
+
 ## 1.14.5
 
 - Give known-text Whisper and Qwen the same lexical units used by canonical

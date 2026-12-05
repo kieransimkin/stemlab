@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="title desc">
+<title id="title">Two optional known-text alignment paths</title><desc id="desc">A generated contract illustration. Exact audio and canonical words feed independent Parakeet and SOFA workers, producing source-frame word candidates and native phoneme evidence for review.</desc>
+<rect width="1080" height="360" rx="18" fill="#111827"/>
+<g font-family="sans-serif" fill="#f8fafc"><text x="36" y="43" font-size="25">Independent alignment, one verified input clock</text><text x="36" y="72" font-size="15" fill="#cbd5e1">Contract illustration · successful inference and listening approval remain separate</text>
+<rect x="35" y="130" width="228" height="125" rx="12" fill="#25344a"/><text x="53" y="159" font-size="20">Exact vocal audio</text><text x="53" y="189" font-size="16">SHA-256 · rate · frames</text><text x="53" y="222" font-size="18">Canonical word order</text>
+<path d="M263 192H298V137H333M298 192V272H333" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="333" y="102" width="300" height="80" rx="12" fill="#075985"/><text x="352" y="132" font-size="21">Parakeet CTC</text><text x="352" y="160" font-size="15">Emissions → ordered token path</text>
+<rect x="333" y="223" width="300" height="85" rx="12" fill="#6b315c"/><text x="352" y="253" font-size="21">SOFA-SynthGT</text><text x="352" y="281" font-size="15">Native phoneme/word decoder · NC</text>
+<path d="M633 142H698M633 267H698" stroke="#94a3b8" stroke-width="3"/>
+<rect x="698" y="102" width="345" height="80" rx="12" fill="#25344a"/><text x="717" y="131" font-size="19">Source-frame word candidates</text><text x="717" y="158" font-size="15">Tokens · scores · explicit review flags</text>
+<rect x="698" y="223" width="345" height="85" rx="12" fill="#25344a"/><text x="717" y="252" font-size="19">Words + native phoneme intervals</text><text x="717" y="280" font-size="15">Pronunciations · occurrence mappings</text>
+<text x="36" y="339" font-size="15" fill="#cbd5e1">Compare onsets and releases separately. Forced text coverage is not timing accuracy.</text></g></svg>
