@@ -9,12 +9,19 @@ StemLab keeps optional model outputs as independent evidence. They do **not** re
 | `firered_aed` | speech / singing / music intervals | full vocal stem, otherwise master | `.[evidence-vocals]`; Apache-2.0 code/model; explicit AED model directory |
 | `heart_transcriptor` | singing-focused lyric recognition | separated vocals | install `heartlib` from HeartMuLa and provide HeartTranscriptor checkpoint; Apache-2.0 current release |
 | `qwen_forced_aligner` | align approved text to audio | separated vocals | `.[evidence-align]`; Apache-2.0; supply canonical text |
+| `parakeet_ctc` | ordered CTC alignment of approved English text | separated vocals; at most 360 s | `.[evidence-parakeet]`; NVIDIA checkpoint CC-BY-4.0; Transformers 4.57.6+ |
+| `sofa_synthgt` | singing-oriented English word and phoneme alignment | separated vocal excerpt; at most 30 s | `.[evidence-sofa]`; trusted local bundle; CC-BY-NC-SA-4.0 checkpoint, MIT code |
 | `swift_f0` | continuous monophonic pitch/confidence | vocals or another pitched stem | `.[evidence-pitch]`; MIT |
 | `songformer` | independent functional sections | master | separately provisioned SongFormer checkout; CC-BY-4.0 code, but checkpoint / representation terms must be reviewed |
 | `lv_chordia` | independent neural chord sequence | master | `.[evidence-chords]`; MIT package with bundled weights |
 | `adtof_drums` | kick/snare/tom/hat/cymbal events | separated drums, otherwise master | install ADTOF-pytorch separately; ADTOF lineage is CC BY-NC-SA 4.0 |
 
 No restricted model is enabled by a normal StemLab profile or by the `all` extra.
+
+For these two known-text workers, read the [setup and comparison guide](known-text-aligners.md).
+Their `alignment.json` files use the same source-bound word schema; SOFA also
+retains `phonemes.json`. Canonical coverage is forced text coverage, not a
+measurement of recognition or sung-boundary accuracy.
 
 ## Inspect availability
 

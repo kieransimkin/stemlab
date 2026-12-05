@@ -8,6 +8,13 @@ Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopabl
 
 ## Complete lyric-line gates and separate vocal parts
 
+Optional **Parakeet CTC** (`parakeet_ctc`) and singing-oriented **SOFA-SynthGT**
+(`sofa_synthgt`) now align supplied English lyrics in separate evidence workers.
+They retain every canonical word occurrence on the original sample-frame clock;
+SOFA also saves native phoneme intervals and pronunciation mappings. Both stay
+explicitly selected. SOFA's checkpoint has non-commercial terms. See the
+[installation, comparison example and limits](docs/known-text-aligners.md).
+
 Canonical LRC export rejects missing anchors, implausibly long cross-gap phrases,
 compressed line clusters and rounded onset collisions before ranking candidates.
 The repetition-safe `python -m stemlab.lyric_batch` route preserves native ASR

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.15.0
+
+- Add explicit Parakeet CTC and SOFA-SynthGT known-text evidence adapters using
+  the existing isolated runner. Preserve every canonical word occurrence,
+  native source-frame bounds, independent model families and listening holds.
+- Reuse the bounded ordered CTC decoder for Parakeet's token emissions, with
+  explicit resource limits and unchanged legacy wav2vec2 defaults.
+- Retain SOFA's native phoneme intervals, pronunciation origins and word
+  mappings, with safe tensor checkpoint loading and a reviewed local bundle.
+  Keep the non-commercial SynthGT checkpoint opt-in, reject unknown words and
+  oversized inputs explicitly, and qualify a modern inference dependency set.
+
 ## 1.14.4
 
 - Recover path-filtered required release checks by dispatching the same official

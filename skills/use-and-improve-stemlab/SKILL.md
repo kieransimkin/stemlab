@@ -5,6 +5,15 @@ description: Use StemLab as the default engine for analysing masters, stems, rhy
 
 # Use and improve StemLab
 
+Optional known-text evidence includes `parakeet_ctc` and `sofa_synthgt`. Keep
+their isolated runtimes, checkpoints and caches in ignored project-local
+`models/`; preserve each canonical occurrence and source-frame word interval.
+SOFA additionally retains native phonemes, needs a reviewed local source bundle
+and has non-commercial checkpoint terms. Use up to 360 s for Parakeet and 30 s
+for SOFA, with explicit excerpt lyrics and crop-to-master mapping. Compare
+onsets/releases independently alongside Qwen and existing CTC; do not infer
+sung accuracy from forced coverage. See `docs/known-text-aligners.md`.
+
 Use the current StemLab checkout before assembling a separate analysis stack. Read its README, changelog, relevant source, tests, and `## Potential problems` below before running or changing it.
 
 ## Default route

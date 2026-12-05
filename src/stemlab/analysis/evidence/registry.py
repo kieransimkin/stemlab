@@ -49,6 +49,22 @@ EVIDENCE_MODELS: dict[str, EvidenceModel] = {
         requires_text=True, default_model_id="Qwen/Qwen3-ForcedAligner-0.6B",
         notes="Upstream documents speech alignment; singing must be evaluated rather than assumed equivalent.",
     ),
+    "parakeet_ctc": EvidenceModel(
+        "parakeet_ctc", "Parakeet CTC 0.6B", "lyric_alignment", "vocals",
+        "transformers", "evidence-parakeet", "https://huggingface.co/nvidia/parakeet-ctc-0.6b",
+        "CC-BY-4.0", True,
+        "English known-text alignment from Parakeet emissions and StemLab's ordered CTC decoder.",
+        requires_text=True, default_model_id="nvidia/parakeet-ctc-0.6b",
+        notes="Transformers 4.57.6+ isolated worker; at most 360 seconds. Speech training does not establish singing accuracy.",
+    ),
+    "sofa_synthgt": EvidenceModel(
+        "sofa_synthgt", "SOFA-SynthGT", "lyric_alignment", "vocals",
+        "lightning", "evidence-sofa", "https://huggingface.co/Silasimo/SOFA-SynthGT",
+        "CC-BY-NC-SA-4.0 checkpoint; MIT SOFA code", False,
+        "Singing-oriented English word and phoneme alignment with retained pronunciation mappings.",
+        requires_text=True, default_model_id="Silasimo/SOFA-SynthGT",
+        notes="Research opt-in. Requires a trusted local SOFA/checkpoint bundle; at most 30 seconds. Unknown words need explicit pronunciation overrides.",
+    ),
     "swift_f0": EvidenceModel(
         "swift_f0", "SwiftF0", "pitch", "vocals_or_pitched_stem",
         "swift_f0", "evidence-pitch", "https://github.com/lars76/swift-f0",
