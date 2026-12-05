@@ -5,6 +5,15 @@ description: Use StemLab for audio timing analysis and loopable sections for Sho
 
 # StemLab / DanceFlow
 
+For supplied English lyrics, optional `parakeet_ctc` and `sofa_synthgt` evidence
+workers retain every canonical word occurrence and the original source-frame
+clock. SOFA also saves native phoneme boundaries and pronunciation mappings.
+Use bounded inputs (Parakeet at most 360 s; SOFA at most 30 s), explicit local
+worker/checkpoint paths through the CLI and reviewed crop-to-master mapping.
+SOFA-SynthGT has non-commercial checkpoint terms and stays an explicit research
+selection. Compare onsets and releases beside Qwen/CTC and listening evidence;
+forced coverage is not accuracy. [Setup and output contract](https://github.com/kieransimkin/stemlab/blob/main/docs/known-text-aligners.md).
+
 Use **Audition lyrics** in live or rebuilt static timelines to review line timing
 over the cover while the chosen full-duration master/stem plays. The complete
 edited track drives subtitles independently of viewport and editor visibility.
