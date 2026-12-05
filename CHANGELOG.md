@@ -17,6 +17,15 @@
   Keep the non-commercial SynthGT checkpoint opt-in, reject unknown words and
   oversized inputs explicitly, and qualify a modern inference dependency set.
 
+## 1.14.5
+
+- Give known-text Whisper and Qwen the same lexical units used by canonical
+  word checks. Hyphenated and dash-separated words are separated before model
+  inference; original lyric text, actual model input and raw observations remain
+  available. Keep strict token parity and invalid-word holds: never split a
+  merged backend timestamp into invented word times.
+- Keep acoustic source hashing compatible with supported Python 3.10.
+
 ## 1.14.4
 
 - Recover path-filtered required release checks by dispatching the same official

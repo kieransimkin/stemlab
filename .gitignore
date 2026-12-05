@@ -38,3 +38,4 @@ stemlab-codex-results/
 .pytest_cache/
 .test-tmp/
 /.task-temp/
+/.task-tmp/
