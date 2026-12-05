@@ -16,6 +16,9 @@ def _observation(row: dict, edge: str, sample_rate: int, frames: int):
         if not isinstance(row[field], str) or not row[field].strip():
             raise ValueError(f"A nonempty {field} is required for every edge")
     check = None
+    reasons = row.get("review_reasons", [])
+    if not isinstance(reasons, (list, tuple)) or any(not isinstance(flag, str) or not flag for flag in reasons):
+        raise ValueError("Observation review reasons must be a list of nonempty strings")
     if "crop_repeat" in row:
         crop = row["crop_repeat"]
         first = CropBoundary(row["frame"], *crop["original_crop_frames"])
@@ -23,8 +26,8 @@ def _observation(row: dict, edge: str, sample_rate: int, frames: int):
         if any(obs.crop_end > frames for obs in (first, second)):
             raise ValueError("Decoded crop lies outside the verified source clock")
         check = compare_crop_boundaries(first, second, edge=edge, sample_rate=sample_rate)
-    return BoundaryObservation(row["source"], row["family"], row["frame"], row["strength"],
-                               check["review_reasons"] if check else ()), check
+    flags = tuple(dict.fromkeys([*reasons, *(check["review_reasons"] if check else ())]))
+    return BoundaryObservation(row["source"], row["family"], row["frame"], row["strength"], flags), check
 
 
 def write_ensemble_report(

@@ -18,12 +18,10 @@ def test_exact_text_stanzas_and_repeated_choruses():
     assert not report["accepted"]
 
 
-def test_missing_first_word_uses_observed_anchor_with_explicit_review():
+def test_missing_first_word_cannot_use_a_later_word_as_the_line_start():
     alignment = reconcile("Fly softly home\nStay close", observed(["softly", "home", "Stay", "close"]), 10)
-    lrc, report = build_lrc(alignment, title="Song", artist="Artist")
-    assert "[00:00.12]Fly softly home" in lrc
-    assert not report["cues"][0]["first_word_anchored"]
-    assert report["review_line_count"] == 1
+    with pytest.raises(ValueError, match="first-word anchor"):
+        build_lrc(alignment, title="Song", artist="Artist")
 
 
 def test_no_observed_line_is_not_interpolated():

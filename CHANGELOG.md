@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.14.4
+
+- Keep canonical-word completeness separate from line-text coverage. Reconciliation
+  and line-export reports retain missing/invalid word boundaries and expose a
+  frame-aware highlight gate; `lyric-word-check` writes a review report and exits
+  2 for held tracks without dropping or inventing words.
+- Hold ASR line exports with missing first-word anchors or invalid/overlapping
+  observed intervals. Preserve explicit observed recovery and original evidence.
+- Preserve supplied observation review flags when combining model boundaries;
+  weak or search-edge observations no longer lose their flags at the JSON adapter.
+- Allow explicitly reviewed single-word spelling variants during reconciliation,
+  retaining the recognizer's original spelling, timestamps and a review flag.
+  Aliases cannot split merged timestamps or override occurrence windows.
+- Add an explicit line-display lead-in for reading before the first sung word,
+  preserving acoustic word timestamps, unknown entrances and separate clears.
+- Synchronize the published DanceRudiments 0.4.11 recording dependency with the
+  existing React Timeline Sequence 0.8.1 release and rebuild the frontend.
+
 ## 1.14.3
 
 - Import and export combined enhanced LRC in StemEdit. Keep word releases,

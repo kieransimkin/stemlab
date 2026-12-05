@@ -21,13 +21,14 @@ class DisplayPolicy:
     pickup_fraction: float = .85
     max_pickup_shift: float = 1.20
     hold_until_next_within: float = 0
+    lead_in_seconds: float = 0
 
     def __post_init__(self):
         values = asdict(self)
         if not all(math.isfinite(value) and value >= 0 for value in values.values()):
             raise ValueError("Display timing parameters must be finite and nonnegative")
         if self.pickup_fraction > 1 or max(
-            self.pickup_threshold, self.max_pickup_shift, self.hold_until_next_within
+            self.pickup_threshold, self.max_pickup_shift, self.hold_until_next_within, self.lead_in_seconds
         ) > 10:
             raise ValueError("Display timing duration parameters are limited to ten seconds and fraction to one")
 
@@ -70,11 +71,16 @@ def propose_display(
             next_onset = lines[i + 1].get("first_word_start")
             if next_onset is not None and onset <= next_onset <= start:
                 start, shift = onset, 0
+        if start is not None:
+            start = max(0, start - policy.lead_in_seconds)
         result.append({
             "line": i + 1, "display_start": start, "display_clear": None,
             "first_word_start": onset, "first_word_end": first_end, "last_word_end": release,
             "display_start_method": (
-                "unknown" if start is None else "long_first_word_display_adjustment" if shift else "first_word_start"
+                "unknown" if start is None else
+                "pickup_adjustment_and_display_lead_in" if shift and policy.lead_in_seconds else
+                "display_lead_in" if policy.lead_in_seconds else
+                "long_first_word_display_adjustment" if shift else "first_word_start"
             ),
             "display_clear_method": "unknown",
         })

@@ -32,6 +32,16 @@ Use `stemlab lyric-display` for line visibility proposals and optional
 comparison with a same-recording artist LRC. Blank tags are authored display
 clears. Keep the original LRC read-only and use listening-verified word
 annotations for any acoustic accuracy claim.
+Use an explicit `--no-pickup-adjustment --lead-in-seconds 0.25` audition when a
+line needs reading time before singing. Preserve the word edges and review
+actual onset errors separately; a display offset does not fix acoustic alignment.
+
+Before karaoke/highlight rendering, run `stemlab lyric-word-check` against the
+complete canonical-word reconciliation and the intended frame rate. Require
+`highlight_export_eligible`; retain held missing, invalid, overlapping and
+frame-invisible words. A line LRC and the 70% recognition floor cannot approve a
+complete word track. A missing first-word line anchor needs explicit observed
+recovery evidence. Keep source timing and listening approval separate.
 
 For the complete public Arcadians example, use the repository's
 `arcadians-core-v3` workflow (`scripts/build_arcadians_timeline.py`). It owns
