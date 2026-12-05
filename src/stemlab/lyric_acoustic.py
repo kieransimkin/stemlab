@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 
 from .lyric_quality import assess_lines
-from .word_alignment import TOKEN, normal
+from .word_alignment import TOKEN, alignment_input_text, normal
 
 
 def lexical(value: str) -> str:
@@ -115,9 +115,10 @@ def align_known_text(
     samples = decode_audio(str(audio), sampling_rate=16000)
     first_sample = round(start * 16000)
     clip = samples[first_sample : round(stop * 16000)]
+    model_text = alignment_input_text(text)
     result = model.align(
         clip,
-        text,
+        model_text,
         language="en",
         original_split=True,
         regroup=False,
@@ -134,13 +135,15 @@ def align_known_text(
     actual_start = first_sample / 16000
     actual_stop = (first_sample + len(clip)) / 16000
     aligned = canonical_result(text, raw, duration, offset=actual_start, crop_end=actual_stop)
+    digest = hashlib.sha256()
     with audio.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
     from importlib.metadata import version
 
     aligned["provenance"] = {
         "audio_path": str(audio),
-        "audio_sha256": digest,
+        "audio_sha256": digest.hexdigest(),
         "audio_frames": info.frames,
         "sample_rate": info.samplerate,
         "model_path": str(model_path),
@@ -150,6 +153,8 @@ def align_known_text(
         "decoded_crop_end": actual_stop,
         "backend": "stable-ts-whisperless",
         "backend_version": version("stable-ts-whisperless"),
+        "model_input_text": model_text,
+        "model_input_policy": "Canonical lexical units separated before inference; display text unchanged.",
     }
     return aligned, raw
 

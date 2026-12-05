@@ -16,6 +16,26 @@ from pathlib import Path
 TOKEN = re.compile(r"[\w]+(?:['’][\w]+)?", re.UNICODE)
 
 
+def alignment_input_text(text: str) -> str:
+    """Ask acoustic backends for the same lexical units the strict gate checks.
+
+    This changes only model input, never canonical display text or observed
+    timestamps. In particular, a hyphenated pair must be aligned as two words;
+    one backend timestamp cannot subsequently be split into invented evidence.
+    """
+    lines = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        words = TOKEN.findall(line)
+        if not words:
+            raise ValueError("Canonical lyric lines must contain lexical words")
+        lines.append(" ".join(words))
+    if not lines:
+        raise ValueError("Canonical lyrics must contain lexical words")
+    return "\n".join(lines)
+
+
 def normal(word):
     # ASR word strings commonly retain trailing punctuation. Match one literal
     # lexical word without changing its evidence or splitting a multiword stamp.
