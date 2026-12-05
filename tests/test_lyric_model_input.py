@@ -1,5 +1,6 @@
 """Synthetic punctuation cases; no artist lyrics or model downloads."""
 import json
+import hashlib
 import sys
 from types import SimpleNamespace
 
@@ -23,6 +24,9 @@ def test_model_input_rejects_empty_lexical_lines(text):
 def test_acoustic_backend_receives_separate_units_but_keeps_canonical_text(tmp_path, monkeypatch):
     import numpy as np
     from stemlab.lyric_acoustic import align_known_text
+
+    # Exercise the supported Python 3.10 contract even on a newer interpreter.
+    monkeypatch.delattr(hashlib, "file_digest", raising=False)
 
     audio = tmp_path / "audio.wav"
     audio.write_bytes(b"synthetic mock audio")
@@ -51,6 +55,7 @@ def test_acoustic_backend_receives_separate_units_but_keeps_canonical_text(tmp_p
     assert result["canonical_text"] == "Self-medicate gently…"
     assert result["lines"][0]["text"] == "Self-medicate gently…"
     assert result["provenance"]["model_input_text"] == calls[0]
+    assert result["provenance"]["audio_sha256"] == hashlib.sha256(audio.read_bytes()).hexdigest()
     assert observed is raw
     assert [(w["start"], w["end"]) for w in result["lines"][0]["words"]] == [
         (.2, .4), (.4, .9), (.9, 1.5)]

@@ -7,6 +7,7 @@
   inference; original lyric text, actual model input and raw observations remain
   available. Keep strict token parity and invalid-word holds: never split a
   merged backend timestamp into invented word times.
+- Keep acoustic source hashing compatible with supported Python 3.10.
 
 ## 1.14.4
 

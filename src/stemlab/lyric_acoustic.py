@@ -135,13 +135,15 @@ def align_known_text(
     actual_start = first_sample / 16000
     actual_stop = (first_sample + len(clip)) / 16000
     aligned = canonical_result(text, raw, duration, offset=actual_start, crop_end=actual_stop)
+    digest = hashlib.sha256()
     with audio.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
     from importlib.metadata import version
 
     aligned["provenance"] = {
         "audio_path": str(audio),
-        "audio_sha256": digest,
+        "audio_sha256": digest.hexdigest(),
         "audio_frames": info.frames,
         "sample_rate": info.samplerate,
         "model_path": str(model_path),
