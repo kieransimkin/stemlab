@@ -59,6 +59,65 @@ def test_existing_success_does_not_hide_failed_newer_run():
     assert rs.select_runs([good, bad], 'a' * 40, 'main')['ci.yml'] == bad
 
 
+def test_dispatched_runs_still_require_the_exact_sha_and_ref():
+    good = fake_run('binary.yml', number=7, event='workflow_dispatch')
+    assert rs.select_runs([good, fake_run('binary.yml', number=8, event='workflow_dispatch', sha='b'*40),
+                           fake_run('binary.yml', number=9, event='workflow_dispatch', branch='other'),
+                           fake_run('binary.yml', number=10, event='pull_request')], 'a'*40, 'main') == {'binary.yml': good}
+
+
+def test_path_filtered_required_build_is_dispatched_and_awaited(tmp_path, monkeypatch):
+    suite = rs.ReleaseSuite(options(tmp_path, timeout_minutes=2))
+    calls = []
+    polls = 0
+    def api(name, path):
+        nonlocal polls
+        if path.startswith('commits/'):
+            return {'sha': 'a'*40}
+        polls += 1
+        rows = [fake_run()]
+        if polls > 1:
+            rows.append(fake_run('binary.yml', number=2, event='workflow_dispatch'))
+        return {'workflow_runs': rows, 'total_count': len(rows)}
+    monkeypatch.setattr(suite, 'api', api)
+    monkeypatch.setattr(rs, 'command', lambda args, cwd, **kw: calls.append(args))
+    times = iter([0, 61, 62])
+    monkeypatch.setattr(rs.time, 'monotonic', lambda: next(times))
+    monkeypatch.setattr(rs.time, 'sleep', lambda value: None)
+    result = suite.wait_runs('stemlab', 'a'*40, 'main', {'ci.yml', 'binary.yml'})
+    assert set(result) == {'ci.yml', 'binary.yml'}
+    assert calls == [['gh', 'workflow', 'run', 'binary.yml', '--repo', 'kieransimkin/stemlab', '--ref', 'main']]
+
+
+@pytest.mark.parametrize('execute,moved', [(False, False), (True, True)])
+def test_missing_build_never_dispatches_in_preview_or_after_ref_moves(tmp_path, monkeypatch, execute, moved):
+    suite = rs.ReleaseSuite(options(tmp_path, execute=execute, timeout_minutes=2))
+    monkeypatch.setattr(suite, 'api', lambda name, path: {'sha': 'b'*40} if path.startswith('commits/') else
+                        {'workflow_runs': [fake_run()], 'total_count': 1})
+    calls = []
+    monkeypatch.setattr(rs, 'command', lambda args, cwd, **kw: calls.append(args))
+    times = iter([0, 61, 200])
+    monkeypatch.setattr(rs.time, 'monotonic', lambda: next(times))
+    monkeypatch.setattr(rs.time, 'sleep', lambda value: None)
+    with pytest.raises(ValueError if moved else TimeoutError):
+        suite.wait_runs('stemlab', 'a'*40, 'main', {'ci.yml', 'binary.yml'})
+    assert calls == []
+
+
+def test_missing_build_dispatches_once_and_never_counts_as_success_until_observed(tmp_path, monkeypatch):
+    suite = rs.ReleaseSuite(options(tmp_path, timeout_minutes=2))
+    monkeypatch.setattr(suite, 'api', lambda name, path: {'sha': 'a'*40} if path.startswith('commits/') else
+                        {'workflow_runs': [fake_run()], 'total_count': 1})
+    calls = []
+    monkeypatch.setattr(rs, 'command', lambda args, cwd, **kw: calls.append(args))
+    times = iter([0, 61, 62, 200])
+    monkeypatch.setattr(rs.time, 'monotonic', lambda: next(times))
+    monkeypatch.setattr(rs.time, 'sleep', lambda value: None)
+    with pytest.raises(TimeoutError):
+        suite.wait_runs('stemlab', 'a'*40, 'main', {'ci.yml', 'binary.yml'})
+    assert len(calls) == 1
+
+
 @pytest.mark.parametrize('path', ['../outside', '/absolute', 'C:/absolute',
                                   r'..\\outside', 'with space', 'one\nnew'])
 def test_patch_paths_are_scoped(tmp_path, path):

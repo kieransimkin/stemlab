@@ -99,7 +99,8 @@ def workflow_name(run: dict) -> str:
 def select_runs(runs: list[dict], sha: str, branch: str) -> dict:
     selected = {}
     for run in runs:
-        if run.get('head_sha') != sha or run.get('head_branch') != branch or run.get('event') != 'push':
+        if (run.get('head_sha') != sha or run.get('head_branch') != branch
+                or run.get('event') not in {'push', 'workflow_dispatch'}):
             continue
         key = workflow_name(run)
         if key not in selected or run['id'] > selected[key]['id']:
@@ -345,13 +346,15 @@ class ReleaseSuite:
         print('The final check requires all five Arcadians pages and HTTP/audio validation, not just a green tag job.\n')
 
     def wait_runs(self, name, sha, branch, required):
-        deadline = time.monotonic() + self.timeout
+        started = time.monotonic()
+        deadline = started + self.timeout
+        dispatched = set()
         previous = None
-        while time.monotonic() < deadline:
-            data = self.api(name, f'actions/runs?head_sha={sha}&event=push&per_page=100&page=1')
+        while (now := time.monotonic()) < deadline:
+            data = self.api(name, f'actions/runs?head_sha={sha}&per_page=100&page=1')
             all_runs = list(data.get('workflow_runs', []))
             for page in range(2, (data.get('total_count', 0) + 99) // 100 + 1):
-                all_runs.extend(self.api(name, f'actions/runs?head_sha={sha}&event=push&per_page=100&page={page}').get('workflow_runs', []))
+                all_runs.extend(self.api(name, f'actions/runs?head_sha={sha}&per_page=100&page={page}').get('workflow_runs', []))
             runs = select_runs(all_runs, sha, branch)
             current = tuple(sorted((key, run['id'], run['status'], run.get('conclusion')) for key, run in runs.items()))
             if current != previous:
@@ -364,6 +367,17 @@ class ReleaseSuite:
                 raise RuntimeError('CI/CD failed or was cancelled. Inspect the failed job, fix it and rerun the appropriate jobs; never bypass the gate. State is retained for -Resume.')
             if required <= runs.keys() and all(run['status'] == 'completed' and run.get('conclusion') == 'success' for run in runs.values()):
                 return runs
+            # Path filters can omit a required push workflow for a version- or
+            # registry-metadata-only commit. Run that same official workflow,
+            # rather than accepting an older commit or skipping its checks.
+            missing = required - runs.keys() - dispatched
+            if missing and self.args.execute and now - started >= 60:
+                if self.api(name, f'commits/{branch}')['sha'] != sha:
+                    raise ValueError('Release ref moved before dispatch; review the new source instead of building it')
+                for workflow in sorted(missing):
+                    print(f'Dispatching missing required workflow {name}/{workflow} at {branch} ({sha})', flush=True)
+                    command(['gh', 'workflow', 'run', workflow, '--repo', f'{OWNER}/{name}', '--ref', branch], self.root / name)
+                    dispatched.add(workflow)
             time.sleep(15)
         raise TimeoutError(f'{name}: not all required workflows completed: {sorted(required)}. Approvals/queued jobs are not success. Use -Resume after resolving the blocker.')
 

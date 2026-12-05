@@ -2,6 +2,10 @@
 
 ## 1.14.4
 
+- Recover path-filtered required release checks by dispatching the same official
+  workflow and awaiting its exact source/ref result; keep previews read-only and
+  preserve failed/skipped/missing check holds and moved-ref protection.
+
 - Keep canonical-word completeness separate from line-text coverage. Reconciliation
   and line-export reports retain missing/invalid word boundaries and expose a
   frame-aware highlight gate; `lyric-word-check` writes a review report and exits
