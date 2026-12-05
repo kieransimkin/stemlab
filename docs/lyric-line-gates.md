@@ -55,6 +55,15 @@ Backend tokens must also match the canonical word boundaries. A single stamp
 for two written words is rejected rather than divided. For an independent
 observation of their boundaries, see [bounded CTC evidence](lyric-boundaries.md).
 
+The model receives those lexical units before inference: `Self-medicate gently…`
+becomes `Self medicate gently`. The known-text Whisper and Qwen adapters retain
+the original canonical text and the actual model input in their reports. This
+prevents punctuation from asking for a merged word that the canonical gate must
+reject. It does not guarantee successful alignment: missing, merged, instant or
+disordered observations still hold export, without splitting or interpolating
+timestamps. Blank lyric separators do not create model segments; a nonblank
+line containing no lexical words is rejected.
+
 The single vocal track acoustic draft also holds overlapping or reversed word
 intervals and overlapping line spans. Retain the candidate evidence; if the
 overlap is really sung by a different part, use the explicit part selection

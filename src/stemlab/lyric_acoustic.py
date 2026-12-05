@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 
 from .lyric_quality import assess_lines
-from .word_alignment import TOKEN, normal
+from .word_alignment import TOKEN, alignment_input_text, normal
 
 
 def lexical(value: str) -> str:
@@ -115,9 +115,10 @@ def align_known_text(
     samples = decode_audio(str(audio), sampling_rate=16000)
     first_sample = round(start * 16000)
     clip = samples[first_sample : round(stop * 16000)]
+    model_text = alignment_input_text(text)
     result = model.align(
         clip,
-        text,
+        model_text,
         language="en",
         original_split=True,
         regroup=False,
@@ -150,6 +151,8 @@ def align_known_text(
         "decoded_crop_end": actual_stop,
         "backend": "stable-ts-whisperless",
         "backend_version": version("stable-ts-whisperless"),
+        "model_input_text": model_text,
+        "model_input_policy": "Canonical lexical units separated before inference; display text unchanged.",
     }
     return aligned, raw
 

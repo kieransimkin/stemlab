@@ -16,6 +16,11 @@ missing lines. Optional `python -m stemlab.lyric_acoustic` reuses existing local
 Whisper weights for known-text alignment. Explicit separate-part line selections
 can retain simultaneous onsets without serializing backing vocals.
 
+Known-text Whisper and Qwen receive the canonical lexical units separated before
+inference, so a hyphenated pair can receive two actual word observations. Reports
+retain the exact original lyric and the model input. Merged or missing backend
+timestamps still fail the strict gate; no interval is split to fill a gap.
+
 Read [the commands, synthetic demonstration and limits](docs/lyric-line-gates.md).
 
 For merged words or disputed pickups, use [bounded letter alignment and boundary
