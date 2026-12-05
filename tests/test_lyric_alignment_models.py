@@ -58,12 +58,15 @@ def test_parakeet_repeated_tokens_need_their_own_blank_and_keep_source_clock(tmp
     spans = ctc_spans(emissions([0, 1, 1, 0, 1, 0], 2), ids, gain_cap=None)
     assert text == "go go" and owners == [0, 1] and spans == [(1, 3), (4, 5)]
     clock = {"source_sample_rate": 44100, "source_frames": 44100, "source_duration": 1.}
-    rows = _items(words, [(a*.08, b*.08) for a, b in spans], clock, [.7, .8])
+    rows = _items(words, [(a*.08, b*.08) for a, b in spans], clock, [.7, .8],
+                  review_reasons=("ctc_token_occupancy_not_phonetic_duration",))
     assert [(r["start_frame"], r["end_frame"]) for r in rows] == [(3528, 10584), (14112, 17640)]
     _write(tmp_path, {"model": "parakeet_ctc", "canonical_text": "Go go"}, clock, rows)
     saved = json.loads((tmp_path/"alignment.json").read_text())
     assert saved["family"] == "parakeet_ctc" and saved["status"] == "candidate"
     assert saved["items"][1]["word_index"] == 1 and saved["listening_qa"] == "pending"
+    assert all(row["review_reasons"] == ["ctc_token_occupancy_not_phonetic_duration"]
+               for row in saved["items"])
 
 
 def test_delimiter_token_is_not_part_of_either_word_boundary():

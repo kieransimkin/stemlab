@@ -95,6 +95,12 @@ Parakeet retains token IDs, token-to-word ownership, native CTC frame spans and
 its 80 ms emission hop. Adjacent repeated labels require a blank. Standalone
 whitespace tokens do not become word boundaries. Its token-posterior score is
 uncalibrated; it is not a probability that a sung word is correct.
+CTC token activations can be brief spikes inside a longer word. These minimal
+emission spans do not independently establish complete phonetic duration or an
+acoustic release. Every Parakeet word retains the review flag
+`ctc_token_occupancy_not_phonetic_duration`; use independent boundary evidence
+and listening before adopting word highlights. Blank frames are not silently
+expanded into invented word durations.
 
 SOFA retains `phonemes.json`, including native predicted phoneme intervals,
 the supplied phone-to-word occurrence mapping and the exact dictionary

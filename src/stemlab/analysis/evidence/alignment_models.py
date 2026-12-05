@@ -60,7 +60,7 @@ def _device(torch, request):
                         else "cpu" if requested == "auto" else requested)
 
 
-def _items(words, intervals, clock, scores=None):
+def _items(words, intervals, clock, scores=None, *, review_reasons=()):
     if len(words) != len(intervals):
         raise ValueError("The model did not return every canonical word in occurrence order")
     rows, last_end = [], 0
@@ -68,7 +68,7 @@ def _items(words, intervals, clock, scores=None):
         start, end = map(float, interval)
         if not all(math.isfinite(v) for v in (start, end)) or end <= start:
             raise ValueError(f"Invalid model interval for canonical occurrence {index}")
-        flags = []
+        flags = list(review_reasons)
         if start < 0 or end > clock["source_duration"]:
             flags.append("model_padding_clipped")
         start, end = max(0., start), min(clock["source_duration"], end)
@@ -156,11 +156,13 @@ def run_parakeet(request: dict, out: Path) -> dict:
         intervals.append((spans[selected[0]][0] * hop, spans[selected[-1]][1] * hop))
         peaks = [log_probs[a:b, targets[i]].max() for i in selected for a, b in [spans[i]]]
         scores.append(math.exp(float(np.mean(peaks))))
-    rows = _items(words, intervals, clock, scores)
+    rows = _items(words, intervals, clock, scores,
+                  review_reasons=("ctc_token_occupancy_not_phonetic_duration",))
     _write(out, request, clock, rows, model_id=PARAKEET_ID, model_frame_hop_seconds=hop,
            normalised_text=transcript, token_ids=targets, token_word_indices=owners,
            token_frame_spans=spans,
            ctc_score_policy="ordinary CTC log likelihood; ordered tokens with required blanks",
+           word_interval_policy="Minimal target-token emission spans; CTC spikes do not independently establish acoustic word releases",
            score_policy="Geometric mean of peak token posteriors; not calibrated word accuracy or singing confidence")
     return {"files": ["alignment.json", "alignment.csv"], "word_count": len(rows),
             "package_version": importlib.metadata.version("transformers")}

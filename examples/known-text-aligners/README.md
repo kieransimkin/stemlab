@@ -23,6 +23,11 @@ releases**. These are pairwise differences, not errors against a reference.
 The `pairs` array retains all six model-pair comparisons and maximum differences.
 No manually annotated timing ground truth or singing-quality ranking is supplied.
 
+The chart also exposes a practical limitation: several Parakeet token emissions
+last only one 80 ms frame. A CTC activation spike is not the complete acoustic
+duration of a word. The adapter flags this limitation on every Parakeet candidate;
+retain independent release evidence before using it for highlighting.
+
 Worker startup plus inference took 676.64 s for Parakeet and 302.31 s for SOFA
 on the busy Windows qualification host; the retained earlier Qwen run took
 233.55 s. Cold imports, file access, first-use compilation and different run
