@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="500" viewBox="0 0 1240 500" role="img" aria-labelledby="title desc">
+<title id="title">Actual native alignment candidates on the same synthetic speech</title>
+<desc id="desc">Four model word intervals mapped to the same 22050 Hz source clock. Disagreement is not timing accuracy.</desc>
+<rect width="1240" height="500" rx="18" fill="#111827"/>
+<g font-family="sans-serif" fill="#f8fafc">
+<text x="30" y="42" font-size="26">Four aligners, one synthetic recording</text>
+<text x="30" y="74" font-size="18">Hello world this is an alignment test</text>
+<text x="30" y="105" font-size="15" fill="#cbd5e1">Actual native word intervals · 7 canonical occurrences · 22,050 Hz source clock</text>
+<text x="30" y="172" font-size="17">parakeet_ctc</text>
+<rect x="280.46" y="150" width="67.28" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="314.10" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">Hello</text>
+<rect x="364.56" y="150" width="16.82" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="372.97" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">world</text>
+<rect x="667.31" y="150" width="16.82" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="675.72" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">this</text>
+<rect x="700.95" y="150" width="16.82" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="709.36" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">is</text>
+<rect x="751.41" y="150" width="16.82" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="759.82" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">an</text>
+<rect x="785.05" y="150" width="100.92" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="835.51" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">alignment</text>
+<rect x="919.61" y="150" width="16.82" height="32" rx="3" fill="#38bdf8" stroke="#111827" stroke-width="1"/>
+<text x="928.02" y="143" text-anchor="middle" font-size="13" fill="#f8fafc">test</text>
+<text x="30" y="239" font-size="17">sofa_synthgt</text>
+<rect x="250.15" y="217" width="87.25" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="293.77" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">Hello</text>
+<rect x="337.40" y="217" width="114.11" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="394.45" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">world</text>
+<rect x="653.51" y="217" width="67.12" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="687.06" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">this</text>
+<rect x="720.62" y="217" width="72.63" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="756.94" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">is</text>
+<rect x="793.25" y="217" width="28.68" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="807.59" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">an</text>
+<rect x="821.93" y="217" width="93.29" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="868.58" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">alignment</text>
+<rect x="915.22" y="217" width="105.65" height="32" rx="3" fill="#e879b5" stroke="#111827" stroke-width="1"/>
+<text x="968.05" y="210" text-anchor="middle" font-size="13" fill="#f8fafc">test</text>
+<text x="30" y="306" font-size="17">qwen_forced_aligner</text>
+<rect x="263.64" y="284" width="67.28" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="297.28" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">Hello</text>
+<rect x="330.92" y="284" width="117.74" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="389.79" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">world</text>
+<rect x="667.31" y="284" width="50.46" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="692.54" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">this</text>
+<rect x="717.77" y="284" width="33.64" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="734.59" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">is</text>
+<rect x="751.41" y="284" width="16.82" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="759.82" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">an</text>
+<rect x="768.23" y="284" width="134.56" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="835.51" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">alignment</text>
+<rect x="902.79" y="284" width="117.74" height="32" rx="3" fill="#a3e635" stroke="#111827" stroke-width="1"/>
+<text x="961.66" y="277" text-anchor="middle" font-size="13" fill="#f8fafc">test</text>
+<text x="30" y="373" font-size="17">wav2vec2_ctc</text>
+<rect x="268.37" y="351" width="54.66" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="295.70" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">Hello</text>
+<rect x="348.26" y="351" width="75.69" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="386.11" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">world</text>
+<rect x="672.04" y="351" width="33.64" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="688.86" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">this</text>
+<rect x="730.91" y="351" width="12.61" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="737.22" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">is</text>
+<rect x="760.35" y="351" width="8.41" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="764.55" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">an</text>
+<rect x="781.37" y="351" width="105.12" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="833.93" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">alignment</text>
+<rect x="911.72" y="351" width="75.69" height="32" rx="3" fill="#fbbf24" stroke="#111827" stroke-width="1"/>
+<text x="949.57" y="344" text-anchor="middle" font-size="13" fill="#f8fafc">test</text>
+<text x="230.0" y="437" font-size="15">0 s</text>
+<text x="440.2" y="437" font-size="15">1 s</text>
+<text x="650.5" y="437" font-size="15">2 s</text>
+<text x="860.7" y="437" font-size="15">3 s</text>
+<text x="1071.0" y="437" font-size="15">4 s</text>
+<text x="30" y="477" font-size="16" fill="#cbd5e1">Synthetic speech smoke test. No manual timing reference or singing-accuracy ranking. SOFA checkpoint: NC research.</text>
+</g></svg>

@@ -10,6 +10,9 @@ and leave listening approval pending.
 
 *Generated contract illustration, not a capture of inference or a model-quality result.*
 
+For a real bounded integration check, see [the four-model synthetic comparison](../examples/known-text-aligners/README.md).
+It retains actual word intervals and pairwise differences, with no singing-accuracy ranking.
+
 | Adapter | Native model path | Bounded input | Terms |
 | --- | --- | --- | --- |
 | `parakeet_ctc` | Transformers ParakeetForCTC emissions, StemLab ordered CTC decoder | up to 360 seconds, 4096 tokens, 16 million decoder cells | [NVIDIA checkpoint](https://huggingface.co/nvidia/parakeet-ctc-0.6b), CC-BY-4.0 |
