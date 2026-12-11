@@ -92,6 +92,9 @@ def main():
     os.environ["PYTHONNOUSERSITE"] = "1"
     configure_tk(PAYLOAD / "python")
     smoke = sys.argv[1:] == ["--smoke-test"]
+    # pythonw has no console. Keep both setup and the child test diagnostics.
+    if smoke and os.name == "nt":
+        sys.stdout = sys.stderr = (root / "desktop-smoke.log").open("w", encoding="utf-8", buffering=1)
     if smoke or (runtime / ".stemlab-ready").is_file():
         executable = prepare(runtime, print)
     else:
@@ -140,7 +143,8 @@ def main():
         executable = result[0]
     configure_tk(runtime)
     if smoke:
-        return subprocess.call([str(executable), "-I", str(PAYLOAD / "smoke_analysis_wizard.py")])
+        return subprocess.call([str(executable), "-I", str(PAYLOAD / "smoke_analysis_wizard.py")],
+                               stdout=sys.stdout, stderr=sys.stderr)
     if os.name == "nt":
         executable = runtime / "pythonw.exe"
     return subprocess.call([str(executable), "-I", "-m", "stemlab", "wizard"])

@@ -381,7 +381,7 @@ def launch():
             if spec["viewer"]:
                 try:
                     from .codex.timeline import TimelineEvidence, TimelineSession
-                    evidence = TimelineEvidence(Path(temp.name), results.name)
+                    evidence = TimelineEvidence(Path(temp.name).resolve(), results.name)
                     session = TimelineSession(evidence, 3600)
                     if not webbrowser.open(session.describe()["url"]):
                         raise RuntimeError("No browser accepted the viewer URL.")

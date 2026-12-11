@@ -61,6 +61,8 @@ jobs:
           if (!(Test-Path $link)) { throw "Missing Start menu shortcut" }
           $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
           $p = Start-Process $shortcut.TargetPath -ArgumentList ($shortcut.Arguments + ' --smoke-test') -Wait -PassThru
+          $log = Join-Path $env:LOCALAPPDATA 'StemLab/desktop-smoke.log'
+          if (Test-Path $log) { Get-Content $log -Tail 30 }
           if ($p.ExitCode) { throw "Installed wizard smoke exited with $($p.ExitCode)" }
 
       - name: Execute packaged AppImage without requiring FUSE on CI
