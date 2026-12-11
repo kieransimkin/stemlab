@@ -122,8 +122,8 @@ This option reuses the release candidates for the final word of each line. It
 takes the best-ranked observed release in each model family and uses the
 observed frame closest to their median. It needs at least two eligible
 families and an existing valid final-word interval. The original release is
-used as a fallback when the comparison is unavailable. Repaired or unaudited
-Qwen observations are excluded.
+used when the comparison is unavailable or would clear the line before it
+appears. Repaired or unaudited Qwen observations are excluded.
 
 The report keeps `last_word_end` as the selected acoustic estimate and records
 the chosen frame, source and contributing families in

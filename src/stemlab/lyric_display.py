@@ -94,9 +94,11 @@ def propose_display(
             "display_clear_method": "unknown",
         })
     for i, row in enumerate(result):
-        display_release = lines[i].get("display_release") if policy.family_median_release else None
-        end = row["last_word_end"] if display_release is None else display_release
         start = row["display_start"]
+        display_release = lines[i].get("display_release") if policy.family_median_release else None
+        if display_release is not None and start is not None and display_release <= start:
+            display_release = None
+        end = row["last_word_end"] if display_release is None else display_release
         if end is None:
             continue
         # Do not jump across a missing occurrence to the next available line.

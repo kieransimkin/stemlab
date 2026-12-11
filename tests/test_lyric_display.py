@@ -197,3 +197,13 @@ def test_family_median_display_end_still_hands_off_to_next_start():
     assert result[0]["last_word_end"] == 1.8
     assert result[0]["display_clear"] == 2.3
     assert result[0]["display_clear_method"] == "display_overlap_clipped_at_next_start"
+
+
+def test_family_release_cannot_clear_before_adjusted_pickup():
+    result = propose_display([{
+        "first_word_start": 1.0, "first_word_end": 2.8, "last_word_end": 2.8,
+        "display_release": 1.4,
+    }], 5, policy=DisplayPolicy(family_median_release=True))
+    assert result[0]["display_start"] == pytest.approx(1.85)
+    assert result[0]["display_clear"] == 2.8
+    assert result[0]["display_clear_method"] == "last_word_end"
