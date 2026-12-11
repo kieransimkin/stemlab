@@ -1,4 +1,6 @@
+import hashlib
 import json
+import subprocess
 import wave
 import zipfile
 from pathlib import Path
@@ -81,3 +83,33 @@ def test_master_only_pipeline_and_viewer(tmp_path, monkeypatch):
     assert TimelineEvidence(tmp_path, results.name).digest == report["source"]["sha256"]
     assert messages[-1] == "Writing ZIP archive"
 
+
+@pytest.mark.parametrize("suffix,codec", [
+    ("MP3", "libmp3lame"), ("ogg", "libvorbis"), ("flac", "flac"),
+    ("opus", "libopus"), ("aiff", "pcm_s16be"), ("m4a", "alac"),
+    ("aac", "aac"), ("wma", "wmav2"), ("webm", "libopus"),
+])
+def test_import_preserves_original_and_decodes_audio(tmp_path, suffix, codec):
+    import imageio_ffmpeg
+    import soundfile as sf
+
+    source = tmp_path / f"test recording.{suffix}"
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-f", "lavfi",
+                    "-i", "sine=frequency=440:duration=0.25", "-c:a", codec, str(source)],
+                   check=True)
+    assert wizard.supported_master(source)
+    results = tmp_path / "job" / "analysis"
+    decoded = wizard.prepare_master(source, results, lambda _: None)
+    samples, rate = sf.read(decoded)
+    assert len(samples) / rate >= 0.2 and samples.max() > 0.01
+    manifest = json.loads((results / "source-import.json").read_text())
+    assert (results / manifest["original"]).read_bytes() == source.read_bytes()
+    assert manifest["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert manifest["decoded_sha256"] == hashlib.sha256(decoded.read_bytes()).hexdigest()
+
+
+def test_corrupt_audio_input(tmp_path):
+    source = tmp_path / "invalid.mp3"
+    source.write_bytes(b"broken audio")
+    with pytest.raises(ValueError, match="Cannot decode audio"):
+        wizard.prepare_master(source, tmp_path / "job" / "analysis", lambda _: None)

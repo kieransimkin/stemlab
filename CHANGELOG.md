@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.17.1
+
+- Open common audio formats directly in the desktop wizard and keep the original
+  file alongside the decoded analysis audio and their checksums.
+
+## 1.17.0
 
 - Build a Windows x64 installer, Linux x86-64 AppImage and Apple silicon
   macOS installer in release CI, each verified with the installed wizard.

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import queue
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,9 +37,48 @@ DEEP_OPTIONS = {"run_text_semantics", "run_loops", "run_rudiments", "run_basic_p
                 "run_audio_semantics"}
 
 
+MASTER_SUFFIXES = (
+    ".wav", ".wave", ".mp3", ".flac", ".ogg", ".oga", ".opus", ".aif", ".aiff",
+    ".aifc", ".aac", ".m4a", ".m4b", ".mp4", ".wma", ".asf", ".webm", ".mka",
+    ".mp2", ".ac3", ".caf", ".au", ".snd", ".ape", ".wv", ".amr", ".3gp",
+)
+
+
+def supported_master(path):
+    return path.suffix.lower() in MASTER_SUFFIXES and path.is_file()
+
+
+def prepare_master(source, results, progress):
+    """Keep original bytes and give all analysis backends a common PCM input."""
+    if source.suffix.lower() in {".wav", ".wave"}:
+        return source
+    from imageio_ffmpeg import get_ffmpeg_exe
+    from .util import sha256_file
+
+    originals = results / "original"
+    originals.mkdir(parents=True, exist_ok=True)
+    original = originals / source.name
+    shutil.copyfile(source, original)
+    decoded = results.parent / (source.stem + ".wav")
+    progress(f"Decoding {source.name} for analysis")
+    # Only local file input; never follow playlists or remote media references.
+    process = subprocess.run([
+        get_ffmpeg_exe(), "-nostdin", "-v", "error", "-xerror",
+        "-protocol_whitelist", "file", "-i", str(original), "-map", "0:a:0",
+        "-map_metadata", "-1", "-c:a", "pcm_f32le", "-rf64", "auto", str(decoded),
+    ], capture_output=True, text=True, errors="replace")
+    if process.returncode:
+        raise ValueError(f"Cannot decode audio from {source.name}: {process.stderr.strip()}")
+    provenance = {"original": original.relative_to(results).as_posix(),
+                  "sha256": sha256_file(original), "decoded_sha256": sha256_file(decoded),
+                  "stream": "first audio stream", "encoding": "pcm_f32le"}
+    (results / "source-import.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
+    return decoded
+
+
 def validate(master, archive, selected, models):
-    if not master.is_file() or master.suffix.lower() != ".wav":
-        raise ValueError("Choose a master WAV file.")
+    if not supported_master(master):
+        raise ValueError("Choose a supported master audio file.")
     if archive.suffix.lower() != ".zip" or not archive.parent.is_dir():
         raise ValueError("Choose a ZIP filename in an existing folder.")
     if archive.exists():
@@ -144,7 +184,8 @@ def worker(spec):
     check_cancelled(flag)
     midi_workers, _ = prepare_workers(spec["midi"], "midi", spec["install"])
     evidence_workers, checkpoints = prepare_workers(spec["evidence"], "evidence", spec["install"])
-    config = PipelineConfig(Path(spec["master"]), Path(spec["results"]), tuple(spec["models"]),
+    recording = prepare_master(Path(spec["master"]), Path(spec["results"]), progress)
+    config = PipelineConfig(recording, Path(spec["results"]), tuple(spec["models"]),
                             device=device_string(spec["device"]), bootstrap_external=spec["install"],
                             midi_models=tuple(spec["midi"]), midi_backend_pythons=midi_workers,
                             evidence_models=tuple(spec["evidence"]), evidence_backend_pythons=evidence_workers,
@@ -239,7 +280,8 @@ def launch():
     master, archive = tk.StringVar(), tk.StringVar()
 
     def choose_master():
-        path = filedialog.askopenfilename(filetypes=[("Master WAV", "*.wav")])
+        path = filedialog.askopenfilename(filetypes=[("Audio recordings", tuple("*" + ext for ext in MASTER_SUFFIXES)),
+                                                 ("All files", "*")])
         if path:
             master.set(path)
             archive.set(str(Path(path).with_suffix(".analysis.zip")))
@@ -542,8 +584,8 @@ def launch():
         steps[name].tk_focusNext().focus_set()
 
     def advance():
-        if position == "Master" and (not Path(master.get()).is_file() or Path(master.get()).suffix.lower() != ".wav"):
-            master_error.set("Choose a WAV recording with Browse, or enter its full path.")
+        if position == "Master" and not supported_master(Path(master.get())):
+            master_error.set("Choose a supported audio recording with Browse, or enter its full path.")
             return
         path = route()
         show(path[path.index(position) + 1])
