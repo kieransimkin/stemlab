@@ -5,6 +5,18 @@ description: Use StemLab for audio timing analysis and loopable sections for Sho
 
 # StemLab / DanceFlow
 
+Use native `stemlab lyric-fuse --master ... --lyrics ... --analysis ... -o NEW.json`
+to combine saved CTC, optional-model and Whisper analyses on the exact master
+clock. Prefix generic Whisper reconciliation with `whisper=`. Preserve canonical
+physical lines, repeated occurrences, vocal-part labels, source/child hashes and
+review flags. Related checkpoints remain one family; repaired or unaudited Qwen
+edges cannot become acoustic candidates. Missing observations stay missing.
+The draft supports `lyric-word-check`, `lyric-display` and gated LRC export, but
+requires listening review before adoption. Use `lyric-models` for pinned local
+wav2vec2 base/large and HuBERT choices, and `lyric-ctc --model` with explicit
+occurrence windows; no automatic download or MCP operation is added. See the
+[native fusion guide](https://github.com/kieransimkin/stemlab/blob/main/docs/lyric-fusion.md).
+
 For supplied English lyrics, optional `parakeet_ctc` and `sofa_synthgt` evidence
 workers retain every canonical word occurrence and the original source-frame
 clock. SOFA also saves native phoneme boundaries and pronunciation mappings.

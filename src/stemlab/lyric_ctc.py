@@ -12,6 +12,7 @@ import numpy as np
 
 from .util import sha256_file
 from .word_alignment import TOKEN, normal
+from .lyric_models import DEFAULT_CTC_MODEL, CTC_MODELS, ctc_model
 
 
 CHECKPOINT = "wav2vec2_fairseq_base_ls960_asr_ls960.pth"
@@ -183,29 +184,33 @@ def align_window(
     }
 
 
-def load_model(checkpoint: Path, device: str):
+def load_model(checkpoint: Path, device: str, model_name: str = DEFAULT_CTC_MODEL):
     """Use only the verified local TorchAudio checkpoint; no automatic download."""
+    selected = ctc_model(model_name)
     if (
-        checkpoint.name != CHECKPOINT or not checkpoint.is_file()
-        or sha256_file(checkpoint) != CHECKPOINT_SHA256
+        checkpoint.name != selected.checkpoint or not checkpoint.is_file()
+        or sha256_file(checkpoint) != selected.sha256
     ):
-        raise ValueError(f"Expected a checksum-verified local {CHECKPOINT}")
-    from torchaudio.pipelines import WAV2VEC2_ASR_BASE_960H
+        raise ValueError(f"Expected a checksum-verified local {selected.checkpoint}")
+    from torchaudio import pipelines
 
-    bundle = WAV2VEC2_ASR_BASE_960H
+    bundle = getattr(pipelines, selected.bundle)
     model = bundle.get_model(dl_kwargs={"model_dir": str(checkpoint.parent), "weights_only": True})
-    return model.to(device), tuple(bundle.get_labels())
+    model._stemlab_lyric_model_id = model_name
+    return model.to(device).eval(), tuple(bundle.get_labels())
 
 
 def align_audio(
     audio: Path, lyrics: str, windows: list, checkpoint: Path, *,
     device: str = "cpu", context_seconds: float = 0.8, loaded_model=None,
+    model_name: str = DEFAULT_CTC_MODEL,
 ) -> dict:
     """Align each nonblank lyric occurrence in its caller-supplied search window."""
     import soundfile as sf
     from scipy.signal import resample_poly
     import torch
 
+    selected = ctc_model(model_name)
     if not math.isfinite(context_seconds) or not 0 <= context_seconds <= 3:
         raise ValueError("Model context must be between 0 and 3 seconds")
     canonical = [line for line in lyrics.splitlines() if line.strip()]
@@ -230,7 +235,10 @@ def align_audio(
             bounds.append((start, stop))
         pad = round(context_seconds * sr)
         factor = math.gcd(sr, MODEL_RATE)
-        model, labels = loaded_model or load_model(checkpoint, device)
+        model, labels = loaded_model or load_model(checkpoint, device, model_name)
+        identity = getattr(model, "_stemlab_lyric_model_id", None)
+        if identity != model_name and (identity is not None or model_name != DEFAULT_CTC_MODEL):
+            raise ValueError("Loaded CTC model identity differs from the selected lyric model")
         lines = []
         for occurrence, (line, (start, stop)) in enumerate(zip(canonical, bounds), 1):
             origin, limit = max(0, start - pad), min(frames, stop + pad)
@@ -244,7 +252,7 @@ def align_audio(
                     logits, _ = model(torch.from_numpy(samples).unsqueeze(0).to(device))
                     probs = logits[0].float().log_softmax(dim=-1).cpu().numpy()
                 if len(probs) != 1 + (len(samples) - RECEPTIVE_FIELD) // STRIDE:
-                    raise RuntimeError("Unexpected WAV2VEC2_ASR_BASE_960H emission clock")
+                    raise RuntimeError(f"Unexpected {selected.bundle} emission clock")
                 result = align_window(
                     line, probs, labels, sample_rate=sr, num_frames=frames,
                     input_start_frame=origin, window=(start, stop),
@@ -263,7 +271,8 @@ def align_audio(
             "sample_rate": sr, "num_frames": frames,
         },
         "model": {
-            "name": "WAV2VEC2_ASR_BASE_960H", "checkpoint_sha256": CHECKPOINT_SHA256,
+            "name": selected.bundle, "id": model_name, "family": selected.family,
+            "checkpoint_sha256": selected.sha256, "license": selected.license,
             "torchaudio": version("torchaudio"), "device": device,
             "stride_seconds": STRIDE / MODEL_RATE, "context_seconds": context_seconds,
         },
@@ -281,6 +290,7 @@ def main() -> None:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New JSON file")
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--model", choices=tuple(CTC_MODELS), default=DEFAULT_CTC_MODEL)
     parser.add_argument("--context-seconds", type=float, default=0.8)
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():
@@ -288,7 +298,7 @@ def main() -> None:
     result = align_audio(
         args.audio, args.lyrics.read_text(encoding="utf-8-sig"),
         json.loads(args.windows.read_text(encoding="utf-8-sig")), args.checkpoint,
-        device=args.device, context_seconds=args.context_seconds,
+        device=args.device, context_seconds=args.context_seconds, model_name=args.model,
     )
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2, ensure_ascii=False, allow_nan=False)
