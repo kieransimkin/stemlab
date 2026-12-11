@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.1
+
+- Open common audio formats directly in the desktop wizard and keep the original
+  file alongside the decoded analysis audio and their checksums.
+
 ## 1.18.0
 
 - Add multi-step Undo and Redo, keyboard shortcuts and an optional history

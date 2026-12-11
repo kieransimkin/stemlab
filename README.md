@@ -18,12 +18,20 @@ data directory. This step works offline. Optional models retain their separate
 download and licence requirements. Uninstalling the launcher preserves local
 models and analysis files. Developer builds can still use the CLI below.
 
-Run `stemlab wizard` in a Python environment with Tk. Choose a master WAV,
+Run `stemlab wizard` in a Python environment with Tk. Choose a master recording,
 use **Next** to select analyses, then choose **Analyse and save**. The short
 route on the first page skips the optional settings. Back preserves selections.
+Open WAV, MP3, FLAC, Ogg Vorbis, Opus, AIFF, AAC, M4A (including ALAC), WMA,
+WebM audio and other supported audio containers directly. For example, browse to
+`examples/arcadians/Arcadians - 320kbps.mp3`. For a non-WAV input the wizard
+keeps the original bytes in the ZIP and locally decodes the first audio stream
+to PCM for analysis and StemEdit. The archive records both file hashes.
+
 The wizard covers all six separators, native rhythm and structure, cue snapping,
 Whisper, semantics, loop export, DanceRudiments, and the MIDI and evidence model
 registries. Specialist models show their licence descriptions.
+
+[Walk through all nine wizard screens with Arcadians](docs/wizard-walkthrough.md).
 
 ![Complementary evidence selection in the Python desktop wizard](docs/screenshots/analysis-wizard.png)
 
