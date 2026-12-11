@@ -1,0 +1,82 @@
+name: Desktop installers
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/desktop.yml'
+      - '.github/workflows/release.yml'
+      - 'packaging/desktop/**'
+      - 'scripts/build_desktop.py'
+      - 'scripts/smoke_analysis_wizard.py'
+      - 'src/stemlab/wizard.py'
+      - 'pyproject.toml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Package and exercise ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Prepare Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools xvfb xauth
+
+      - name: Locate Inno Setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $compiler)) { throw "Inno Setup 6 is missing" }
+          Split-Path $compiler | Out-File $env:GITHUB_PATH -Append
+
+      - name: Build offline installer with native CPU wheels
+        run: python scripts/build_desktop.py
+
+      - name: Install Windows package and exercise its registered shortcut
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Get-Item dist-desktop/*.exe
+          $p = Start-Process $installer.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($p.ExitCode) { throw "Installer exited with $($p.ExitCode)" }
+          $link = Join-Path ([Environment]::GetFolderPath('Programs')) 'StemLab.lnk'
+          if (!(Test-Path $link)) { throw "Missing Start menu shortcut" }
+          $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+          $p = Start-Process $shortcut.TargetPath -ArgumentList ($shortcut.Arguments + ' --smoke-test') -Wait -PassThru
+          if ($p.ExitCode) { throw "Installed wizard smoke exited with $($p.ExitCode)" }
+
+      - name: Execute packaged AppImage without requiring FUSE on CI
+        if: runner.os == 'Linux'
+        run: xvfb-run -a dist-desktop/*.AppImage --appimage-extract-and-run --smoke-test
+
+      - name: Install macOS package and exercise app bundle
+        if: runner.os == 'macOS'
+        run: |
+          sudo installer -pkg "$(ls dist-desktop/*.pkg)" -target /
+          /Applications/StemLab.app/Contents/MacOS/StemLab --smoke-test
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stemlab-desktop-${{ matrix.os }}
+          path: dist-desktop/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

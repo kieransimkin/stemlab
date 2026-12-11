@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Build a Windows x64 installer, Linux x86-64 AppImage and Apple silicon
+  macOS installer in release CI, each verified with the installed wizard.
+
 - Add the Python desktop analysis wizard with model setup, progress, ZIP
   export and optional local StemEdit inspection.
 - Add an opt-in family median release policy for lyric display clears. It keeps

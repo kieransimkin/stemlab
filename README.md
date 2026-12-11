@@ -8,6 +8,16 @@ Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopabl
 
 ## Desktop analysis wizard
 
+Download the matching desktop asset from [StemLab releases](https://github.com/kieransimkin/stemlab/releases).
+On Windows x64 run the Setup EXE, then open **StemLab** from Start. On Linux
+x86-64 make the AppImage executable and launch it. On Apple silicon install
+the macOS PKG and open **StemLab** in Applications. These packages are unsigned.
+The first launch installs the bundled Python, analysis and viewer dependencies
+into a version-specific writable runtime under the user's StemLab application
+data directory. This step works offline. Optional models retain their separate
+download and licence requirements. Uninstalling the launcher preserves local
+models and analysis files. Developer builds can still use the CLI below.
+
 Run `stemlab wizard` in a Python environment with Tk. Choose a master WAV,
 use **Next** to select analyses, then choose **Analyse and save**. The short
 route on the first page skips the optional settings. Back preserves selections.
