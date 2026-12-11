@@ -6,10 +6,10 @@
   "duration": 4.518503401360544,
   "provenance": {
     "master_sha256": "2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582",
-    "observation_clock": "exact master-identified native reports"
+    "observation_clock": "exact master-identified native reports or explicitly reviewed mapped requests"
   },
-  "request_sha256": "c0ad46fd24afaf970b77e3d0abc9d2307dd70e419012c1ef1f9670548b2c3113",
-  "canonical_text": "Hello world this is an alignment test",
+  "request_sha256": "7e2f46719bd3746a990cbf36b78ac07d9fb2112ab6f0ef960d95bd3723bdf91d",
+  "canonical_text": "Hello world this is an alignment test\n",
   "review_status": "draft",
   "listening_qa": "pending",
   "minimum_word_seconds": 0.016666666666666666,
@@ -20,7 +20,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 4024,
           "strength": 0.21055021842617955,
@@ -30,7 +30,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 4024,
           "strength": 0.19940261445214277,
@@ -40,7 +40,7 @@
           "competing_families": []
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 4024,
           "strength": 0.1894803151459702,
@@ -52,7 +52,7 @@
       ],
       "release_candidates": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 9757,
           "strength": 0.21055021842617955,
@@ -62,7 +62,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 9316,
           "strength": 0.19940261445214277,
@@ -72,7 +72,7 @@
           "competing_families": []
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 9757,
           "strength": 0.1894803151459702,
@@ -84,7 +84,7 @@
       ],
       "observed_intervals": [],
       "onset": {
-        "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 4024,
         "strength": 0.21055021842617955,
@@ -94,7 +94,7 @@
         "competing_families": []
       },
       "release": {
-        "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 9757,
         "strength": 0.21055021842617955,
@@ -122,7 +122,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 12403,
           "strength": 0.85,
@@ -134,7 +134,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 12403,
           "strength": 0.85,
@@ -146,7 +146,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 12403,
           "strength": 0.85,
@@ -160,7 +160,7 @@
       ],
       "release_candidates": [
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 19900,
           "strength": 0.85,
@@ -172,7 +172,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 20341,
           "strength": 0.85,
@@ -184,7 +184,7 @@
           "competing_families": []
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 21223,
           "strength": 0.85,
@@ -198,26 +198,26 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 12403,
           "end_frame": 20341
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 12403,
           "end_frame": 19900
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 12403,
           "end_frame": 21223
         }
       ],
       "onset": {
-        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
         "family": "hubert_ctc",
         "frame": 12403,
         "strength": 0.85,
@@ -229,7 +229,7 @@
         "competing_families": []
       },
       "release": {
-        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
         "family": "hubert_ctc",
         "frame": 19900,
         "strength": 0.85,
@@ -256,7 +256,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 46360,
           "strength": 0.85,
@@ -268,7 +268,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 46360,
           "strength": 0.85,
@@ -280,7 +280,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 46360,
           "strength": 0.85,
@@ -294,7 +294,7 @@
       ],
       "release_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 49888,
           "strength": 0.85,
@@ -306,7 +306,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 49888,
           "strength": 0.85,
@@ -318,7 +318,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 50329,
           "strength": 0.85,
@@ -332,26 +332,26 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 46360,
           "end_frame": 49888
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 46360,
           "end_frame": 50329
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 46360,
           "end_frame": 49888
         }
       ],
       "onset": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 46360,
         "strength": 0.85,
@@ -363,7 +363,7 @@
         "competing_families": []
       },
       "release": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 49888,
         "strength": 0.85,
@@ -390,7 +390,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 52093,
           "strength": 0.85,
@@ -402,7 +402,7 @@
           "competing_families": []
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 52534,
           "strength": 0.85,
@@ -414,7 +414,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 52534,
           "strength": 0.85,
@@ -428,19 +428,7 @@
       ],
       "release_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-          "family": "wav2vec2_ctc",
-          "frame": 53416,
-          "strength": 0.85,
-          "review_reasons": [],
-          "score": 1.5725,
-          "corroborating_families": [
-            "hubert_ctc"
-          ],
-          "competing_families": []
-        },
-        {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 53416,
           "strength": 0.85,
@@ -452,7 +440,19 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 53416,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 53857,
           "strength": 0.85,
@@ -466,26 +466,26 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 52534,
           "end_frame": 53857
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 52093,
           "end_frame": 53416
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 52534,
           "end_frame": 53416
         }
       ],
       "onset": {
-        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
         "family": "hubert_ctc",
         "frame": 52093,
         "strength": 0.85,
@@ -497,7 +497,7 @@
         "competing_families": []
       },
       "release": {
-        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
         "family": "hubert_ctc",
         "frame": 53416,
         "strength": 0.85,
@@ -524,19 +524,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-          "family": "wav2vec2_ctc",
-          "frame": 55180,
-          "strength": 0.85,
-          "review_reasons": [],
-          "score": 1.5725,
-          "corroborating_families": [
-            "hubert_ctc"
-          ],
-          "competing_families": []
-        },
-        {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 55180,
           "strength": 0.85,
@@ -548,7 +536,19 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 55180,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 55621,
           "strength": 0.85,
@@ -562,19 +562,7 @@
       ],
       "release_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-          "family": "wav2vec2_ctc",
-          "frame": 56062,
-          "strength": 0.85,
-          "review_reasons": [],
-          "score": 1.5725,
-          "corroborating_families": [
-            "hubert_ctc"
-          ],
-          "competing_families": []
-        },
-        {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 56062,
           "strength": 0.85,
@@ -586,7 +574,19 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 56062,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 56503,
           "strength": 0.85,
@@ -600,45 +600,45 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 55621,
           "end_frame": 56503
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 55180,
           "end_frame": 56062
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 55180,
           "end_frame": 56062
         }
       ],
       "onset": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-        "family": "wav2vec2_ctc",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
         "frame": 55180,
         "strength": 0.85,
         "review_reasons": [],
         "score": 1.5725,
         "corroborating_families": [
-          "hubert_ctc"
+          "wav2vec2_ctc"
         ],
         "competing_families": []
       },
       "release": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-        "family": "wav2vec2_ctc",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
         "frame": 56062,
         "strength": 0.85,
         "review_reasons": [],
         "score": 1.5725,
         "corroborating_families": [
-          "hubert_ctc"
+          "wav2vec2_ctc"
         ],
         "competing_families": []
       },
@@ -658,19 +658,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-          "family": "wav2vec2_ctc",
-          "frame": 57385,
-          "strength": 0.85,
-          "review_reasons": [],
-          "score": 1.5725,
-          "corroborating_families": [
-            "hubert_ctc"
-          ],
-          "competing_families": []
-        },
-        {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 57385,
           "strength": 0.85,
@@ -682,7 +670,19 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 57385,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 57826,
           "strength": 0.85,
@@ -696,7 +696,7 @@
       ],
       "release_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 68851,
           "strength": 0.85,
@@ -708,7 +708,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 68851,
           "strength": 0.85,
@@ -720,7 +720,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 68851,
           "strength": 0.85,
@@ -734,45 +734,45 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 57826,
           "end_frame": 68851
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 57385,
           "end_frame": 68851
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 57385,
           "end_frame": 68851
         }
       ],
       "onset": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-        "family": "wav2vec2_ctc",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
         "frame": 57385,
         "strength": 0.85,
         "review_reasons": [],
         "score": 1.5725,
         "corroborating_families": [
-          "hubert_ctc"
+          "wav2vec2_ctc"
         ],
         "competing_families": []
       },
       "release": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
-        "family": "wav2vec2_ctc",
+        "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
         "frame": 68851,
         "strength": 0.85,
         "review_reasons": [],
         "score": 1.5725,
         "corroborating_families": [
-          "hubert_ctc"
+          "wav2vec2_ctc"
         ],
         "competing_families": []
       },
@@ -792,7 +792,7 @@
       "crop_checks": [],
       "onset_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 71497,
           "strength": 0.85,
@@ -804,7 +804,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 71497,
           "strength": 0.85,
@@ -816,7 +816,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 71938,
           "strength": 0.85,
@@ -830,7 +830,7 @@
       ],
       "release_candidates": [
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "frame": 79435,
           "strength": 0.85,
@@ -842,7 +842,7 @@
           "competing_families": []
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "frame": 79435,
           "strength": 0.85,
@@ -854,7 +854,7 @@
           "competing_families": []
         },
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "frame": 79435,
           "strength": 0.85,
@@ -868,26 +868,26 @@
       ],
       "observed_intervals": [
         {
-          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 71497,
           "end_frame": 79435
         },
         {
-          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "source": "b27cbedc9cdbd7d7:HUBERT_ASR_LARGE",
           "family": "hubert_ctc",
           "start_frame": 71938,
           "end_frame": 79435
         },
         {
-          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "source": "f0362a24bf0631f3:WAV2VEC2_ASR_LARGE_LV60K_960H",
           "family": "wav2vec2_ctc",
           "start_frame": 71497,
           "end_frame": 79435
         }
       ],
       "onset": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 71497,
         "strength": 0.85,
@@ -899,7 +899,7 @@
         "competing_families": []
       },
       "release": {
-        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "source": "5da768674ece94ae:WAV2VEC2_ASR_BASE_960H",
         "family": "wav2vec2_ctc",
         "frame": 79435,
         "strength": 0.85,
@@ -926,18 +926,18 @@
     "inputs": [
       {
         "path": "wav2vec2_base_960h.json",
-        "sha256": "b66a183754d833af54cfbbf9a533518c448d5aba322ca960b1bdc2063e4402b8",
-        "bytes": 9638
+        "sha256": "5da768674ece94ae729c095e4899c2db634e0b2ffb9cab99b4bfa45074b0038f",
+        "bytes": 9326
       },
       {
         "path": "hubert_large_960h.json",
-        "sha256": "7121993e5496e924fdff38d9124af6f72fe00f73bfb1caf6e0e603c18ee6f8a3",
-        "bytes": 9632
+        "sha256": "b27cbedc9cdbd7d782ab7aaf6382be5bcd22982e8307b493ce55b707b8ef538a",
+        "bytes": 9320
       },
       {
         "path": "wav2vec2_large_lv60k_960h.json",
-        "sha256": "1755eeff0d536cf27f3cd15c64a326820b098a0bbf65f2b1b6dfb37e166537ca",
-        "bytes": 9656
+        "sha256": "f0362a24bf0631f31281860cc0f26586a4f97d18a04b7768459f1a43d1c7a1bb",
+        "bytes": 9344
       }
     ],
     "vocal_part": "synthetic_speech",
