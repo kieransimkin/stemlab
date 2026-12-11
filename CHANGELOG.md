@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.18.0
+
+- Add multi-step Undo and Redo, keyboard shortcuts and an optional history
+  window with exact before-and-after values in StemEdit.
+
+## 1.17.0
 
 - Build a Windows x64 installer, Linux x86-64 AppImage and Apple silicon
   macOS installer in release CI, each verified with the installed wizard.

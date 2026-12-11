@@ -25,3 +25,7 @@
 .stemlab-timeline .rts-header-end { min-width: 0; flex-wrap: wrap; }
 .stemlab-audition-channel { min-width: 0; max-width: 100%; display: flex; align-items: center; gap: 6px; }
 .stemlab-audition-channel select { min-width: 0; max-width: 32ch; width: 100%; font: inherit; }
+.stemlab-history { width:min(48rem,85vw); max-height:75vh; overflow:auto; color:#eaf0ff; background:#172032; border:1px solid #7083a6; border-radius:.5rem; overflow-wrap:anywhere; }
+.stemlab-history::backdrop { background:rgb(0 0 0 / 55%); }
+.stemlab-history li { margin-block:.45rem; }
+.stemlab-history [aria-current="step"] > strong { color:#a2d8ff; }
