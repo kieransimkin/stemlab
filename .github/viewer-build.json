@@ -38,8 +38,8 @@
     }
   },
   "outputs": {
-    "src/stemlab/web/app.js": "9bd8ae7e0a8772f109fae783424dd68ab3db214685248a909402f158feaede71",
-    "src/stemlab/web/timeline.css": "3fc81c11c1fa01e91adade0820ebe420360dcebd8c3117185766908fed92b44b"
+    "src/stemlab/web/app.js": "d1a5346cf8c276ddef66f30d9835e3deac3c6bc2f1fa94ea399c884ffa2e4213",
+    "src/stemlab/web/timeline.css": "f25b33f4149bc1908af88ce2e9b03b82f8e7957caa02e1083cdc2fd175830704"
   },
   "schema": "stemlab.viewer-build.v1",
   "sources": {
@@ -54,8 +54,9 @@
     "web-client/src/beat-offsets.js": "ecede43b1d49493332efc0ab08efbcd64a46291875e6e453f2c431ff6ff67b18",
     "web-client/src/loops.jsx": "79b5d4f0169231a5c683346eb1854176023fab2595e05f94edd4f074b350591b",
     "web-client/src/lyric-audition.js": "3e87a1865addc616ab7718a4f7e386b660f5f12541f0b108ae8081252105a77c",
-    "web-client/src/timing-editor.css": "d68307a9f46ef8e909863c6b471e2de1d9fb1288732a0eb9a45863e43cf9ac4f",
-    "web-client/src/timing-editor.jsx": "3e3e93a7066169657024d75a165f696032bf472cb8e4f277e3e50b40e23b6e98",
+    "web-client/src/timing-editor.css": "40b8674b11d60d633c552af44162be554dbb3b098c95f6da5c057ab952305085",
+    "web-client/src/timing-editor.jsx": "51c089fdaa580122e1d4ed1d6e3afe7451ac4f08092ec9057558434388c75bdc",
+    "web-client/src/timing-history.js": "c66636e77274c1abd82d5297bc47cb025bd7fab0c4ee163eb52c07e1d2def39b",
     "web-client/src/timing-workflow.js": "b1f0e04b535606e057a2470000e6887cff955034ce37bf7d9b1ee965781b07c7",
     "web-client/vite.config.js": "69f08644b1761c13d8af6f5b5e2e85ed1ba140e71d5371dc5221ebd14bd6476d"
   }

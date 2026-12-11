@@ -1,6 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {SECTION_NAMES,CUE_TYPES,canonicalCue,createAtPlayhead,deleteTimingEvent,shortWordTransitions,updateTimingEvent,toFrame} from './timing-workflow.js';
 import {auditionWords} from './lyric-audition.js';
+import {TimingHistory} from './timing-history.js';
 import './timing-editor.css';
 
 const api = async (hash,method='GET',body=null,endpoint='')=>{
@@ -34,29 +35,38 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
  const [fileKind,setFileKind]=useState('lines');
  const [exportKind,setExportKind]=useState('bundle');
  const [lastExport,setLastExport]=useState(null);
- const playhead=useRef(0),input=useRef(null),docRef=useRef(null),activeHash=useRef(hash),busy=useRef(false);
- docRef.current=doc;
+ const historyWindow=useRef(null);
+ const playhead=useRef(0),input=useRef(null),historyRef=useRef(null),activeHash=useRef(hash),busy=useRef(false);
+ if(!historyRef.current)historyRef.current=new TimingHistory();
+ const history=historyRef.current;
+ const display=()=>{setDoc(history.current);setDirty(history.dirty);};
  const reload=useCallback(async(force=false)=>{
-   if(!force&&docRef.current&&dirty&&!window.confirm('Discard unsaved song timing changes?'))return;
+   if(!force&&history.current&&dirty&&!window.confirm('Discard unsaved song timing changes?'))return;
+   if(busy.current)return;
+   busy.current=true;setWorking(true);
    try{const res=await api(hash);if(!res.available){setNote(res.reason||'Waiting for exact source audio');return;}
      if(activeHash.current!==hash)return;
-     setDoc(res.document);setSaved(res.saved);setRevision(res.revision);setDirty(false);
+     history.reset(res.document);display();setSaved(res.saved);setRevision(res.revision);
      setSelected({kind:'line',id:res.document.lines[0]?.id??null});
      setNote(res.warnings?.join(' · ')||'Song timing loaded · source evidence unchanged');
-   }catch(e){setNote(e.message);}
+   }catch(e){setNote(e.message);}finally{if(activeHash.current===hash){busy.current=false;setWorking(false);}}
  },[hash,dirty]);
  useEffect(()=>{
    if(!enabled)return;
-   activeHash.current=hash;setDoc(null);setRevision(null);setDirty(false);setSelected({kind:'line',id:null});
+   activeHash.current=hash;busy.current=false;history.reset(null);setDoc(null);setRevision(null);setDirty(false);setSelected({kind:'line',id:null});
    void reload(true);
-   const timer=window.setInterval(()=>{if(!docRef.current&&!busy.current)void reload(true);},5000);
-   return()=>window.clearInterval(timer);
+   const timer=window.setInterval(()=>{if(!history.current&&!busy.current)void reload(true);},5000);
+   return()=>{window.clearInterval(timer);activeHash.current=null;};
  },[hash]);
  useEffect(()=>()=>{if(lastExport?.url)URL.revokeObjectURL(lastExport.url);},[lastExport?.url]);
  const edit=useCallback(fn=>{
-  try{const source=docRef.current;if(!source)return;const next=fn(source);setDoc(next);setDirty(true);setNote('Unsaved song timing edits · original evidence preserved');}
+  try{const source=history.current;if(!source||busy.current)return;const next=fn(source);if(!history.record(next))return;display();setNote('Unsaved song timing edits · original evidence preserved');}
   catch(e){setNote(e.message);}
  },[]);
+ const step=direction=>{
+  if(busy.current||!history.step(direction))return;
+  display();setNote(direction<0?'Undid timing edit':'Redid timing edit');
+ };
  const sr=doc?.sample_rate||1,mediaDuration=doc?doc.num_frames/sr:Math.max(0,duration);
  const selectedLine=doc?.lines.find(row=>row.id=== (selected.kind==='line'?selected.id:doc?.words.find(x=>x.id===selected.id)?.line_id))??doc?.lines[0]??null;
  const activeKind=selected.kind;
@@ -91,8 +101,9 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
   try{
    if(variableSelected&&(beatEditor?.dirty||!canVariable))throw new Error('Save/reload the corrected beat map first; an enabled variable clock must refer to the current real beat map');
    const res=await api(hash,'PUT',{document:doc,expected_revision:revision});
-   setDoc(res.document);setRevision(res.revision);setSaved(true);setDirty(false);setNote('Saved exact source-frame corrections · original canonical, cue and ASR files unchanged');
-  }catch(e){setNote(e.message);}finally{setWorking(false);busy.current=false;}
+   if(activeHash.current!==hash)return;
+   history.markSaved(res.document);display();setRevision(res.revision);setSaved(true);setNote('Saved exact source-frame corrections · original canonical, cue and ASR files unchanged');
+  }catch(e){setNote(e.message);}finally{if(activeHash.current===hash){setWorking(false);busy.current=false;}}
  };
  const exportAll=async()=>{
   if(!doc)return;setWorking(true);busy.current=true;
@@ -112,7 +123,7 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
    const item=prepareDownload(...items[exportKind]);
    setLastExport(item);triggerDownload(item);
    setNote(`Download started: ${item.name} (${item.bytes.toLocaleString()} bytes) · use the ready link below if the browser hid or blocked the automatic download`);
-  }catch(e){setNote(e.message)}finally{setWorking(false);busy.current=false;}
+  }catch(e){setNote(e.message)}finally{if(activeHash.current===hash){setWorking(false);busy.current=false;}}
  };
  const importFile=async event=>{
   const file=event.target.files?.[0];event.target.value='';if(!file||!doc)return;
@@ -122,13 +133,13 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
   try{
    const res=await api(hash,'POST',{document:doc,kind:fileKind,format:ext,text:await file.text()},'/import');
    if(activeHash.current!==hash)return;
-   setDoc(res.document);setDirty(true);
+   history.record(res.document,`Imported ${file.name}`);display();
    if(fileKind==='combined'){
     setSelected({kind:'line',id:res.document.lines[0]?.id??null});
     setWordScope('all');setExportKind('combined');
     setNote(`Imported ${res.document.lines.length} lines and ${res.document.words.length} words. Use Save source-frame corrections to keep this draft.`);
    }else setNote(`Imported ${fileKind} for review; not saved until Save corrections`);
-  }catch(e){setNote(e.message);}finally{setWorking(false);busy.current=false;}
+  }catch(e){setNote(e.message);}finally{if(activeHash.current===hash){setWorking(false);busy.current=false;}}
  };
  const inView=row=>{
   const start=row.start_frame??row.frame,end=row.end_frame??start;
@@ -225,6 +236,18 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
     <label><input type="checkbox" checked={doc.review_status==='artist_confirmed'} onChange={e=>edit(x=>({...x,review_status:e.target.checked?'artist_confirmed':'draft'}))}/>Artist-reviewed timing</label>
    </div>
    <div className="stemlab-timing-actions">
+    <button type="button" onClick={()=>historyWindow.current.showModal()}>Show edit history</button>
+    <dialog ref={historyWindow} aria-label="Timing edit history" className="stemlab-history">
+     <h3>Timing edit history</h3>
+     <ol>{history.entries.map((entry,index)=><li key={index} aria-current={index===history.index?'step':undefined}>
+      <strong>{entry.label}</strong>{index===history.index?' · Current step':''}{entry.document===history.saved?' · Saved or loaded state':''}
+      {entry.changes.length>0&&<details><summary>Changed fields ({entry.changes.length})</summary>
+       <ul>{entry.changes.map((change,i)=><li key={i}>{change}</li>)}</ul></details>}
+     </li>)}</ol>
+     <button type="button" autoFocus onClick={()=>historyWindow.current.close()}>Close history</button>
+    </dialog>
+    <button type="button" disabled={working||!history.canUndo} onClick={()=>step(-1)}>Undo timing edit</button>
+    <button type="button" disabled={working||!history.canRedo} onClick={()=>step(1)}>Redo timing edit</button>
     <button type="button" disabled={working||!dirty} onClick={save}>Save source-frame corrections</button>
     <label>Export format <select value={exportKind} onChange={e=>setExportKind(e.target.value)}>
      <option value="bundle">Complete JSON bundle</option><option value="combined">Combined line and word LRC</option><option value="lines">Line LRC</option>
