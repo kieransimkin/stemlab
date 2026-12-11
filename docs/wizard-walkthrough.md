@@ -1,6 +1,6 @@
 # Analyse Arcadians in the desktop wizard
 
-Start StemLab and download the [bundled Arcadians MP3](https://raw.githubusercontent.com/kieransimkin/stemlab/v1.17.1/examples/arcadians/Arcadians%20-%20320kbps.mp3). This run makes a spectrogram of Kieran Simkin’s complete demo recording. Leave the optional analyses unchecked to reproduce it. Each screen below comes from the same run.
+Start StemLab and download the [bundled Arcadians MP3](https://raw.githubusercontent.com/kieransimkin/stemlab/v1.18.1/examples/arcadians/Arcadians%20-%20320kbps.mp3). This run makes a spectrogram of Kieran Simkin’s complete demo recording. Leave the optional analyses unchecked to reproduce it. Each screen below comes from the same run.
 
 ## 1. Choose the recording
 
