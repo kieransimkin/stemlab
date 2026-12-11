@@ -103,6 +103,7 @@ def lyric_display_command(
     pickup_adjustment: Annotated[bool, typer.Option(help="Adjust display starts for unusually long first-word spans")] = True,
     hold_until_next_within: Annotated[float, typer.Option(min=0, max=10, help="Optional display hold through gaps up to this many seconds")] = 0,
     lead_in_seconds: Annotated[float, typer.Option(min=0, max=10, help="Show each line this long before its proposed start; preserve acoustic word edges")] = 0,
+    family_median_release: Annotated[bool, typer.Option("--family-median-release", help="Suggest display clears from independently observed release edges")] = False,
 ):
     """Propose lyric display starts and clears from retained word evidence."""
     from .lyric_display import DisplayPolicy, write_display_report
@@ -112,6 +113,7 @@ def lyric_display_command(
             pickup_fraction=DisplayPolicy().pickup_fraction if pickup_adjustment else 0,
             hold_until_next_within=hold_until_next_within,
             lead_in_seconds=lead_in_seconds,
+            family_median_release=family_median_release,
         )
         report = write_display_report(alignment, output, reference_lrc=reference_lrc, policy=policy)
     except (KeyError, OSError, TypeError, ValueError) as exc:

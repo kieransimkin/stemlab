@@ -4,6 +4,8 @@
 
 - Add the Python desktop analysis wizard with model setup, progress, ZIP
   export and optional local StemEdit inspection.
+- Add an opt-in family median release policy for lyric display clears. It keeps
+  the acoustic release and identifies the observed frame used for the proposal.
 
 ## 1.16.0
 

@@ -112,6 +112,32 @@ with a failed line span or a missing first-word anchor. The CLI reports that hol
 it still saves the evidence draft. Limits remain 64 files/64 MiB, 10,000 words
 and 16 observations per edge. The default minimum word span is 1/60 second.
 
+### Compare display clears
+
+```powershell
+stemlab lyric-display fused-new.json --no-pickup-adjustment --family-median-release -o display-family-median.json
+```
+
+This option reuses the release candidates for the final word of each line. It
+takes the best-ranked observed release in each model family and uses the
+observed frame closest to their median. It needs at least two eligible
+families and an existing valid final-word interval. The original release is
+used when the comparison is unavailable or would clear the line before it
+appears. Repaired or unaudited Qwen observations are excluded.
+
+The report keeps `last_word_end` as the selected acoustic estimate and records
+the chosen frame, source and contributing families in
+`display_release_evidence`. The display clear can still hand off to the next
+line under the ordinary overlap and hold policy. The line's words, first-word
+anchor and artist-approved files retain their own timing authority.
+
+In a synthetic example, the selected acoustic release is 1.60 seconds. The
+three family releases are 1.70, 2.20 and 2.50 seconds. The display clears at the
+observed 2.20-second frame and still reports the 1.60-second acoustic end.
+The [CLI regression](../tests/test_lyric_display.py) runs this example with two
+wav2vec2 variants and a repaired observation. The [existing lyric audition
+demo](lyric-audition.md) shows how to review separate word and line endings.
+
 For an eligible candidate, the existing Python export API remains available:
 
 ```python

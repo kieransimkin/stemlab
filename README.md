@@ -98,6 +98,10 @@ reconciliation. It proposes starts and clears alongside the observed word
 edges. Add `--reference-lrc` to compare against authored display timing for the
 same recording. An optional short gap hold extends the display alone. See the
 [command and worked example](docs/lyric-boundaries.md#draft-and-score-line-display-timing).
+For a fused analysis, `--family-median-release` proposes a display clear from
+observed releases of the final word, with one observation per model family.
+It keeps the selected acoustic release and the source of the proposed display
+cue visible in the report. [Review the release policy](docs/lyric-fusion.md#compare-display-clears).
 For a line that should be readable before singing begins, explicitly use
 `--no-pickup-adjustment --lead-in-seconds 0.25`. This advances line visibility
 without moving word highlights; it cannot repair a wrongly aligned word onset.
