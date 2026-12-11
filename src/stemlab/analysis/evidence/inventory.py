@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 
-def worker_defaults(models, backend_pythons, model_paths):
+def worker_defaults(models, backend_pythons, model_paths, *, family="evidence"):
     pythons, paths = dict(backend_pythons), dict(model_paths)
     configured = os.environ.get("STEMLAB_PROJECT_BACKENDS")
     if not configured or not models:
@@ -19,10 +19,10 @@ def worker_defaults(models, backend_pythons, model_paths):
     document = json.loads(inventory.read_text(encoding="utf-8-sig"))
     if (not isinstance(document, dict)
             or document.get("schema") != "stemlab.local-backend-inventory.v1"
-            or not isinstance(document.get("evidence"), dict)):
-        raise ValueError("Invalid host evidence worker inventory")
+            or not isinstance(document.get(family), dict)):
+        raise ValueError(f"Invalid host {family} worker inventory")
     for model in models:
-        row = document["evidence"].get(model)
+        row = document[family].get(model)
         if row is None:
             continue
         if not isinstance(row, dict):

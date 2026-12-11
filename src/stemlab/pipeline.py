@@ -468,6 +468,7 @@ def run_pipeline(config: PipelineConfig, progress: ProgressFn | None = None) -> 
                 audio_semantic_model=config.audio_semantic_model,
                 run_basic_pitch=config.run_basic_pitch,
                 midi_models=config.midi_models,
+                midi_backend_pythons=config.midi_backend_pythons,
                 midi_target=config.midi_target,
                 midi_allow_downloads=config.midi_allow_downloads,
                 midi_max_stems=config.midi_max_stems,

@@ -9,6 +9,10 @@ permissions:
   contents: read
 
 jobs:
+  desktop-installers:
+    name: Build and exercise desktop installers
+    uses: ./.github/workflows/desktop.yml
+
   arcadians-demo:
     name: Build Arcadians audio-synchronised movement demo
     uses: ./.github/workflows/arcadians-demo.yml
@@ -30,7 +34,7 @@ jobs:
       contents: read
 
   release-build:
-    needs: [codex-package, arcadians-demo, onefile-cli]
+    needs: [codex-package, arcadians-demo, onefile-cli, desktop-installers]
     name: Build and validate StemLab release
     runs-on: ubuntu-22.04
     steps:
@@ -108,9 +112,22 @@ jobs:
           name: stemlab-arcadians-release-assets
           path: arcadians-release
 
-      - name: Assemble StemLab release directory and manifest
+      - name: Retrieve validated desktop installers
+        uses: actions/download-artifact@v5
+        with:
+          pattern: stemlab-desktop-*
+          path: desktop-release
+          merge-multiple: true
+
+      - name: Assemble StemLab release directory and checksums
         run: |
           mkdir -p dist-release
+          version=$(python -c "from stemlab import __version__; print(__version__)")
+          for suffix in windows-x64-setup.exe linux-x86_64.AppImage macOS-arm64.pkg; do
+            test -s "desktop-release/StemLab-$version-$suffix"
+            cp "desktop-release/StemLab-$version-$suffix" dist-release/
+          done
+          chmod +x "dist-release/StemLab-$version-linux-x86_64.AppImage"
           cp dist/* dist-release/
           cp codex-release/* dist-release/
           cp arcadians-release/* dist-release/
