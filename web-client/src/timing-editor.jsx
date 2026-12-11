@@ -39,7 +39,7 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
  const playhead=useRef(0),input=useRef(null),historyRef=useRef(null),activeHash=useRef(hash),busy=useRef(false);
  if(!historyRef.current)historyRef.current=new TimingHistory();
  const history=historyRef.current;
- const display=()=>{setDoc(history.current);setDirty(history.dirty);};
+ const display=useCallback(()=>{setDoc(history.current);setDirty(history.dirty);},[history]);
  const reload=useCallback(async(force=false)=>{
    if(!force&&history.current&&dirty&&!window.confirm('Discard unsaved song timing changes?'))return;
    if(busy.current)return;
@@ -63,10 +63,28 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
   try{const source=history.current;if(!source||busy.current)return;const next=fn(source);if(!history.record(next))return;display();setNote('Unsaved song timing edits · original evidence preserved');}
   catch(e){setNote(e.message);}
  },[]);
- const step=direction=>{
-  if(busy.current||!history.step(direction))return;
+ const step=useCallback(direction=>{
+  if(busy.current||!history.step(direction))return false;
   display();setNote(direction<0?'Undid timing edit':'Redid timing edit');
- };
+  return true;
+ },[display,history]);
+ useEffect(()=>{
+  if(!enabled||!open)return;
+  const handleHistoryShortcut=event=>{
+   if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey===event.metaKey)return;
+   const target=event.target;
+   if(target instanceof HTMLElement){
+    if(target.isContentEditable||target.closest('textarea, input:not([type]), input[type="text"], input[type="number"], input[type="search"]'))return;
+    const modal=target.closest('dialog');
+    if(modal&&modal!==historyWindow.current)return;
+   }
+   const key=event.key.toLowerCase();
+   if(key==='z'&&step(event.shiftKey?1:-1))event.preventDefault();
+   if(key==='y'&&event.ctrlKey&&!event.shiftKey&&step(1))event.preventDefault();
+  };
+  document.addEventListener('keydown',handleHistoryShortcut);
+  return()=>document.removeEventListener('keydown',handleHistoryShortcut);
+ },[enabled,open,step]);
  const sr=doc?.sample_rate||1,mediaDuration=doc?doc.num_frames/sr:Math.max(0,duration);
  const selectedLine=doc?.lines.find(row=>row.id=== (selected.kind==='line'?selected.id:doc?.words.find(x=>x.id===selected.id)?.line_id))??doc?.lines[0]??null;
  const activeKind=selected.kind;
@@ -246,8 +264,8 @@ export function useTimingEditor(hash,duration,beatEditor,enabled=true){
      </li>)}</ol>
      <button type="button" autoFocus onClick={()=>historyWindow.current.close()}>Close history</button>
     </dialog>
-    <button type="button" disabled={working||!history.canUndo} onClick={()=>step(-1)}>Undo timing edit</button>
-    <button type="button" disabled={working||!history.canRedo} onClick={()=>step(1)}>Redo timing edit</button>
+    <button type="button" disabled={working||!history.canUndo} aria-keyshortcuts="Control+Z Meta+Z" onClick={()=>step(-1)}>Undo timing edit</button>
+    <button type="button" disabled={working||!history.canRedo} aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" onClick={()=>step(1)}>Redo timing edit</button>
     <button type="button" disabled={working||!dirty} onClick={save}>Save source-frame corrections</button>
     <label>Export format <select value={exportKind} onChange={e=>setExportKind(e.target.value)}>
      <option value="bundle">Complete JSON bundle</option><option value="combined">Combined line and word LRC</option><option value="lines">Line LRC</option>

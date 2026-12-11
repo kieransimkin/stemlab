@@ -30,14 +30,24 @@ def check(page, screenshot=None):
     bpm = page.get_by_label('Fixed BPM')
     bpm.fill('125')
     bpm.fill('130')
+    draft_text = page.get_by_placeholder('Lyrics line')
+    draft_text.press_sequentially('Draft')
+    page.keyboard.press('Control+z')
+    assert bpm.input_value() == '130' and draft_text.input_value() == ''
     undo = page.get_by_role('button', name='Undo timing edit')
     redo = page.get_by_role('button', name='Redo timing edit')
     undo.click()
     assert bpm.input_value() == '125'
-    undo.click()
+    page.get_by_role('button', name='Show edit history').focus()
+    page.keyboard.press('Control+z')
     assert bpm.input_value() == '120' and undo.is_disabled()
-    redo.click()
-    redo.click()
+    page.keyboard.press('Control+y')
+    assert bpm.input_value() == '125'
+    page.keyboard.press('Control+Shift+z')
+    assert bpm.input_value() == '130'
+    page.keyboard.press('Meta+z')
+    assert bpm.input_value() == '125'
+    page.keyboard.press('Meta+Shift+z')
     assert bpm.input_value() == '130' and redo.is_disabled()
     page.get_by_role('button', name='Show edit history').click()
     dialog = page.get_by_role('dialog', name='Timing edit history')

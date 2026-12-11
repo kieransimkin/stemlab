@@ -771,7 +771,7 @@ unchanged.** The web service supports:
   word LRC/TSV/JSON, and canonical cue-section LRC),
 - `POST /api/{sha256}/song-timing/preview` (strict validation and export without saving).
 
-Use **Undo timing edit** and **Redo timing edit** to step through the last 60 changes, including imports. Open **Show edit history** to see the current step and expand any edit for exact before-and-after values, including affected child words. Saving keeps the session history. Reloading or opening another recording starts a new history. Editing after undo replaces the redo branch.
+Use **Undo timing edit** and **Redo timing edit** to step through the last 60 changes, including imports. With focus outside a typing field, press **Ctrl+Z** or **Cmd+Z** to undo and **Ctrl+Shift+Z**, **Cmd+Shift+Z** or **Ctrl+Y** to redo. Open **Show edit history** to see the current step and expand any edit for exact before-and-after values, including affected child words. Saving keeps the session history. Reloading or opening another recording starts a new history. Editing after undo replaces the redo branch.
 
 ![Timing edit history displaying two tempo changes and the expanded before-and-after BPM values](docs/screenshots/stemedit-history.png)
 
