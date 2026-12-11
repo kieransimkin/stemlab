@@ -9,7 +9,8 @@ SHA-256 `2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582`.
 The three CTC JSON files retain actual model outputs, checkpoint hashes,
 canonical words, free-decoded letter traces and review flags. Weights and artist
 recordings are not distributed. All three passes used the same full-fixture
-search window, 0.8 seconds of requested context, and Torch/TorchAudio 2.9.1+cpu.
+search window and 0.8 seconds of requested context. The retained native reports
+record TorchAudio 2.11.0 on CPU; the older workers' library versions are separate.
 
 `fused.json` imports those reports with StemLab's native fusion API. It selects
 only original observed edges, groups the two wav2vec2 variants into one family,
