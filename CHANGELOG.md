@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add an opt-in family median release policy for lyric display clears. It keeps
+  the acoustic release and identifies the observed frame used for the proposal.
+
 ## 1.16.0
 
 - Add pinned local HuBERT large and wav2vec2 large LV-60k acoustic views beside

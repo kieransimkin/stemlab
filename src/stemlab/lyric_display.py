@@ -22,9 +22,12 @@ class DisplayPolicy:
     max_pickup_shift: float = 1.20
     hold_until_next_within: float = 0
     lead_in_seconds: float = 0
+    family_median_release: bool = False
 
     def __post_init__(self):
         values = asdict(self)
+        if type(values.pop("family_median_release")) is not bool:
+            raise ValueError("Family median release selection must be true or false")
         if not all(math.isfinite(value) and value >= 0 for value in values.values()):
             raise ValueError("Display timing parameters must be finite and nonnegative")
         if self.pickup_fraction > 1 or max(
@@ -56,6 +59,12 @@ def propose_display(
             raise ValueError(f"Invalid first-word end for line {i + 1}")
         if release is not None and not (0 < release <= duration and (onset is None or onset < release)):
             raise ValueError(f"Invalid last-word end for line {i + 1}")
+        display_release = line.get("display_release") if policy.family_median_release else None
+        if display_release is not None and not (
+            release is not None and math.isfinite(display_release)
+            and 0 < display_release <= duration and (onset is None or onset < display_release)
+        ):
+            raise ValueError(f"Invalid display release for line {i + 1}")
         shift = 0.0
         if first_end is not None:
             shift = min(
@@ -85,12 +94,16 @@ def propose_display(
             "display_clear_method": "unknown",
         })
     for i, row in enumerate(result):
-        end, start = row["last_word_end"], row["display_start"]
+        start = row["display_start"]
+        display_release = lines[i].get("display_release") if policy.family_median_release else None
+        if display_release is not None and start is not None and display_release <= start:
+            display_release = None
+        end = row["last_word_end"] if display_release is None else display_release
         if end is None:
             continue
         # Do not jump across a missing occurrence to the next available line.
         next_start = result[i + 1]["display_start"] if i + 1 < len(result) else None
-        clear, method = end, "last_word_end"
+        clear, method = end, "last_word_end" if display_release is None else "family_median_release"
         if next_start is not None and (
             next_start < clear or (policy.hold_until_next_within > 0 and next_start - end <= policy.hold_until_next_within)
         ):
@@ -160,7 +173,43 @@ def read_display_reference(text: str, duration: float) -> list[dict]:
     return rows
 
 
-def _line_observations(source: dict) -> tuple[float, list[dict], list[dict]]:
+def _family_display_release(last_word: dict, rate: int, duration: float) -> dict | None:
+    """Pick an observed release near the median of equally represented model families."""
+    from .lyric_fusion import REPAIRED
+
+    best = {}
+    for candidate in last_word.get("release_candidates", ()) or ():
+        if not isinstance(candidate, dict):
+            continue
+        frame, score = candidate.get("frame"), candidate.get("score")
+        family, source = candidate.get("family"), candidate.get("source")
+        flags = candidate.get("review_reasons", ())
+        if (
+            not isinstance(family, str) or not family or not isinstance(source, str) or not source
+            or type(frame) is not int
+            or not last_word["start"] < frame / rate <= duration
+            or type(score) not in (int, float) or not math.isfinite(score)
+            or not isinstance(flags, (tuple, list))
+            or any(flag in REPAIRED for flag in flags if isinstance(flag, str))
+        ):
+            continue
+        current = best.get(family)
+        if current is None or score > current["score"]:
+            best[family] = candidate
+    if len(best) < 2:
+        return None
+    midpoint = statistics.median(candidate["frame"] for candidate in best.values())
+    selected = min(best.values(), key=lambda c: (
+        abs(c["frame"] - midpoint), abs(c["frame"] / rate - last_word["end"]), c["frame"]
+    ))
+    return {
+        "frame": selected["frame"], "time": selected["frame"] / rate,
+        "family": selected["family"], "source": selected["source"],
+        "families": sorted(best),
+    }
+
+
+def _line_observations(source: dict, *, policy: DisplayPolicy) -> tuple[float, list[dict], list[dict]]:
     schema = source.get("schema")
     ensemble = schema == "stemlab.lyric-ensemble-draft.v1"
     if not ensemble and schema != "stemlab.canonical-word-reconciliation.v1":
@@ -192,8 +241,15 @@ def _line_observations(source: dict) -> tuple[float, list[dict], list[dict]]:
         end = last["end"] if observed(last) else None
         if a is not None and end is not None and end <= a:
             end = None
-        groups.append(dict(first_word_start=a, first_word_end=b, last_word_end=end))
-        metadata.append(dict(physical_lyric_line=physical, text=text))
+        group = dict(first_word_start=a, first_word_end=b, last_word_end=end)
+        meta = dict(physical_lyric_line=physical, text=text)
+        if policy.family_median_release and ensemble and a is not None and end is not None:
+            alternative = _family_display_release(last, source["sample_rate"], duration)
+            if alternative is not None:
+                group["display_release"] = alternative["time"]
+                meta["display_release_evidence"] = alternative
+        groups.append(group)
+        metadata.append(meta)
     if not groups or words:
         raise ValueError("Expected the words to refer to nonblank canonical lyric lines")
     return duration, groups, metadata
@@ -208,7 +264,7 @@ def write_display_report(
         raise ValueError("Output already exists; choose a new evidence file")
     raw = alignment.read_bytes()
     source = json.loads(raw.decode("utf-8-sig"))
-    duration, groups, metadata = _line_observations(source)
+    duration, groups, metadata = _line_observations(source, policy=policy)
     proposed = propose_display(groups, duration, policy=policy)
     result = {
         "schema": "stemlab.lyric-display-proposals.v1", "duration": duration,

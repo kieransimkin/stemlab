@@ -131,3 +131,79 @@ def test_cli_scores_authored_hold_and_preserves_both_sources(tmp_path):
     result = CliRunner().invoke(app, ["lyric-display", str(source), "--reference-lrc", str(unrelated), "-o", str(absent)])
     assert result.exit_code != 0 and "same lyrics" in result.output
     assert not absent.exists()
+
+
+def test_family_median_clear_uses_one_edge_per_family_and_keeps_acoustic_end(tmp_path):
+    def observation(family, frame, score=.8, flags=(), source=None):
+        return dict(family=family, source=source or family, frame=frame,
+                    score=score, review_reasons=list(flags))
+
+    source = tmp_path / "ensemble.json"
+    raw = json.dumps({
+        "schema": "stemlab.lyric-ensemble-draft.v1",
+        "canonical_text": "One\nTwo",
+        "duration": 8,
+        "sample_rate": 100,
+        "words": [
+            {
+                "line": 1, "word": "One", "onset": {"frame": 100}, "release": {"frame": 160},
+                "release_candidates": [
+                    observation("wav2vec2_ctc", 170, .9, source="large"),
+                    observation("wav2vec2_ctc", 165, .7, source="base"),
+                    observation("hubert_ctc", 220),
+                    observation("whisper", 250),
+                    observation("qwen", 500, .99, ("qwen_upstream_timestamp_repair",)),
+                    observation("outside_recording", 820),
+                ],
+            },
+            {
+                "line": 2, "word": "Two", "onset": {"frame": 300}, "release": {"frame": 350},
+                "release_candidates": [
+                    observation("wav2vec2_ctc", 380, source="base"),
+                    observation("wav2vec2_ctc", 390, source="large"),
+                ],
+            },
+        ],
+    })
+    source.write_text(raw, encoding="utf-8")
+    default = tmp_path / "default.json"
+    revised = tmp_path / "family.json"
+    runner = CliRunner()
+    for path, options in [(default, []), (revised, ["--family-median-release"])]:
+        run = runner.invoke(app, ["lyric-display", str(source), "-o", str(path), *options])
+        assert run.exit_code == 0, run.output
+    base = json.loads(default.read_text(encoding="utf-8"))
+    report = json.loads(revised.read_text(encoding="utf-8"))
+    first, second = report["lines"]
+    assert base["lines"][0]["display_clear"] == 1.6
+    assert first["display_start"] == 1
+    assert first["last_word_end"] == 1.6
+    assert first["display_clear"] == 2.2
+    assert first["display_clear_method"] == "family_median_release"
+    assert first["display_release_evidence"] == {
+        "frame": 220, "time": 2.2, "family": "hubert_ctc", "source": "hubert_ctc",
+        "families": ["hubert_ctc", "wav2vec2_ctc", "whisper"],
+    }
+    assert second["display_clear"] == 3.5
+    assert "display_release_evidence" not in second
+    assert source.read_text(encoding="utf-8") == raw
+
+
+def test_family_median_display_end_still_hands_off_to_next_start():
+    result = propose_display([
+        {"first_word_start": 1, "last_word_end": 1.8, "display_release": 2.6},
+        {"first_word_start": 2.3, "last_word_end": 3.2},
+    ], 5, policy=DisplayPolicy(family_median_release=True))
+    assert result[0]["last_word_end"] == 1.8
+    assert result[0]["display_clear"] == 2.3
+    assert result[0]["display_clear_method"] == "display_overlap_clipped_at_next_start"
+
+
+def test_family_release_cannot_clear_before_adjusted_pickup():
+    result = propose_display([{
+        "first_word_start": 1.0, "first_word_end": 2.8, "last_word_end": 2.8,
+        "display_release": 1.4,
+    }], 5, policy=DisplayPolicy(family_median_release=True))
+    assert result[0]["display_start"] == pytest.approx(1.85)
+    assert result[0]["display_clear"] == 2.8
+    assert result[0]["display_clear_method"] == "last_word_end"
