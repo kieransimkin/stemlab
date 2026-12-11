@@ -60,7 +60,20 @@ def _download(url: str, path: Path) -> Path:
         return path
     tmp = path.with_suffix(path.suffix + ".part")
     with urllib.request.urlopen(url) as r, tmp.open("wb") as f:
-        shutil.copyfileobj(r, f, 1024 * 1024)
+        if os.environ.get("STEMLAB_DOWNLOAD_PROGRESS") == "1":
+            total = r.headers.get("Content-Length")
+            received = 0
+            announced = -1
+            while block := r.read(1024 * 1024):
+                f.write(block)
+                received += len(block)
+                interval = received // (8 * 1024 * 1024)
+                if interval != announced:
+                    print(f"Downloading {path.name}: {received:,} / {total or 'unknown'} bytes", flush=True)
+                    announced = interval
+            print(f"Downloaded {path.name}: {received:,} bytes", flush=True)
+        else:
+            shutil.copyfileobj(r, f, 1024 * 1024)
     tmp.replace(path)
     return path
 

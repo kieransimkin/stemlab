@@ -6,7 +6,30 @@ By **[Kieran Simkin](https://kieransimkin.co.uk/)** · [DanceFlow ecosystem](htt
 
 Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopable sections for Shorts. https://kieransimkin.co.uk/
 
+## Desktop analysis wizard
+
+Run `stemlab wizard` in a Python environment with Tk. Choose a master WAV,
+use **Next** to select analyses, then choose **Analyse and save**. The short
+route on the first page skips the optional settings. Back preserves selections.
+The wizard covers all six separators, native rhythm and structure, cue snapping,
+Whisper, semantics, loop export, DanceRudiments, and the MIDI and evidence model
+registries. Specialist models show their licence descriptions.
+
+![Complementary evidence selection in the Python desktop wizard](docs/screenshots/analysis-wizard.png)
+
+Setup checks the selected package extras and prepares supported runtimes. The
+progress page displays installer output, bootstrap download bytes where available
+and the current analysis stage. Configured specialist workers take precedence.
+External research bridges and separately licensed checkpoint bundles need their
+documented host setup. Cancellation takes effect between operations.
+
+The ZIP contains the original audio, native reports and generated artifacts.
+Choose a new destination for each export. Select **Open result in StemEdit**
+to inspect the saved analysis in the local timeline. Keep the wizard open
+during inspection. The viewer session lasts up to an hour.
+
 ## Complete lyric-line gates and separate vocal parts
+
 
 Use **`stemlab lyric-fuse`** to combine saved native analyses into one source-bound
 word candidate, with each selected onset and release traced to an actual model

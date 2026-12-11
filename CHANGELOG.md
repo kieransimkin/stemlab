@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the Python desktop analysis wizard with model setup, progress, ZIP
+  export and optional local StemEdit inspection.
+
 ## 1.16.0
 
 - Add pinned local HuBERT large and wav2vec2 large LV-60k acoustic views beside

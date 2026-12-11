@@ -1,5 +1,9 @@
 # Agent instructions for StemLab
 
+For desktop wizard changes, preserve explicit model selection, project-local
+workers, and the native analysis and timeline contracts. Test the Tk flow
+with `python scripts/smoke_analysis_wizard.py` using its synthetic recording.
+
 ## Lyric recovery and export gates
 
 - Check the current official release and actual imported runtime before each new workflow run.

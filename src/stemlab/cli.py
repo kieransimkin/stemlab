@@ -35,6 +35,13 @@ register_beat_offset_commands(app, console)
 register_beat_comparison_commands(app, console)
 
 
+@app.command()
+def wizard():
+    """Choose a master, analysis options and ZIP destination in a Python desktop wizard."""
+    from .wizard import launch
+    launch()
+
+
 @app.command("export-timeline")
 def export_timeline_command(
     results: Annotated[Path, typer.Argument(exists=True, file_okay=False)],

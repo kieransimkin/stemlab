@@ -106,3 +106,4 @@ class PipelineConfig:
 
     # None keeps the existing shared separation / detector device.
     whisper_device: str | None = None
+    midi_backend_pythons: dict[str, str] = field(default_factory=dict)

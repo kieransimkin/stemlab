@@ -56,6 +56,7 @@ def run_comprehensive_analysis(
     audio_semantic_model: str = "OpenMuQ/MuQ-MuLan-large",
     run_basic_pitch: bool = False,
     midi_models: tuple[str, ...] = (),
+    midi_backend_pythons: dict[str, str] | None = None,
     midi_target: str = "auto",
     midi_allow_downloads: bool = False,
     midi_max_stems: int = 6,
@@ -199,6 +200,7 @@ def run_comprehensive_analysis(
             from .midi import MidiConfig, analyze_midi
             return analyze_midi(master, root / "midi", stems=stems, progress=progress,
                                 config=MidiConfig(models=tuple(midi_models), target=midi_target,
+                                                  backend_pythons=midi_backend_pythons or {},
                                                   allow_downloads=midi_allow_downloads,
                                                   max_stems=midi_max_stems, device=device,
                                                   timeout_seconds=midi_timeout_seconds,
