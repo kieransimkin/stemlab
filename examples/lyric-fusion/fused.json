@@ -1,0 +1,1045 @@
+{
+  "schema": "stemlab.lyric-ensemble-draft.v1",
+  "source_sha256": "2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582",
+  "sample_rate": 22050,
+  "num_frames": 99633,
+  "duration": 4.518503401360544,
+  "provenance": {
+    "master_sha256": "2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582",
+    "observation_clock": "exact master-identified native reports"
+  },
+  "request_sha256": "c0ad46fd24afaf970b77e3d0abc9d2307dd70e419012c1ef1f9670548b2c3113",
+  "canonical_text": "Hello world this is an alignment test",
+  "review_status": "draft",
+  "listening_qa": "pending",
+  "minimum_word_seconds": 0.016666666666666666,
+  "words": [
+    {
+      "line": 1,
+      "word": "Hello",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 4024,
+          "strength": 0.21055021842617955,
+          "review_reasons": [],
+          "score": 0.21055,
+          "corroborating_families": [],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 4024,
+          "strength": 0.19940261445214277,
+          "review_reasons": [],
+          "score": 0.199403,
+          "corroborating_families": [],
+          "competing_families": []
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 4024,
+          "strength": 0.1894803151459702,
+          "review_reasons": [],
+          "score": 0.18948,
+          "corroborating_families": [],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 9757,
+          "strength": 0.21055021842617955,
+          "review_reasons": [],
+          "score": 0.21055,
+          "corroborating_families": [],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 9316,
+          "strength": 0.19940261445214277,
+          "review_reasons": [],
+          "score": 0.199403,
+          "corroborating_families": [],
+          "competing_families": []
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 9757,
+          "strength": 0.1894803151459702,
+          "review_reasons": [],
+          "score": 0.18948,
+          "corroborating_families": [],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [],
+      "onset": {
+        "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 4024,
+        "strength": 0.21055021842617955,
+        "review_reasons": [],
+        "score": 0.21055,
+        "corroborating_families": [],
+        "competing_families": []
+      },
+      "release": {
+        "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 9757,
+        "strength": 0.21055021842617955,
+        "review_reasons": [],
+        "score": 0.21055,
+        "corroborating_families": [],
+        "competing_families": []
+      },
+      "interval_supporting_families": [],
+      "review_reasons": [
+        "onset_single_family",
+        "onset_weak_evidence",
+        "release_single_family",
+        "release_weak_evidence",
+        "no_strong_matching_complete_interval"
+      ],
+      "index": 0,
+      "start": 0.18249433106575963,
+      "end": 0.44249433106575964,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "world",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 12403,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 12403,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 12403,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 19900,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 20341,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 21223,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.464125,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 12403,
+          "end_frame": 20341
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 12403,
+          "end_frame": 19900
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 12403,
+          "end_frame": 21223
+        }
+      ],
+      "onset": {
+        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
+        "frame": 12403,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "wav2vec2_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
+        "frame": 19900,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.536375,
+        "corroborating_families": [
+          "wav2vec2_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 1,
+      "start": 0.5624943310657596,
+      "end": 0.9024943310657596,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "this",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 46360,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 46360,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 46360,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 49888,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 49888,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 50329,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 46360,
+          "end_frame": 49888
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 46360,
+          "end_frame": 50329
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 46360,
+          "end_frame": 49888
+        }
+      ],
+      "onset": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 46360,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 49888,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.536375,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 2,
+      "start": 2.10249433106576,
+      "end": 2.2624943310657595,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "is",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 52093,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 52534,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 52534,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 53416,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 53416,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 53857,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 52534,
+          "end_frame": 53857
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 52093,
+          "end_frame": 53416
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 52534,
+          "end_frame": 53416
+        }
+      ],
+      "onset": {
+        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
+        "frame": 52093,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.512292,
+        "corroborating_families": [
+          "wav2vec2_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+        "family": "hubert_ctc",
+        "frame": 53416,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "wav2vec2_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 3,
+      "start": 2.3624943310657596,
+      "end": 2.4224943310657596,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "an",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 55180,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 55180,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 55621,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 56062,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 56062,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 56503,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.536375,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 55621,
+          "end_frame": 56503
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 55180,
+          "end_frame": 56062
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 55180,
+          "end_frame": 56062
+        }
+      ],
+      "onset": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 55180,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 56062,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 4,
+      "start": 2.5024943310657597,
+      "end": 2.5424943310657597,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "alignment",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 57385,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 57385,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 57826,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 68851,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 68851,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 68851,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 57826,
+          "end_frame": 68851
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 57385,
+          "end_frame": 68851
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 57385,
+          "end_frame": 68851
+        }
+      ],
+      "onset": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 57385,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 68851,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 5,
+      "start": 2.60249433106576,
+      "end": 3.12249433106576,
+      "match": "exact"
+    },
+    {
+      "line": 1,
+      "word": "test",
+      "crop_checks": [],
+      "onset_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 71497,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 71497,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 71938,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.512292,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "release_candidates": [
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 79435,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "frame": 79435,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "wav2vec2_ctc"
+          ],
+          "competing_families": []
+        },
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "frame": 79435,
+          "strength": 0.85,
+          "review_reasons": [],
+          "score": 1.5725,
+          "corroborating_families": [
+            "hubert_ctc"
+          ],
+          "competing_families": []
+        }
+      ],
+      "observed_intervals": [
+        {
+          "source": "b66a183754d833af:WAV2VEC2_ASR_BASE_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 71497,
+          "end_frame": 79435
+        },
+        {
+          "source": "7121993e5496e924:HUBERT_ASR_LARGE",
+          "family": "hubert_ctc",
+          "start_frame": 71938,
+          "end_frame": 79435
+        },
+        {
+          "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+          "family": "wav2vec2_ctc",
+          "start_frame": 71497,
+          "end_frame": 79435
+        }
+      ],
+      "onset": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 71497,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.512292,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "release": {
+        "source": "1755eeff0d536cf2:WAV2VEC2_ASR_LARGE_LV60K_960H",
+        "family": "wav2vec2_ctc",
+        "frame": 79435,
+        "strength": 0.85,
+        "review_reasons": [],
+        "score": 1.5725,
+        "corroborating_families": [
+          "hubert_ctc"
+        ],
+        "competing_families": []
+      },
+      "interval_supporting_families": [
+        "hubert_ctc",
+        "wav2vec2_ctc"
+      ],
+      "review_reasons": [],
+      "index": 6,
+      "start": 3.2424943310657595,
+      "end": 3.60249433106576,
+      "match": "exact"
+    }
+  ],
+  "fusion": {
+    "schema": "stemlab.lyric-fusion.v1",
+    "inputs": [
+      {
+        "path": "wav2vec2_base_960h.json",
+        "sha256": "b66a183754d833af54cfbbf9a533518c448d5aba322ca960b1bdc2063e4402b8",
+        "bytes": 9638
+      },
+      {
+        "path": "hubert_large_960h.json",
+        "sha256": "7121993e5496e924fdff38d9124af6f72fe00f73bfb1caf6e0e603c18ee6f8a3",
+        "bytes": 9632
+      },
+      {
+        "path": "wav2vec2_large_lv60k_960h.json",
+        "sha256": "1755eeff0d536cf27f3cd15c64a326820b098a0bbf65f2b1b6dfb37e166537ca",
+        "bytes": 9656
+      }
+    ],
+    "vocal_part": "synthetic_speech",
+    "part_assignment": "caller_label; no simultaneous-voice inference",
+    "excluded_observations": [],
+    "skipped_inputs": [],
+    "model_families": [
+      "hubert_ctc",
+      "wav2vec2_ctc"
+    ],
+    "policy": "Original observed edges only; one vote per family. Upstream repaired or unaudited Qwen edges are retained as excluded evidence, never selected as acoustic boundaries."
+  },
+  "accepted": false,
+  "canonical_timing_adoption": false,
+  "canonical_words": 7,
+  "matched_words": 7,
+  "match_ratio": 1.0,
+  "threshold_pass": true,
+  "word_quality": {
+    "schema": "stemlab.lyric-word-quality.v1",
+    "canonical_words": 7,
+    "supplied_words": 7,
+    "timed_words": 7,
+    "missing_words": 0,
+    "invalid_words": 0,
+    "words_without_presentation_frame": 0,
+    "canonical_order_matches": true,
+    "word_timing_complete": true,
+    "overlapping_or_backward_words": 0,
+    "highlight_export_eligible": true,
+    "frame_rate": 60,
+    "duration_seconds": 4.518503401360544,
+    "issues": [],
+    "listening_qa": "pending",
+    "accepted": false,
+    "policy": "Every canonical word needs its own positive observed interval and a presentation frame. A line export or whole-song match ratio cannot establish complete word highlighting. Passing this check does not establish acoustic accuracy or listening approval."
+  },
+  "line_export": {
+    "eligible": true,
+    "report": {
+      "schema": "stemlab.canonical-line-lrc.v1",
+      "line_count": 1,
+      "canonical_nonempty_lines": 1,
+      "canonical_word_match_ratio": 1.0,
+      "first_word_anchor_count": 1,
+      "review_line_count": 1,
+      "canonical_text_parity": true,
+      "strictly_increasing": true,
+      "duration_seconds": 4.518503401360544,
+      "cues": [
+        {
+          "canonical_line": 1,
+          "text": "Hello world this is an alignment test",
+          "start": 0.18,
+          "observed_start": 0.18249433106575963,
+          "anchor_word": "Hello",
+          "anchor_index": 0,
+          "anchor_match": "exact",
+          "first_word_anchored": true,
+          "review_reasons": [
+            "onset_single_family",
+            "onset_weak_evidence",
+            "release_single_family",
+            "release_weak_evidence",
+            "no_strong_matching_complete_interval"
+          ],
+          "recovery_evidence": null
+        }
+      ],
+      "listening_qa": "pending",
+      "accepted": false,
+      "line_quality": {
+        "schema": "stemlab.lyric-line-quality.v1",
+        "line_count": 1,
+        "export_eligible": true,
+        "issues": [],
+        "duration_seconds": 4.518503401360544,
+        "requires_nonoverlap": false,
+        "listening_qa": "pending",
+        "accepted": false,
+        "policy": "All lines must have valid original audio anchors; no interpolation. Whole-song match score cannot override line-level failure."
+      },
+      "word_quality": {
+        "schema": "stemlab.lyric-word-quality.v1",
+        "canonical_words": 7,
+        "supplied_words": 7,
+        "timed_words": 7,
+        "missing_words": 0,
+        "invalid_words": 0,
+        "words_without_presentation_frame": 0,
+        "canonical_order_matches": true,
+        "word_timing_complete": true,
+        "overlapping_or_backward_words": 0,
+        "highlight_export_eligible": true,
+        "frame_rate": 60,
+        "duration_seconds": 4.518503401360544,
+        "issues": [],
+        "listening_qa": "pending",
+        "accepted": false,
+        "policy": "Every canonical word needs its own positive observed interval and a presentation frame. A line export or whole-song match ratio cannot establish complete word highlighting. Passing this check does not establish acoustic accuracy or listening approval."
+      },
+      "policy": "Observed ASR word anchors only; no interpolation or beat snapping. Missing first-word anchors require observed recovery; listening QA remains required."
+    }
+  }
+}

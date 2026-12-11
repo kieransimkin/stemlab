@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.16.0
+
+- Add pinned local HuBERT large and wav2vec2 large LV-60k acoustic views beside
+  the existing base model, exposed through `lyric-models` and `lyric-ctc`.
+- Add `lyric-fuse` and its Python API to import saved native timing analyses
+  into the existing observed-edge selector, with exact source clocks, canonical
+  occurrences, child-artifact hashes and vocal-part separation.
+- Exclude repaired or unaudited Qwen timestamps from acoustic selection; retain
+  their original evidence. Group related models and repeated runs by family.
+- Produce native word-quality, display and gated LRC-compatible candidates
+  without interpolation, averaging, overwriting originals or adopting timings.
+- Include a reproducible synthetic fusion comparison, source/model identities
+  and regression tests. All timing candidates remain pending listening review.
+
 ## 1.15.1
 
 - Retain Qwen's raw timestamp predictions beside upstream-repaired word times,

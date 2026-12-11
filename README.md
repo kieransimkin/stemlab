@@ -8,6 +8,24 @@ Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopabl
 
 ## Complete lyric-line gates and separate vocal parts
 
+Use **`stemlab lyric-fuse`** to combine saved native analyses into one source-bound
+word candidate, with each selected onset and release traced to an actual model
+observation. It imports Whisper reconciliation, local CTC, optional-model reports
+and reviewed boundary requests, retaining missing words, conflicts and review flags.
+The existing monotonic selector maximizes valid coverage before evidence support;
+it never averages edges or invents timestamps. Repaired or unaudited Qwen timestamps
+are excluded from acoustic selection. Related checkpoints and repeated runs remain
+one family, so adding copies does not create independent agreement.
+
+**`stemlab lyric-models`** lists three pinned local English CTC choices: wav2vec2
+base, wav2vec2 large LV-60k and HuBERT large. **`stemlab lyric-ctc`** runs one selected
+checkpoint on explicit occurrence windows. Checkpoints are separately downloaded,
+hash-checked and never included in packages. The two wav2vec2 variants share one
+family. Speech-trained models and cross-model agreement do not establish singing
+accuracy; the result remains pending listening review.
+
+See the [fusion commands, measured synthetic example and limits](docs/lyric-fusion.md).
+
 Optional **Parakeet CTC** (`parakeet_ctc`) and singing-oriented **SOFA-SynthGT**
 (`sofa_synthgt`) now align supplied English lyrics in separate evidence workers.
 They retain every canonical word occurrence on the original sample-frame clock;

@@ -1,0 +1,312 @@
+{
+  "schema": "stemlab.lyric-ctc.v1",
+  "canonical_text": "Hello world this is an alignment test",
+  "lines": [
+    {
+      "start": 0.18249433106575963,
+      "end": 3.60249433106576,
+      "start_frame": 4024,
+      "end_frame": 79435,
+      "words": [
+        {
+          "word": "Hello",
+          "start_frame": 4024,
+          "end_frame": 9757,
+          "start": 0.18249433106575963,
+          "end": 0.44249433106575964,
+          "letter_score": 0.21055021842617955,
+          "letters": [
+            {
+              "letter": "H",
+              "start_frame": 4024,
+              "end_frame": 4465,
+              "peak_probability": 0.9997332807798672
+            },
+            {
+              "letter": "E",
+              "start_frame": 5788,
+              "end_frame": 6229,
+              "peak_probability": 0.0004160033608453332
+            },
+            {
+              "letter": "L",
+              "start_frame": 6229,
+              "end_frame": 6670,
+              "peak_probability": 0.9980593506850837
+            },
+            {
+              "letter": "L",
+              "start_frame": 7552,
+              "end_frame": 7993,
+              "peak_probability": 0.9995860383737525
+            },
+            {
+              "letter": "O",
+              "start_frame": 9316,
+              "end_frame": 9757,
+              "peak_probability": 0.9972888028392076
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "HOLLO"
+        },
+        {
+          "word": "world",
+          "start_frame": 12403,
+          "end_frame": 20341,
+          "start": 0.5624943310657596,
+          "end": 0.9224943310657596,
+          "letter_score": 0.99703780828605,
+          "letters": [
+            {
+              "letter": "W",
+              "start_frame": 12403,
+              "end_frame": 12844,
+              "peak_probability": 0.999943378794853
+            },
+            {
+              "letter": "O",
+              "start_frame": 15931,
+              "end_frame": 16372,
+              "peak_probability": 0.9909053104910108
+            },
+            {
+              "letter": "R",
+              "start_frame": 16372,
+              "end_frame": 16813,
+              "peak_probability": 0.9957114391208063
+            },
+            {
+              "letter": "L",
+              "start_frame": 18136,
+              "end_frame": 19018,
+              "peak_probability": 0.9990309340022235
+            },
+            {
+              "letter": "D",
+              "start_frame": 19900,
+              "end_frame": 20341,
+              "peak_probability": 0.9996273714656818
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "WORLD"
+        },
+        {
+          "word": "this",
+          "start_frame": 46360,
+          "end_frame": 49888,
+          "start": 2.10249433106576,
+          "end": 2.2624943310657595,
+          "letter_score": 0.9951857428431486,
+          "letters": [
+            {
+              "letter": "T",
+              "start_frame": 46360,
+              "end_frame": 46801,
+              "peak_probability": 0.9979813401038514
+            },
+            {
+              "letter": "H",
+              "start_frame": 47242,
+              "end_frame": 47683,
+              "peak_probability": 0.9907567958969993
+            },
+            {
+              "letter": "I",
+              "start_frame": 48565,
+              "end_frame": 49006,
+              "peak_probability": 0.9960099561425213
+            },
+            {
+              "letter": "S",
+              "start_frame": 49447,
+              "end_frame": 49888,
+              "peak_probability": 0.996009364793517
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "THIS"
+        },
+        {
+          "word": "is",
+          "start_frame": 52534,
+          "end_frame": 53857,
+          "start": 2.3824943310657596,
+          "end": 2.4424943310657596,
+          "letter_score": 0.9995202499852203,
+          "letters": [
+            {
+              "letter": "I",
+              "start_frame": 52534,
+              "end_frame": 52975,
+              "peak_probability": 0.9991319568510161
+            },
+            {
+              "letter": "S",
+              "start_frame": 53416,
+              "end_frame": 53857,
+              "peak_probability": 0.9999086940219724
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "IS"
+        },
+        {
+          "word": "an",
+          "start_frame": 55621,
+          "end_frame": 56503,
+          "start": 2.5224943310657597,
+          "end": 2.5624943310657597,
+          "letter_score": 0.9946853127070652,
+          "letters": [
+            {
+              "letter": "A",
+              "start_frame": 55621,
+              "end_frame": 56062,
+              "peak_probability": 0.9978092133591662
+            },
+            {
+              "letter": "N",
+              "start_frame": 56062,
+              "end_frame": 56503,
+              "peak_probability": 0.9915711922365394
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "AN"
+        },
+        {
+          "word": "alignment",
+          "start_frame": 57826,
+          "end_frame": 68851,
+          "start": 2.62249433106576,
+          "end": 3.12249433106576,
+          "letter_score": 0.9950282146525888,
+          "letters": [
+            {
+              "letter": "A",
+              "start_frame": 57826,
+              "end_frame": 58267,
+              "peak_probability": 0.9961083580280716
+            },
+            {
+              "letter": "L",
+              "start_frame": 59590,
+              "end_frame": 60031,
+              "peak_probability": 0.9989213669408079
+            },
+            {
+              "letter": "I",
+              "start_frame": 61795,
+              "end_frame": 62236,
+              "peak_probability": 0.9997693832217586
+            },
+            {
+              "letter": "G",
+              "start_frame": 62236,
+              "end_frame": 63118,
+              "peak_probability": 0.9975756909201806
+            },
+            {
+              "letter": "N",
+              "start_frame": 63118,
+              "end_frame": 64000,
+              "peak_probability": 0.9668801840248344
+            },
+            {
+              "letter": "M",
+              "start_frame": 65323,
+              "end_frame": 65764,
+              "peak_probability": 0.9997547274596941
+            },
+            {
+              "letter": "E",
+              "start_frame": 66205,
+              "end_frame": 66646,
+              "peak_probability": 0.9974745081248507
+            },
+            {
+              "letter": "N",
+              "start_frame": 66646,
+              "end_frame": 67528,
+              "peak_probability": 0.9993264446852564
+            },
+            {
+              "letter": "T",
+              "start_frame": 68410,
+              "end_frame": 68851,
+              "peak_probability": 0.9999071445894133
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "ALIGNMENT"
+        },
+        {
+          "word": "test",
+          "start_frame": 71497,
+          "end_frame": 79435,
+          "start": 3.2424943310657595,
+          "end": 3.60249433106576,
+          "letter_score": 0.9997555970619973,
+          "letters": [
+            {
+              "letter": "T",
+              "start_frame": 71497,
+              "end_frame": 71938,
+              "peak_probability": 0.999842430147431
+            },
+            {
+              "letter": "E",
+              "start_frame": 75025,
+              "end_frame": 75907,
+              "peak_probability": 0.9998808049160824
+            },
+            {
+              "letter": "S",
+              "start_frame": 76348,
+              "end_frame": 76789,
+              "peak_probability": 0.9996358290941938
+            },
+            {
+              "letter": "T",
+              "start_frame": 78553,
+              "end_frame": 79435,
+              "peak_probability": 0.9996633471315791
+            }
+          ],
+          "review_reasons": [],
+          "greedy_letters_in_span": "TEST"
+        }
+      ],
+      "window_start_frame": 0,
+      "window_end_frame": 99633,
+      "greedy_letters_in_window": "HOLLOW WORLD THIS IS AN ALIGNMENT TEST",
+      "status": "candidate",
+      "model_context_start_frame": 0,
+      "model_context_end_frame": 99633,
+      "canonical_line": 1,
+      "text": "Hello world this is an alignment test"
+    }
+  ],
+  "source": {
+    "path": "../known-text-aligners/synthetic-speech.wav",
+    "sha256": "2ffaa02a7d117d559af9c2e77de08a978a124349bda0b155eee6a3825fe23582",
+    "sample_rate": 22050,
+    "num_frames": 99633
+  },
+  "model": {
+    "name": "WAV2VEC2_ASR_BASE_960H",
+    "id": "wav2vec2_base_960h",
+    "family": "wav2vec2_ctc",
+    "checkpoint_sha256": "488fd4f16de84438ffc945334278c1b9fb9b7159a806c1080b16111a958c945d",
+    "license": "MIT",
+    "torchaudio": "2.11.0",
+    "device": "cpu",
+    "stride_seconds": 0.02,
+    "context_seconds": 0.8
+  },
+  "policy": "Candidate grapheme boundaries from speech-trained CTC, not recognition, sustained-vowel release times, or listening approval.",
+  "listening_qa": "pending",
+  "accepted": false
+}

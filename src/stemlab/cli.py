@@ -112,6 +112,66 @@ def lyric_display_command(
     console.print(f"Lyric display draft: {output} ({len(report['lines'])} lines)")
 
 
+@app.command("lyric-fuse")
+def lyric_fuse_command(
+    master: Annotated[Path, typer.Option("--master", exists=True, dir_okay=False)],
+    lyrics: Annotated[Path, typer.Option("--lyrics", exists=True, dir_okay=False)],
+    analysis: Annotated[list[str], typer.Option("--analysis", help="Repeat native report paths; use whisper=path for reconciliation JSON")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New source-bound ensemble draft")],
+    part: Annotated[str, typer.Option(help="One caller-labelled vocal part")] = "unassigned",
+    min_word_seconds: Annotated[float, typer.Option(min=0, max=4)] = 1 / 60,
+):
+    """Combine saved native analyses into a provenance-preserving timing candidate."""
+    from .lyric_fusion import write_fusion_report
+    try:
+        report = write_fusion_report(analysis, master, lyrics.read_text(encoding="utf-8-sig"),
+                                     output, part=part, min_word_seconds=min_word_seconds)
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    timed = sum(row["onset"] is not None for row in report["words"])
+    console.print(f"Combined timing draft: {output} ({timed}/{len(report['words'])} words; listening pending)")
+    if not report["line_export"]["eligible"]:
+        console.print(f"Line export held: {report['line_export']['reason']}")
+
+
+@app.command("lyric-models")
+def lyric_models_command():
+    """List pinned local-only CTC models and their independent-family groups."""
+    import json
+    from .lyric_models import model_catalogue
+
+    console.print_json(json.dumps(model_catalogue()))
+
+
+@app.command("lyric-ctc")
+def lyric_ctc_command(
+    audio: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Verified full-clock master or vocal view")],
+    lyrics: Annotated[Path, typer.Option("--lyrics", exists=True, dir_okay=False)],
+    windows: Annotated[Path, typer.Option("--windows", exists=True, dir_okay=False, help="JSON search windows in canonical nonblank-line order")],
+    checkpoint: Annotated[Path, typer.Option("--checkpoint", exists=True, dir_okay=False, help="Explicit checksum-pinned local model")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New CTC evidence JSON")],
+    model: Annotated[str, typer.Option("--model", help="ID from lyric-models")] = "wav2vec2_base_960h",
+    device: Annotated[str, typer.Option()] = "cpu",
+    context_seconds: Annotated[float, typer.Option(min=0, max=3)] = .8,
+):
+    """Compare bounded known-text occurrences with a selected local CTC model."""
+    import json
+    from .lyric_ctc import align_audio
+
+    try:
+        if output.exists() or output.is_symlink():
+            raise ValueError("Output already exists; choose a new evidence file")
+        report = align_audio(audio, lyrics.read_text(encoding="utf-8-sig"),
+                             json.loads(windows.read_text(encoding="utf-8-sig")), checkpoint,
+                             model_name=model, device=device, context_seconds=context_seconds)
+        with output.open("x", encoding="utf-8") as stream:
+            json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
+            stream.write("\n")
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    console.print(f"CTC candidates: {output} ({sum(r['status'] == 'candidate' for r in report['lines'])}/{len(report['lines'])} lines)")
+
+
 @app.command("lyric-ensemble")
 def lyric_ensemble_command(
     request: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Saved boundary observations JSON")],
