@@ -15,6 +15,14 @@ def test_setup_plan_is_selection_scoped():
     assert targets == ["scnet", "beat-this", "beatnet", "beat-transformer", "vamp"]
 
 
+def test_aligner_receives_lyrics_not_the_input_path(tmp_path):
+    lyrics = tmp_path / "lyrics.txt"
+    lyrics.write_text("One two three", encoding="utf-8-sig")
+    original = {"evidence_canonical_text": str(lyrics)}
+    assert wizard.read_settings(original)["evidence_canonical_text"] == "One two three"
+    assert original["evidence_canonical_text"] == str(lyrics)
+
+
 def test_zip_never_replaces_existing_result(tmp_path):
     results = tmp_path / "results"
     results.mkdir()

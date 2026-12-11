@@ -45,10 +45,8 @@ def validate(master, archive, selected, models):
         raise FileExistsError("Choose a new ZIP filename. A file already exists there.")
     if not (selected or models):
         raise ValueError("Select at least one analysis or separator.")
-    if ({"run_whisper", "run_basic_pitch"} & selected) and not models:
+    if "run_whisper" in selected and not models:
         raise ValueError("Transcription requires a separator to produce stems.")
-    if "run_basic_pitch" in selected and sys.version_info >= (3, 12):
-        raise ValueError("Basic Pitch requires Python 3.10 or 3.11.")
 
 
 def setup_plan(selected, models, viewer):
@@ -56,7 +54,7 @@ def setup_plan(selected, models, viewer):
     targets = []
     for option, extra in [("run_whisper", "speech"), ("run_structure", "deep"),
                           ("run_text_semantics", "deep"), ("run_beats", "beats"),
-                          ("run_rudiments", "rudiments"), ("run_basic_pitch", "amt"),
+                          ("run_rudiments", "rudiments"),
                           ("run_audio_semantics", "semantic-nc")]:
         if option in selected:
             extras.add(extra)
@@ -76,6 +74,8 @@ def setup_plan(selected, models, viewer):
 def prepare_workers(models, family, install):
     from .analysis.evidence.inventory import worker_defaults
 
+    if not models:
+        return {}, {}
     registry = MIDI_MODELS if family == "midi" else EVIDENCE_MODELS
     pythons, paths = worker_defaults(models, {}, {}, family=family)
     available = metadata.metadata("danceflow-stemlab").get_all("Provides-Extra") or []
@@ -100,12 +100,25 @@ def check_cancelled(flag):
         raise InterruptedError("Analysis cancelled.")
 
 
+def read_settings(values):
+    settings = dict(values)
+    if settings.get("cue_file"):
+        settings["cue_file"] = Path(settings["cue_file"])
+    if settings.get("evidence_canonical_text"):
+        lyrics = Path(settings["evidence_canonical_text"]).read_text(encoding="utf-8-sig")
+        if not lyrics.strip():
+            raise ValueError("The canonical text file is empty.")
+        settings["evidence_canonical_text"] = lyrics
+    return settings
+
+
 def worker(spec):
     from .bootstrap import bootstrap
     from .types import PipelineConfig
     from .util import device_string
 
     selected = set(spec["selected"])
+    settings = read_settings(spec["settings"])
     flag = spec.get("cancel_file")
     def progress(message):
         check_cancelled(flag)
@@ -131,9 +144,6 @@ def worker(spec):
     check_cancelled(flag)
     midi_workers, _ = prepare_workers(spec["midi"], "midi", spec["install"])
     evidence_workers, checkpoints = prepare_workers(spec["evidence"], "evidence", spec["install"])
-    settings = dict(spec["settings"])
-    if settings.get("cue_file"):
-        settings["cue_file"] = Path(settings["cue_file"])
     config = PipelineConfig(Path(spec["master"]), Path(spec["results"]), tuple(spec["models"]),
                             device=device_string(spec["device"]), bootstrap_external=spec["install"],
                             midi_models=tuple(spec["midi"]), midi_backend_pythons=midi_workers,
@@ -405,6 +415,13 @@ def launch():
         values = {key: v.get() for key, v in settings.items() if v.get() != ""}
         try:
             validate(recording, destination, selected | set(midi_ids + evidence_ids), models)
+            if not models:
+                if any(EVIDENCE_MODELS[k].target in {"vocals", "vocals_or_pitched_stem"} for k in evidence_ids):
+                    raise ValueError("Choose a separator on the Stems step for the selected vocal or pitch model.")
+                target = values["midi_target"]
+                if midi_ids and (target == "stems" or (target == "auto" and any(
+                        MIDI_MODELS[k].target != "master" for k in midi_ids))):
+                    raise ValueError("Choose a separator or select master as the MIDI source.")
             for key, low, high in [("cue_tolerance_ms", 0, 60000), ("rudiments_top_per_stem", 1, 500),
                                    ("rudiments_max_patterns", 0, 20000), ("midi_max_stems", 1, 64)]:
                 number = int(values[key]) if key in values else low
