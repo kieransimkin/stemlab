@@ -3,6 +3,7 @@ AppId=uk.co.kieransimkin.stemlab.desktop
 AppName=StemLab
 AppVersion={#Version}
 AppPublisher=Kieran Simkin
+AppPublisherURL=https://kieransimkin.co.uk/danceflow/stemlab/
 DefaultDirName={localappdata}\Programs\StemLab
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
