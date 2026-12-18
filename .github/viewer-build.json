@@ -44,7 +44,7 @@
   "schema": "stemlab.viewer-build.v1",
   "sources": {
     "package-lock.json": "52255c84900e009ee3911ad1d48eecd2ce81724c133e3b047983a6fe11457dd0",
-    "package.json": "cf64936be0d90c5c7229892aa86cdd45018892dbc73bf77bcb10380b246ddea7",
+    "package.json": "242bb722ab17045ddfa5db5a34cb31861bdd105441aa50f38d1ac8e33176558c",
     "web-client/src/app.jsx": "6b8ed30b846d20bf82ed06ee3f47f3510f878e082cde954c33ac36e5ab66c2ab",
     "web-client/src/audio-channels.js": "a2bba51c94ec03a73c521f44d3968d804fce49fdbc7358c61d6c4d7f346951b4",
     "web-client/src/beat-map-editor.jsx": "82c500254a58edd5c5b0ce53895526e0177b86ecd3aadf4d0edbbc5b30004ee5",

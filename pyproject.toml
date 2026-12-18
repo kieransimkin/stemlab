@@ -40,7 +40,7 @@ dependencies = [
 
 [project.urls]
 "DanceFlow ecosystem" = "https://kieransimkin.co.uk/danceflow/"
-Homepage = "https://kieransimkin.co.uk/"
+Homepage = "https://kieransimkin.co.uk/danceflow/stemlab/"
 "My Songs portfolio" = "https://kieransimkin.co.uk/my-songs/"
 "Arcadians showcase" = "https://kieransimkin.co.uk/arcadians/"
 Repository = "https://github.com/kieransimkin/stemlab"
