@@ -6,6 +6,22 @@ By **[Kieran Simkin](https://kieransimkin.co.uk/)** · [DanceFlow ecosystem](htt
 
 Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopable sections for Shorts. https://kieransimkin.co.uk/
 
+## Offline Beat This! comparisons
+
+Run a local checkpoint directly on the unmodified source audio and write a
+source-bound rhythm comparison for review:
+
+```powershell
+stemlab compare-beats --beat-this "reference=reference.wav" --output rhythm.json
+```
+
+CUDA is the default for this detector; an unavailable CUDA runtime fails
+rather than falling back. Use `--beat-this-device cpu` to opt into CPU.
+Install Beat This! and its pinned checkpoint separately; the comparison never
+downloads weights. Reported beats and downbeats are model estimates, not
+artist-approved timings, and the original audio clock and checksum are retained.
+No other separation or song-analysis models run in this route.
+
 ## Desktop analysis wizard
 
 Download the matching desktop asset from [StemLab releases](https://github.com/kieransimkin/stemlab/releases).

@@ -63,6 +63,11 @@ manifest together when changing the packaging contract.
 
 ## Standalone CLI release contract
 
+- The opt-in compare-beats --beat-this route must use installed weights, bind
+  model observations to unchanged source bytes and honor the requested device.
+  Never auto-install, silently fall back from CUDA, or call estimates approved.
+
+
 ### Offline rig-motion validation
 
 - Keep source rig/contact evidence and event alignment usable with NumPy alone;

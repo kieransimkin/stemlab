@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Run Beat This! explicitly from `compare-beats` with installed weights only,
+  source-bound estimated downbeats, and no CUDA-to-CPU fallback.
+
+
 ## 1.18.1
 
 - Open common audio formats directly in the desktop wizard and keep the original
