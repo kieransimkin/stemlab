@@ -6,6 +6,17 @@ By **[Kieran Simkin](https://kieransimkin.co.uk/)** · [DanceFlow ecosystem](htt
 
 Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopable sections for Shorts. https://kieransimkin.co.uk/
 
+## Local speech, music and singing evidence
+
+Use the optional `speech-events` extra and a separately provisioned local
+AudioSet AST safetensors snapshot to classify audio without running ASR.
+The resident `stemlab.speech_events.SpeechEventClassifier` accepts normalized
+mono 16 kHz PCM, returns independent Speech/Music/Singing scores and
+source-sample windows, and can be reused for streaming applications.
+No implicit model downloads, remote code or device fallback. Scores are
+evidence, not verified speech boundaries or speaker/accent labels.
+See [speech event analysis](docs/speech-events.md) for a runnable example.
+
 ## Offline Beat This! comparisons
 
 Run a local checkpoint directly on the unmodified source audio and write a
