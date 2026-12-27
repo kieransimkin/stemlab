@@ -1,40 +1,40 @@
 {
   "dependencies": {
     "dancerudiments": {
-      "commit": "a7aef40a64e0eb4138c21f044be434637c09d5ea",
+      "commit": "52737b40fcc14d2c9ec9b7ac453c2909fd785c56",
       "repository": "kieransimkin/DanceRudiments",
-      "tag": "v0.4.11",
-      "version": "0.4.11",
+      "tag": "v0.5.0",
+      "version": "0.5.0",
       "wheels": {
-        "dancerudiments-0.4.11-cp310-cp310-macosx_11_0_arm64.whl": "9db6eaeff969226de55116de4010fdfd777b9d4a3970bdf889ed206f12e06509",
-        "dancerudiments-0.4.11-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "23210629367e2e173c7a9deebd045ff6b60080de339d39de012b53f105f9e804",
-        "dancerudiments-0.4.11-cp310-cp310-win_amd64.whl": "7c0844eaad16ed8dba9c04ff84f509599278fa0eeaeb8387711f7abbd912b1bb",
-        "dancerudiments-0.4.11-cp311-cp311-macosx_11_0_arm64.whl": "997e84853994ef7e7b337109cf1343b3a187b4645205e1425468ed12213bc414",
-        "dancerudiments-0.4.11-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "a2dcd8b2f44b6694f3f5c1bc90d45353c7b1b9a344cb8280d53ce0790abcc2ee",
-        "dancerudiments-0.4.11-cp311-cp311-win_amd64.whl": "eaabec793a3890ac3e49e51d20ac46eea03d71bc9d2abe420676dd497b67145e",
-        "dancerudiments-0.4.11-cp312-cp312-macosx_11_0_arm64.whl": "47c1101a2256cadbea05cf771a5eaf9a4a8ef928284238d7e64e0b7977e0bff5",
-        "dancerudiments-0.4.11-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "0c2dbe4b493adbfd6fb8f39f708daeb66a956e59696fdea79150a24dbd3a233d",
-        "dancerudiments-0.4.11-cp312-cp312-win_amd64.whl": "b87a1150fb82890e3193a2186b1e0dacef04b583f793222c82a1d23320fe8798",
-        "dancerudiments-0.4.11-cp313-cp313-macosx_11_0_arm64.whl": "f1e19b23a7eaf0bbe2a66315ee78cae658317fae009a69ac550ee8ca49672dd3",
-        "dancerudiments-0.4.11-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "35285c1a6d5603f97054a2b94b0e4f9146782f60689d621ae005e428fca16ca0",
-        "dancerudiments-0.4.11-cp313-cp313-win_amd64.whl": "9db54dd04bb33d619e73f9b98304fac7fbf0416177f6da626fb3794bf8c47b8c",
-        "dancerudiments-0.4.11-cp314-cp314-macosx_11_0_arm64.whl": "b718a1c1a8ca463ff4b89d62721145d56e41bdb50daca7c37b355fb7d7f7bea2",
-        "dancerudiments-0.4.11-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "6907698082feac24694713b393c04260e5e71ce81371b5b4fe906ef14d8f6c0d",
-        "dancerudiments-0.4.11-cp314-cp314-win_amd64.whl": "1d01a26604663266cd41770f7a4d247309b48d14cc54a1561d57dd8edf6d3e24",
-        "dancerudiments-0.4.11-cp39-cp39-macosx_11_0_arm64.whl": "50a43e7e385fe5c5bdf7258aeeec0481a11076843e4f9436424cf7f4cf3c6a3b",
-        "dancerudiments-0.4.11-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "19cd0505f2942c7fbea38f8b558b23609ba66afefab4f1a3c24ae987a0aae7ad",
-        "dancerudiments-0.4.11-cp39-cp39-win_amd64.whl": "f258e21835c3803116d4d91fc5f69ee420ad72ab4a37922dc034c6689a1a495a"
+        "dancerudiments-0.5.0-cp310-cp310-macosx_11_0_arm64.whl": "d871d340932151c5b959a0b7adce797087ff0c58ff7c63659f281c6f871ed823",
+        "dancerudiments-0.5.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "7583289bafe8c8f20c9d246935437584412228d6ae4784183245ce7ab726781b",
+        "dancerudiments-0.5.0-cp310-cp310-win_amd64.whl": "0af59540681314d66392452795ba549a0a827bed256cef8ac93c9108e1dae07a",
+        "dancerudiments-0.5.0-cp311-cp311-macosx_11_0_arm64.whl": "ed6d947a790de9c6dfb149c1849dc5a10a2a250a36691c8cf4c9e25333a670a1",
+        "dancerudiments-0.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "d14232025e045ee06125030dc401706cc984d08738803c70205eef9929f07810",
+        "dancerudiments-0.5.0-cp311-cp311-win_amd64.whl": "dcbcc71373e047572d8b44af5afd0acbe2a3e624aaf0c282ae0af7f60fadc6ae",
+        "dancerudiments-0.5.0-cp312-cp312-macosx_11_0_arm64.whl": "d08d4aae375fa90f1a966be7ab71d3512e3bc6a075825c34b1c2d8f83921cdc2",
+        "dancerudiments-0.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "0a7c457f0e1df218c71bacfc5673eef0b2d03e0cfd94322ebb63aba67fb5e0ac",
+        "dancerudiments-0.5.0-cp312-cp312-win_amd64.whl": "cc3e8fdd2a8bbff8bd2aaa4ab2ebbec2a9d5c1d386561311c42d5e7a5f1ff745",
+        "dancerudiments-0.5.0-cp313-cp313-macosx_11_0_arm64.whl": "ed27ec8de7d21228558b29d570a1ce4eff2b5f5bc1273a60fe6a61bafdee77c8",
+        "dancerudiments-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "59d70ae105eec5a8431dbb8f5c80b007aa9e0788bc7fcc52ace5434d2c69560f",
+        "dancerudiments-0.5.0-cp313-cp313-win_amd64.whl": "a524a73d12ac5c8cd29580f08757fc1803dc46d90fd50b61c6ffcf72d49c7288",
+        "dancerudiments-0.5.0-cp314-cp314-macosx_11_0_arm64.whl": "fe586d1afb5ea67cd95200df2175d3ceaa9c0ff27680c3f7d2954aa641fb0589",
+        "dancerudiments-0.5.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "b71088c1cff0c211f7f728b6a7877ef8444aa3d17d0385a8ac771ab2d0aaec9f",
+        "dancerudiments-0.5.0-cp314-cp314-win_amd64.whl": "346928dfde9564bdfbd1f7eae4841bf175a3ac6b88fb5137687b8ad4aa2c5b3a",
+        "dancerudiments-0.5.0-cp39-cp39-macosx_11_0_arm64.whl": "3b6aaef28a90757e5f8979eba0bd9dcbe577176b36a5521f028065d07c9acc3a",
+        "dancerudiments-0.5.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "22814dee1ffda31efd14e6496e19edb68a6617fbfe556b5c5824df39c66ef709",
+        "dancerudiments-0.5.0-cp39-cp39-win_amd64.whl": "cb1604ba7d0c9c04b2abdc63b8722d99c8b4a4d8aaf2928d04dfd709b2b3a7f7"
       }
     },
     "policy": "latest-stable",
     "schema": "stemlab.viewer-releases.v1",
     "timeline": {
-      "commit": "8c77ffb60f1a9305ec0fa48cb6db848c7e22000d",
-      "integrity": "sha512-Pu0MyU57tRjT+f9250CCbHV+kHT8rzqJsk/1Z+C7rBAVtv+wraPP1lCDjaPGyW6jwOG3PqVT7LKNtj0omsV43A==",
+      "commit": "dfba7dadc024f1b170a8d89190c6bbeabf4351bc",
+      "integrity": "sha512-aGCM7t3w60YETzPRtm7Ygte/OL7w+JFO9hNDKmnAeKIAXnxBSKY9rBGTSI4scZikiqttt9nR/Icl+zq7MZ5pkg==",
       "repository": "kieransimkin/react-timeline-sequence",
-      "tag": "v0.8.1",
-      "tarball": "https://registry.npmjs.org/react-timeline-sequence/-/react-timeline-sequence-0.8.1.tgz",
-      "version": "0.8.1"
+      "tag": "v0.9.0",
+      "tarball": "https://registry.npmjs.org/react-timeline-sequence/-/react-timeline-sequence-0.9.0.tgz",
+      "version": "0.9.0"
     }
   },
   "outputs": {
@@ -43,8 +43,8 @@
   },
   "schema": "stemlab.viewer-build.v1",
   "sources": {
-    "package-lock.json": "52255c84900e009ee3911ad1d48eecd2ce81724c133e3b047983a6fe11457dd0",
-    "package.json": "cf64936be0d90c5c7229892aa86cdd45018892dbc73bf77bcb10380b246ddea7",
+    "package-lock.json": "301ccf649fd292f7cb4295ba4d465c182673467e9b520b3e5abef2a8a242e76e",
+    "package.json": "5e9277456ef3e5bcafe0035557de484337d676fd42950bad8dc9b2251ee67bb8",
     "web-client/src/app.jsx": "6b8ed30b846d20bf82ed06ee3f47f3510f878e082cde954c33ac36e5ab66c2ab",
     "web-client/src/audio-channels.js": "a2bba51c94ec03a73c521f44d3968d804fce49fdbc7358c61d6c4d7f346951b4",
     "web-client/src/beat-map-editor.jsx": "82c500254a58edd5c5b0ce53895526e0177b86ecd3aadf4d0edbbc5b30004ee5",
