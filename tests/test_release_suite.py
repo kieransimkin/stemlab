@@ -498,3 +498,101 @@ def test_preview_reuses_verified_companions_without_planning_new_tags(tmp_path, 
     assert suite.state['projects']['stemlab']['version'] == '1.13.0'
     assert suite.state['projects']['stemlab']['phase'] == 'planned'
     assert not suite.state_path.exists()
+
+
+def publication_fixture(tmp_path, monkeypatch, *, execute=False, runs=(), jobs=()):
+    suite = rs.ReleaseSuite(options(tmp_path, execute=execute))
+    suite.state['projects']['DanceRudiments'] = {'sha': 'a' * 40, 'version': '0.5.0'}
+    def api(name, path):
+        assert name == 'DanceRudiments'
+        if path.startswith('commits/'):
+            return {'sha': 'a' * 40}
+        if path.startswith('releases/'):
+            return {'tag_name': 'v0.5.0', 'draft': False, 'prerelease': False}
+        if '/jobs?' in path:
+            return {'jobs': jobs, 'total_count': len(jobs)}
+        if path.startswith('actions/runs?'):
+            return {'workflow_runs': runs, 'total_count': len(runs)}
+        raise AssertionError(path)
+    monkeypatch.setattr(suite, 'api', api)
+    return suite
+
+
+def test_partial_publication_preview_reports_every_registry_and_failed_job(tmp_path, monkeypatch, capsys):
+    run = fake_run('csharp.yml', number=100, branch='v0.5.0', conclusion='failure')
+    unrelated = fake_run('release.yml', number=101, branch='main', conclusion='failure')
+    job = {'id': 200, 'name': 'C# / native (win-arm64)', 'conclusion': 'failure',
+           'steps': [{'name': 'Run actions/setup-dotnet@v5', 'conclusion': 'failure'}]}
+    suite = publication_fixture(tmp_path, monkeypatch, runs=[run, unrelated], jobs=[job])
+    observed = []
+    def registry(url):
+        observed.append(url)
+        if 'pypi.org' in url:
+            return {'info': {'version': '0.5.0'}}
+        if 'npmjs.org' in url:
+            return {'version': '0.5.0'}
+        return {'versions': ['0.4.11']}
+    monkeypatch.setattr(rs, 'registry', registry)
+    monkeypatch.setattr(rs.time, 'sleep', lambda _: pytest.fail('known failure must not poll'))
+    with pytest.raises(RuntimeError, match='required release workflow failed'):
+        suite.verify_publication('DanceRudiments')
+    output = capsys.readouterr().out
+    assert len(observed) == 3
+    assert 'PyPI: expected 0.5.0; observed 0.5.0 [OK]' in output
+    assert 'npm: expected 0.5.0; observed 0.5.0 [OK]' in output
+    assert 'NuGet: expected 0.5.0; observed 0.5.0 absent; last listed: 0.4.11 [BLOCKED]' in output
+    assert 'Run actions/setup-dotnet@v5' in output
+    assert '/actions/runs/100/job/200' in output
+    assert 'gh run rerun 100 --failed --repo kieransimkin/DanceRudiments' in output
+    assert '/actions/runs/101' not in output
+
+
+def test_preview_stops_without_waiting_even_if_no_failed_run(tmp_path, monkeypatch, capsys):
+    suite = publication_fixture(tmp_path, monkeypatch)
+    def registry(url):
+        if 'pypi.org' in url:
+            raise OSError('fixture error')
+        if 'npmjs.org' in url:
+            return {'version': '0.4.11'}
+        return {'versions': ['0.5.0']}
+    monkeypatch.setattr(rs, 'registry', registry)
+    monkeypatch.setattr(rs.time, 'sleep', lambda _: pytest.fail('preview must not poll'))
+    with pytest.raises(RuntimeError, match='preview stopped'):
+        suite.verify_publication('DanceRudiments')
+    output = capsys.readouterr().out
+    assert 'PyPI: expected 0.5.0; observed lookup failed (OSError) [BLOCKED]' in output
+    assert 'npm: expected 0.5.0; observed 0.4.11 [BLOCKED]' in output
+    assert 'NuGet: expected 0.5.0; observed 0.5.0 present [OK]' in output
+    assert not suite.state_path.exists()
+
+
+def test_execution_reports_wait_and_accepts_later_registry_propagation(tmp_path, monkeypatch, capsys):
+    suite = publication_fixture(tmp_path, monkeypatch, execute=True)
+    attempts = iter([False, True])
+    def status(name, target):
+        return [('NuGet', next(attempts), 'fixture')]
+    monkeypatch.setattr(suite, 'publication_status', status)
+    sleeps = []
+    monkeypatch.setattr(rs.time, 'sleep', sleeps.append)
+    suite.verify_publication('DanceRudiments')
+    assert sleeps == [15]
+    assert 'waiting for registry publication' in capsys.readouterr().out
+
+
+def test_execution_known_failed_tag_stops_without_sleep(tmp_path, monkeypatch):
+    run = fake_run('csharp.yml', number=100, branch='v0.5.0', conclusion='failure')
+    suite = publication_fixture(tmp_path, monkeypatch, execute=True, runs=[run])
+    monkeypatch.setattr(suite, 'publication_status', lambda *a: [('NuGet', False, 'missing')])
+    monkeypatch.setattr(rs.time, 'sleep', lambda _: pytest.fail('known failure must not poll'))
+    with pytest.raises(RuntimeError, match='required release workflow failed'):
+        suite.verify_publication('DanceRudiments')
+
+
+def test_registry_diagnostics_preserve_timeout_gate(tmp_path, monkeypatch):
+    suite = publication_fixture(tmp_path, monkeypatch, execute=True)
+    monkeypatch.setattr(suite, 'publication_status', lambda *a: [('NuGet', False, 'missing')])
+    times = iter([0, 901])
+    monkeypatch.setattr(rs.time, 'monotonic', lambda: next(times))
+    monkeypatch.setattr(rs.time, 'sleep', lambda _: pytest.fail('deadline elapsed'))
+    with pytest.raises(TimeoutError, match='NuGet: missing'):
+        suite.verify_publication('DanceRudiments')
