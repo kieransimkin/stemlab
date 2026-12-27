@@ -266,12 +266,14 @@ class ReleaseSuite:
             raise ValueError('Use Node.js 24 to match all production CI frontend builds')
         command(['gh', 'auth', 'status', '--hostname', 'github.com'], self.root)
         for name in NAMES:
+            print(f'{name}: checking local checkout and origin', flush=True)
             repo = self.root / name
             if not repo.is_dir():
                 raise ValueError(f'Missing sibling checkout: {repo}')
             require_origin(repo, name)
             if dirty_files(repo):
                 raise ValueError(f'{name}: commit or set aside your existing work first. No automatic stash/reset is used.')
+        print('stemlab: checking GitHub Pages release configuration', flush=True)
         pages = self.api('stemlab', 'pages')
         enabled = self.api('stemlab', 'actions/variables/STEMLAB_PAGES_ENABLED').get('value')
         if pages.get('build_type') != 'workflow' or enabled != 'true':
@@ -305,6 +307,7 @@ class ReleaseSuite:
                 command(['git', 'merge', '--ff-only', 'origin/main'], repo)
                 if self.sha(name) != command(['git', 'rev-parse', 'origin/main'], repo, capture=True):
                     raise ValueError(f'{name}: local unpublished commits exist; push and review them before starting')
+            print(f'{name}: checking latest GitHub release', flush=True)
             latest = self.api(name, 'releases/latest')
             if latest.get('draft') or latest.get('prerelease') or not latest['tag_name'].startswith('v'):
                 raise ValueError(f'{name}: expected a stable vX.Y.Z latest release')
@@ -461,34 +464,123 @@ class ReleaseSuite:
             item['phase'] = 'released'
             self.save()
 
+    def publication_status(self, name, target):
+        """Probe every required registry independently; never short-circuit."""
+        if name == 'react-timeline-sequence':
+            checks = [('npm', 'https://registry.npmjs.org/react-timeline-sequence/latest', False)]
+        elif name == 'DanceRudiments':
+            checks = [
+                ('PyPI', 'https://pypi.org/pypi/dancerudiments/json', False),
+                ('npm', 'https://registry.npmjs.org/@kieransimkin%2Fdance-rudiments/latest', False),
+                ('NuGet', 'https://api.nuget.org/v3-flatcontainer/dancerudiments/index.json', True),
+            ]
+        else:
+            checks = [('PyPI', 'https://pypi.org/pypi/danceflow-stemlab/json', False)]
+        statuses = []
+        for label, url, membership in checks:
+            try:
+                data = registry(url)
+                if membership:
+                    versions = data['versions']
+                    if not isinstance(versions, list) or not all(isinstance(v, str) for v in versions):
+                        raise ValueError('Invalid registry version list')
+                    ready = target in versions
+                    observed = (f'{target} present' if ready else
+                                f'{target} absent; last listed: {versions[-1] if versions else "none"}')
+                else:
+                    observed = data['info']['version'] if label == 'PyPI' else data['version']
+                    if not isinstance(observed, str):
+                        raise ValueError('Invalid registry version')
+                    ready = observed == target
+                statuses.append((label, ready, observed))
+            except (OSError, KeyError, ValueError, TypeError) as exc:
+                statuses.append((label, False, f'lookup failed ({type(exc).__name__})'))
+        return statuses
+
+    def publication_workflows(self, name, sha, tag):
+        """Only use runs belonging to the exact release tag and source."""
+        endpoint = f'actions/runs?head_sha={sha}&per_page=100&page='
+        data = self.api(name, endpoint + '1')
+        runs = list(data.get('workflow_runs', []))
+        for page in range(2, (data.get('total_count', 0) + 99) // 100 + 1):
+            runs.extend(self.api(name, endpoint + str(page)).get('workflow_runs', []))
+        selected = select_runs(runs, sha, tag)
+        required = RELEASE_CI[name]
+        failed = []
+        for workflow in sorted(required):
+            run = selected.get(workflow)
+            if run is None:
+                print(f'  {workflow}: no exact-tag run found', flush=True)
+                continue
+            status = run['status']
+            conclusion = run.get('conclusion')
+            url = f'https://github.com/{OWNER}/{name}/actions/runs/{run["id"]}'
+            print(f'  {workflow}: {status}/{conclusion or "-"} {url}', flush=True)
+            if status == 'completed' and conclusion != 'success':
+                failed.append((run['id'], url))
+                try:
+                    endpoint = f'actions/runs/{run["id"]}/jobs?filter=latest&per_page=100&page='
+                    jobs = self.api(name, endpoint + '1')
+                    rows = list(jobs.get('jobs', []))
+                    for page in range(2, (jobs.get('total_count', 0) + 99) // 100 + 1):
+                        rows.extend(self.api(name, endpoint + str(page)).get('jobs', []))
+                    for job in rows:
+                        if job.get('conclusion') not in ('failure', 'cancelled', 'timed_out', 'action_required'):
+                            continue
+                        steps = ', '.join(step['name'] for step in job.get('steps', [])
+                                          if step.get('conclusion') == 'failure')
+                        print(f'    Failed job: {job["name"]}'
+                              f'{f" ({steps})" if steps else ""} {url}/job/{job["id"]}', flush=True)
+                except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+                    print(f'    Job details unavailable ({type(exc).__name__}); inspect {url}', flush=True)
+        return failed
+
     def verify_publication(self, name):
         item = self.state['projects'][name]
         target = item['version']
-        published = self.api(name, f'releases/tags/v{target}')
-        actual_sha = self.api(name, f'commits/v{target}')['sha']
+        tag = 'v' + target
+        print(f'{name}: verifying publication of {tag}', flush=True)
+        published = self.api(name, f'releases/tags/{tag}')
+        actual_sha = self.api(name, f'commits/{tag}')['sha']
         if published.get('draft') or published.get('prerelease') or actual_sha != item['sha']:
             raise ValueError('Published release does not identify the tested stable source')
         latest = self.api(name, 'releases/latest')
-        if latest.get('tag_name') != 'v' + target:
-            raise ValueError('The new release is not GitHub latest; review release ordering rather than silently downgrading downstream')
-        # Index propagation is bounded. A partial publication is not accepted.
+        if latest.get('tag_name') != tag:
+            raise ValueError(f'{name}: expected GitHub latest {tag}, observed {latest.get("tag_name")}; '
+                             'review release ordering rather than silently downgrading downstream')
+        # Preview never waits for propagation. Execution retains the bounded
+        # propagation window, but a known failed tag workflow stops immediately.
         deadline = time.monotonic() + 900
-        while time.monotonic() < deadline:
+        while True:
+            statuses = self.publication_status(name, target)
+            for label, ready, observed in statuses:
+                print(f'  {label}: expected {target}; observed {observed} '
+                      f'[{"OK" if ready else "BLOCKED"}]', flush=True)
+            if all(ready for _, ready, _ in statuses):
+                return
+            blocked = '; '.join(f'{label}: {observed}' for label, ready, observed in statuses if not ready)
             try:
-                if name == 'react-timeline-sequence':
-                    ready = registry('https://registry.npmjs.org/react-timeline-sequence/latest')['version'] == target
-                elif name == 'DanceRudiments':
-                    ready = (registry('https://pypi.org/pypi/dancerudiments/json')['info']['version'] == target
-                             and registry('https://registry.npmjs.org/@kieransimkin%2Fdance-rudiments/latest')['version'] == target
-                             and target in registry('https://api.nuget.org/v3-flatcontainer/dancerudiments/index.json')['versions'])
-                else:
-                    ready = registry('https://pypi.org/pypi/danceflow-stemlab/json')['info']['version'] == target
-                if ready:
-                    return
-            except (OSError, KeyError, ValueError) as exc:
-                print('Registry not ready:', type(exc).__name__, flush=True)
-            time.sleep(15)
-        raise TimeoutError(f'{name}: registry publication/version did not verify; do not release downstream against unpublished code')
+                failed = self.publication_workflows(name, actual_sha, tag)
+            except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+                print(f'  Workflow diagnostics unavailable ({type(exc).__name__}); '
+                      f'inspect https://github.com/{OWNER}/{name}/actions', flush=True)
+                failed = []
+            if failed:
+                for run_id, url in failed:
+                    print(f'  Review {url}; after correcting the cause, retry the original run:', flush=True)
+                    print(f'  gh run rerun {run_id} --failed --repo {OWNER}/{name}', flush=True)
+                raise RuntimeError(f'{name} {tag}: registry publication blocked ({blocked}); '
+                                   'required release workflow failed. Do not retag or release downstream.')
+            if not self.args.execute:
+                raise RuntimeError(f'{name} {tag}: registry publication blocked ({blocked}); '
+                                   'preview stopped without waiting or changing anything. Retry once verified.')
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f'{name} {tag}: registry publication/version did not verify ({blocked}); '
+                                   'do not release downstream against unpublished code')
+            print(f'{name} {tag}: waiting for registry publication; '
+                  f'{int(remaining)}s left in propagation window', flush=True)
+            time.sleep(min(15, remaining))
 
     def verify_pages(self):
         item = self.state['projects']['stemlab']
