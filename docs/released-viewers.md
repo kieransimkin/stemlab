@@ -207,6 +207,18 @@ official GitHub release and its registry disagree. Stop at that gate and inspect
 the companion publication job. An uploaded GitHub asset, successful native test,
 or merged source commit does not establish registry publication.
 
+The release coordinator reports each required registry independently (including
+NuGet membership), with expected and observed versions. A mismatch in preview
+stops immediately rather than silently polling for 15 minutes. In execute mode,
+index propagation retains the bounded window with visible countdown messages.
+When publication is incomplete, the coordinator inspects required workflows for
+the exact tag and commit, reports failed job/step links, and prints a suggested
+`gh run rerun <run-id> --failed --repo <owner/repo>` command. It stops on a known
+failed release workflow; it never retries or modifies releases automatically.
+Review the failure and rerun the existing tag workflow after resolving its cause.
+For example, a failed Windows ARM64 SDK setup can prevent the six-platform NuGet
+package from being built even when GitHub, PyPI and npm already show the new version.
+
 On 2026-11-01, the official APIs reported DanceRudiments GitHub **v0.4.7** while
 PyPI still reported **0.4.5**. The v0.4.7
 [publish-pypi job](https://github.com/kieransimkin/DanceRudiments/actions/runs/39871770870/job/120154290836)
