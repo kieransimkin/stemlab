@@ -1258,6 +1258,7 @@ See **[viewer controls](docs/viewer-controls.md)** and the
 **[released-viewer workflow](docs/released-viewers.md)**. Release both companion
 
 For a StemLab-only release, the coordinator can verify and reuse the current published companions with `-ReusePublishedCompanions`.
+Publication checks now print every required registry's expected and observed version, including missing NuGet versions, and identify failed exact-tag workflows/jobs with recovery commands. A blocked preview stops without waiting; execution reports bounded propagation polling and stops immediately on a known failed required tag workflow.
 If a path filter omits a required workflow for the preparation commit, execution
 dispatches that workflow after a one-minute registration window and waits for
 its actual result on the same source SHA and ref. Preview never dispatches;
