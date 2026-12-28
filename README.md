@@ -1601,3 +1601,5 @@ affected tests, while GitHub Actions owns the complete platform matrix.
 This is a command-line environment-isolation contract, so screenshots or video
 would not add reliable evidence. The probe messages, selected test output and
 process exit code are the verification evidence.
+
+Viewer release metadata requests report the official HTTPS host and elapsed time on stderr. Certificate verification failures name the host and verification reason; correct system time, trust-chain or proxy configuration rather than disabling TLS verification.

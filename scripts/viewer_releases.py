@@ -15,9 +15,12 @@ import os
 from pathlib import Path
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import tempfile
+import time
+from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -74,10 +77,24 @@ def get_json(url: str) -> dict:
         token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
         if token:
             headers['Authorization'] = f'Bearer {token}'
-    with urlopen(Request(url, headers=headers), timeout=45) as response:
-        if urlparse(response.url).hostname != host:
-            raise ValueError('Unexpected registry/API redirect')
-        body = response.read(8 * 1024 * 1024 + 1)
+    started = time.monotonic()
+    print(f'Viewer metadata: contacting {host}', file=sys.stderr, flush=True)
+    try:
+        with urlopen(Request(url, headers=headers), timeout=45) as response:
+            if urlparse(response.url).hostname != host:
+                raise ValueError('Unexpected registry/API redirect')
+            body = response.read(8 * 1024 * 1024 + 1)
+    except URLError as exc:
+        if isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise RuntimeError(
+                f'{host}: TLS certificate verification failed '
+                f'(code {exc.reason.verify_code}: {exc.reason.verify_message}). '
+                'Check the system clock, trusted certificate chain and HTTPS proxy; '
+                'do not disable certificate validation.') from exc
+        raise RuntimeError(f'{host}: HTTPS metadata request failed '
+                           f'({type(exc).__name__}; {time.monotonic()-started:.1f}s elapsed)') from exc
+    print(f'Viewer metadata: {host} received {len(body)} bytes '
+          f'({time.monotonic()-started:.1f}s elapsed)', file=sys.stderr, flush=True)
     if len(body) > 8 * 1024 * 1024:
         raise ValueError('Registry/API metadata is unexpectedly large')
     value = json.loads(body)
