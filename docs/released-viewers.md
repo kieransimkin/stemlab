@@ -167,13 +167,21 @@ opt-in conditions and are not falsely reported as having published when skipped.
 
 ## Interrupted runs and failures
 
-The session file defaults to `.danceflow-release-session.json` beside the three
-checkouts, outside their Git histories. It stores only versions, source IDs,
-phase, workflow IDs and kit hashes—never credentials. Preserve the kit and use:
+The session file defaults to `.danceflow-release-<StemLab version>.json` beside the three
+checkouts, outside their Git histories. It stores the workspace, versions, source IDs,
+phase, workflow IDs and kit hashes—never credentials. Preview prints the selected
+journal; keep the same version when executing and resuming. For example:
 
 ```powershell
-.\release-kit\Release-DanceFlow.ps1 -ProjectsRoot . -Execute -Resume
+.\stemlab\scripts\Release-DanceFlow.ps1 -ProjectsRoot . -StemLabVersion 1.18.2 -Execute -Resume
 ```
+
+An existing `.danceflow-release-session.json` is preserved. A matching legacy
+journal can be resumed explicitly with `-StateFile`; unrelated historical versions
+are reported without blocking a fresh version. If multiple journals exist, specify
+`-StemLabVersion` or `-StateFile` rather than guessing. Workspace and version
+mismatches stop resume with the recorded details. Keep the original kit and
+release policy. Never delete or rewrite a journal to bypass a release gate.
 
 A prepared/tagged release resumes the same source and checks; it does not bump
 again, retag, overwrite packages or push a replacement asset. Approve waiting
