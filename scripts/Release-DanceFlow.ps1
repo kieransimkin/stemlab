@@ -5,7 +5,9 @@ Release the two viewer dependencies, then rebuild and release StemLab.
 .DESCRIPTION
 Assumes sibling checkouts named DanceRudiments, react-timeline-sequence and
 stemlab. Preview is the default. -Execute authorizes scoped commits, ordinary
-pushes and NEW release tags. -Resume continues the saved release session.
+pushes and NEW release tags. Journals default to .danceflow-release-<StemLab version>.json.
+-Resume continues the saved release session. Specify -StemLabVersion or -StateFile
+when more than one journal exists; historical journals are retained.
 GitHub Actions, not this terminal, publishes to the configured registries.
 .EXAMPLE
 .\release-kit\Release-DanceFlow.ps1 -ProjectsRoot .
