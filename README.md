@@ -8,6 +8,8 @@ Local music analysis for stems, timing, beats, harmony, lyrics, MIDI and loopabl
 
 ## Local speech, music and singing evidence
 
+See the [regional speech synthesis pipeline technical design](docs/speech-synthesis-pipeline.md) for the proposed cross-project roadmap, responsibilities, qualification gates and corpus handoff. Speech-synthesis model training belongs exclusively to SonicMoves.
+
 Use the optional `speech-events` extra and a separately provisioned local
 AudioSet AST safetensors snapshot to classify audio without running ASR.
 The resident `stemlab.speech_events.SpeechEventClassifier` accepts normalized
