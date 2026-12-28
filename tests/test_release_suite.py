@@ -486,6 +486,8 @@ def test_preview_reuses_verified_companions_without_planning_new_tags(tmp_path, 
             return {'build_type': 'workflow'}
         if path.startswith('actions/variables/'):
             return {'value': 'true'}
+        if path.startswith('commits/'):
+            return {'sha': 'b' * 40}
         assert path == 'releases/latest'
         return {'tag_name': 'v' + versions[name]}
 
@@ -494,6 +496,8 @@ def test_preview_reuses_verified_companions_without_planning_new_tags(tmp_path, 
     monkeypatch.setattr(suite, 'verify_publication', lambda name: verified.append(name))
     suite.preflight()
     assert verified == ['react-timeline-sequence', 'DanceRudiments']
+    assert all(suite.state['projects'][name]['sha'] == 'b' * 40 for name in verified)
+    assert all(suite.state['projects'][name]['initial_sha'] == 'a' * 40 for name in verified)
     assert all(suite.state['projects'][name]['phase'] == 'released' for name in verified)
     assert suite.state['projects']['stemlab']['version'] == '1.13.0'
     assert suite.state['projects']['stemlab']['phase'] == 'planned'
@@ -684,3 +688,62 @@ def test_resume_refuses_explicit_version_disagreement(tmp_path):
 def test_invalid_version_cannot_choose_arbitrary_session_path(tmp_path):
     with pytest.raises(ValueError, match='stable MAJOR.MINOR.PATCH'):
         rs.ReleaseSuite(options(tmp_path, stemlab_version='../other'))
+
+
+def test_execute_reuse_does_not_update_companion_checkouts(tmp_path, monkeypatch):
+    suite = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.5.0',
+                                   reuse_published_companions=True))
+    setup_preflight(suite, monkeypatch)
+    monkeypatch.setattr(rs, 'dirty_files', lambda repo: set())
+    original = suite.api
+    def api(name, path):
+        if path.startswith('commits/'):
+            return {'sha': 'b' * 40}
+        if path.startswith('releases/tags/'):
+            return {'tag_name': path.rsplit('/', 1)[-1], 'draft': False, 'prerelease': False}
+        return original(name, path)
+    monkeypatch.setattr(suite, 'api', api)
+    monkeypatch.setattr(suite, 'publication_status', lambda *a: [('registry', True, 'fixture')])
+    original_command = rs.command
+    commands = []
+    def command(args, cwd, **kw):
+        commands.append((cwd.name, args))
+        return original_command(args, cwd, **kw)
+    monkeypatch.setattr(rs, 'command', command)
+    suite.preflight()
+    for name in rs.NAMES[:-1]:
+        item = suite.state['projects'][name]
+        assert item['sha'] == 'b' * 40
+        assert item['initial_sha'] == 'a' * 40
+        assert item['reused'] and item['phase'] == 'released'
+        assert not any(cwd == name and args[:2] in (['git', 'fetch'], ['git', 'merge'])
+                       for cwd, args in commands)
+    assert not suite.state_path.exists()
+
+
+def test_resume_reused_tag_is_independent_of_checkout_head(tmp_path, monkeypatch):
+    suite = rs.ReleaseSuite(options(tmp_path, resume=True, stemlab_version='1.5.0'))
+    setup_preflight(suite, monkeypatch)
+    monkeypatch.setattr(rs, 'dirty_files', lambda repo: set())
+    suite.state['projects'] = {
+        name: dict(version='0.5.0', phase='released', reused=True, initial_sha='c' * 40, sha='b' * 40)
+        for name in rs.NAMES[:-1]}
+    suite.state['projects']['stemlab'] = dict(version='1.5.0', phase='planned', initial_sha='a' * 40)
+    suite.save()
+    verified = []
+    monkeypatch.setattr(suite, 'verify_publication', lambda name: verified.append((name, suite.state['projects'][name]['sha'])))
+    suite.preflight()
+    assert verified == [(name, 'b' * 40) for name in rs.NAMES[:-1]]
+
+
+def test_reused_tag_movement_reports_both_commits_before_registry_lookup(tmp_path, monkeypatch):
+    suite = publication_fixture(tmp_path, monkeypatch)
+    suite.state['projects']['DanceRudiments']['reused'] = True
+    original = suite.api
+    monkeypatch.setattr(suite, 'api', lambda name, path: {'sha': 'c' * 40}
+                        if path.startswith('commits/') else original(name, path))
+    monkeypatch.setattr(suite, 'publication_status', lambda *a: pytest.fail('moved tag must stop before registry checks'))
+    with pytest.raises(ValueError, match='DanceRudiments v0.5.0: published release') as err:
+        suite.verify_publication('DanceRudiments')
+    assert 'a' * 40 in str(err.value)
+    assert 'c' * 40 in str(err.value)
