@@ -46,6 +46,14 @@ This API requires pinned local safetensors weights and supplies provisional
 observations, not verified phonetic alignment or regional identity. See
 [phonetic evidence](docs/speech-phones.md).
 
+## Local recording-reuse screening
+
+`stemlab.recording_fingerprint` provides bounded, model-free spectral content
+comparison for suspected reuse of the same recording after trimming, gain
+changes or transcoding. It reports approximate matching ranges, including an
+inconclusive status for uninformative audio. It is not speaker identification
+or proof of independence. See [recording fingerprinting](docs/recording-fingerprint.md).
+
 ## Offline Beat This! comparisons
 
 Run a local checkpoint directly on the unmodified source audio and write a
