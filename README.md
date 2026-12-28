@@ -1419,7 +1419,7 @@ Use Node.js 24, Python 3.11+, PowerShell 5.1+, Git and authenticated GitHub CLI.
 Required main/registry/Pages jobs must pass; missing approvals and partial
 publication are blockers, not success. The default script releases all three
 projects, is opt-in via `-Execute`, and supports a saved exact-source `-Resume`
-session. A changed checkout or pre-commit build failure requires review rather
+session. The default journal is `.danceflow-release-<StemLab version>.json` beside the sibling checkouts. Historical journals are retained; resume with the same `-StemLabVersion` or an explicit `-StateFile`. If multiple journals exist, resume requires an explicit selection. A changed checkout or pre-commit build failure requires review rather
 than an automatic stash/reset or guessed recovery.
 
 StemLab's helper updates npm manifests/lock, optional native dependency minimum,
