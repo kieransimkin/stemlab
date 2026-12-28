@@ -37,6 +37,15 @@ Short signals without a complete 9.01-second context remain unscored. No
 implicit downloads or training eligibility claims. See
 [speech quality estimation](docs/speech-quality.md).
 
+## Local phonetic pronunciation evidence
+
+The optional `speech-phones` extra provides `stemlab.speech_phones.PhoneCTC`.
+Compare explicit pronunciation alternatives against local phoneme CTC emissions,
+retain unconstrained phone hypotheses and preserve source-clock occupancy.
+This API requires pinned local safetensors weights and supplies provisional
+observations, not verified phonetic alignment or regional identity. See
+[phonetic evidence](docs/speech-phones.md).
+
 ## Offline Beat This! comparisons
 
 Run a local checkpoint directly on the unmodified source audio and write a

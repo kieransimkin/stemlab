@@ -68,6 +68,8 @@ speech-events = ["transformers>=4.57.6,<5", "safetensors>=0.4,<1"]
 speech-diarization = ["sherpa-onnx>=1.13.6,<2"]
 # Local DNSMOS P.835 quality estimation; provision the model separately.
 speech-quality = ["onnxruntime>=1.20,<2"]
+# Optional local phone CTC; provision the checkpoint separately.
+speech-phones = ["transformers>=4.57.6,<5", "safetensors>=0.4,<1"]
 lyric-alignment = ["faster-whisper>=1.2,<2", "stable-ts-whisperless==2.19.1"]
 # BeatNet's published wheel has obsolete NumPy/Numba metadata. StemLab's
 # checksum-verified bootstrap exposes its code without resolving those pins;
