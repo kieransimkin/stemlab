@@ -256,3 +256,36 @@ def test_snapshot_never_accepts_local_vendor_dependency(tmp_path):
     vr.write(tmp_path / 'package.json', package)
     with pytest.raises(ValueError):
         vr.check(tmp_path)
+
+
+def test_https_certificate_failure_identifies_host_without_exposing_token(monkeypatch, capsys):
+    import ssl
+    from urllib.error import URLError
+    error = ssl.SSLCertVerificationError(1, "certificate verify failed")
+    error.verify_code = 10
+    error.verify_message = "certificate has expired"
+    monkeypatch.setenv("GH_TOKEN", "synthetic-secret")
+    def fail(request, **kwargs):
+        assert kwargs == {"timeout": 45}
+        raise URLError(error)
+    monkeypatch.setattr(vr, "urlopen", fail)
+    with pytest.raises(RuntimeError, match=r"api.github.com: TLS certificate verification failed") as exc:
+        vr.get_json("https://api.github.com/repos/example/project/releases/latest")
+    assert "certificate has expired" in str(exc.value)
+    assert "synthetic-secret" not in str(exc.value)
+    captured = capsys.readouterr()
+    assert "contacting api.github.com" in captured.err
+    assert captured.out == ""
+    assert "synthetic-secret" not in captured.err
+
+
+def test_metadata_progress_preserves_stdout(monkeypatch, capsys):
+    import io
+    class Response(io.BytesIO):
+        url = "https://pypi.org/pypi/dancerudiments/json"
+    monkeypatch.setattr(vr, "urlopen", lambda request, **kw: Response(b'{"fixture": true}'))
+    assert vr.get_json(Response.url) == {"fixture": True}
+    captured = capsys.readouterr()
+    assert "contacting pypi.org" in captured.err
+    assert "received 17 bytes" in captured.err
+    assert captured.out == ""

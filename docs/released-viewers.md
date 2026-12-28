@@ -280,3 +280,7 @@ No network refresh occurs inside ordinary unit tests; registry metadata and
 release orchestration use explicit fixtures/mocks. The CI freshness guard and
 release command perform real online checks. The PowerShell parser CI check parses
 the wrapper without executing commits, tags or publication.
+
+### HTTPS certificate failures
+
+The viewer resolver logs the official host before its HTTPS request. For an expired certificate, check system UTC time, trusted certificates and HTTPS proxy configuration using the exact Python runtime selected by the release script. Fix the trust failure before resuming the unchanged release session. Never use unverified TLS contexts, disable npm strict SSL, or mark a host trusted to bypass validation.
