@@ -596,3 +596,91 @@ def test_registry_diagnostics_preserve_timeout_gate(tmp_path, monkeypatch):
     monkeypatch.setattr(rs.time, 'sleep', lambda _: pytest.fail('deadline elapsed'))
     with pytest.raises(TimeoutError, match='NuGet: missing'):
         suite.verify_publication('DanceRudiments')
+
+
+def write_session(path, root, version, *, complete=False):
+    data = {'schema': 'danceflow.release-session.v1', 'root': str(root),
+            'complete': complete, 'projects': {
+                'stemlab': {'version': version, 'phase': 'tagged'}}}
+    path.write_text(json.dumps(data), encoding='utf-8')
+    return path.read_bytes()
+
+
+def test_explicit_release_ignores_old_workspace_journal(tmp_path, capsys):
+    suite = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.18.2'))
+    old = write_session(suite.legacy_state_path, tmp_path / 'old-workspace', '1.5.0')
+    suite.check_new_session('1.18.2')
+    assert suite.state_path.name == '.danceflow-release-1.18.2.json'
+    assert not suite.state_path.exists()
+    assert suite.legacy_state_path.read_bytes() == old
+    output = capsys.readouterr().out
+    assert 'Historical session retained' in output
+    assert 'v1.5.0 (tagged)' in output
+    assert 'old-workspace' in output
+
+
+def test_automatic_version_selects_journal_without_writes(tmp_path, monkeypatch):
+    suite = rs.ReleaseSuite(options(tmp_path, execute=False))
+    setup_preflight(suite, monkeypatch)
+    suite.preflight()
+    assert suite.state_path.name == '.danceflow-release-1.5.0.json'
+    assert not suite.state_path.exists()
+
+
+def test_existing_versioned_session_requires_resume(tmp_path):
+    suite = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.18.2'))
+    saved = write_session(suite.state_path, tmp_path, '1.18.2')
+    with pytest.raises(ValueError, match='-Execute -Resume'):
+        suite.check_new_session('1.18.2')
+    assert suite.state_path.read_bytes() == saved
+
+
+def test_resume_selects_requested_version_not_historical_file(tmp_path):
+    suite = rs.ReleaseSuite(options(tmp_path, resume=True, stemlab_version='1.18.2'))
+    write_session(suite.legacy_state_path, tmp_path / 'old', '1.5.0')
+    saved = write_session(suite.state_path, tmp_path, '1.18.2')
+    suite.select_resume_session()
+    assert suite.state['projects']['stemlab']['version'] == '1.18.2'
+    assert suite.state_path.read_bytes() == saved
+
+
+def test_ambiguous_resume_requires_version_or_path(tmp_path):
+    suite = rs.ReleaseSuite(options(tmp_path, resume=True))
+    write_session(suite.version_state_path('1.18.2'), tmp_path, '1.18.2')
+    write_session(suite.version_state_path('1.19.0'), tmp_path, '1.19.0')
+    with pytest.raises(ValueError, match='Choose the exact release session'):
+        suite.select_resume_session()
+
+
+def test_legacy_same_version_must_not_create_second_session(tmp_path):
+    suite = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.18.2'))
+    write_session(suite.legacy_state_path, tmp_path, '1.18.2')
+    with pytest.raises(ValueError, match='Legacy session already targets'):
+        suite.check_new_session('1.18.2')
+    assert not suite.state_path.exists()
+    resume = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.18.2', resume=True))
+    resume.select_resume_session()
+    assert resume.state_path == suite.legacy_state_path
+
+
+def test_resume_reports_both_workspaces_and_requested_version(tmp_path):
+    suite = rs.ReleaseSuite(options(tmp_path, stemlab_version='1.18.2', resume=True))
+    write_session(suite.state_path, tmp_path / 'other', '1.18.2')
+    with pytest.raises(ValueError, match='different workspace') as err:
+        suite.select_resume_session()
+    assert 'other' in str(err.value)
+    assert 'current workspace' in str(err.value)
+    assert 'v1.18.2' in str(err.value)
+
+
+def test_resume_refuses_explicit_version_disagreement(tmp_path):
+    path = tmp_path / 'custom.json'
+    write_session(path, tmp_path, '1.5.0')
+    suite = rs.ReleaseSuite(options(tmp_path, state_file=path, stemlab_version='1.18.2', resume=True))
+    with pytest.raises(ValueError, match='requested v1.18.2, but saved session targets v1.5.0'):
+        suite.select_resume_session()
+
+
+def test_invalid_version_cannot_choose_arbitrary_session_path(tmp_path):
+    with pytest.raises(ValueError, match='stable MAJOR.MINOR.PATCH'):
+        rs.ReleaseSuite(options(tmp_path, stemlab_version='../other'))
