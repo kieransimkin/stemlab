@@ -27,6 +27,16 @@ activity segments and a generic sample-clock partition retaining overlap and
 unknown gaps. No identity matching, stored embeddings or implicit downloads.
 See [speech diarization](docs/speech-diarization.md) for setup and limitations.
 
+## Local speech and background quality estimates
+
+The optional `speech-quality` extra exposes
+`stemlab.speech_quality.DNSMOSQuality`, a resident CPU-only local P.835 scorer
+with exact checkpoint and runtime pins. It preserves separate raw and fitted
+speech, background and overall estimates and their overlapping sample ranges.
+Short signals without a complete 9.01-second context remain unscored. No
+implicit downloads or training eligibility claims. See
+[speech quality estimation](docs/speech-quality.md).
+
 ## Offline Beat This! comparisons
 
 Run a local checkpoint directly on the unmodified source audio and write a

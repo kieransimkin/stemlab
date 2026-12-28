@@ -29,8 +29,10 @@ def test_bad_segments(row):
 
 def test_pinned_cpu_backend_and_model_change(tmp_path,monkeypatch):
     np=pytest.importorskip('numpy')
-    seg=tmp_path/'seg.onnx'; emb=tmp_path/'emb.onnx'
-    seg.write_bytes(b'seg'); emb.write_bytes(b'emb')
+    seg=tmp_path/'seg.onnx'
+    emb=tmp_path/'emb.onnx'
+    seg.write_bytes(b'seg')
+    emb.write_bytes(b'emb')
     params=dict(segmentation_sha256=hashlib.sha256(b'seg').hexdigest(),
                 embedding_sha256=hashlib.sha256(b'emb').hexdigest(),runtime_version='fixture')
     monkeypatch.setattr(sd,'version',lambda _: 'fixture')

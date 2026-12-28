@@ -130,7 +130,8 @@ def activity_intervals(segments, analysis_frames, *, rate=ANALYSIS_RATE, start=0
         raise ValueError('Invalid diarization clock or bounded result')
     end = start + frames
     events = defaultdict(list)
-    events[start]; events[end]
+    events[start]
+    events[end]
     labels = {}
     mapped = []
     for segment in segments:
@@ -149,7 +150,8 @@ def activity_intervals(segments, analysis_frames, *, rate=ANALYSIS_RATE, start=0
         mapped.append((lo,hi,s))
     for lo,hi,s in sorted(mapped):
         label = labels.setdefault(s,f'speaker-{len(labels):04d}')
-        events[lo].append((label,1)); events[hi].append((label,-1))
+        events[lo].append((label,1))
+        events[hi].append((label,-1))
     active = Counter()
     result = []
     positions = sorted(events)
