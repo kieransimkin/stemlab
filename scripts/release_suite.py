@@ -382,18 +382,24 @@ class ReleaseSuite:
                 semver(item['version'])
                 if item.get('phase') not in {'planned', 'prepared', 'tagged', 'released'}:
                     raise ValueError('Unknown release session phase')
+                if item.get('reused'):
+                    if name == 'stemlab' or item['phase'] != 'released' or self.patch(name):
+                        raise ValueError(f'{name}: invalid reused release session or companion patch')
+                    # Reused dependencies are consumed from registries, not built
+                    # from the local checkout. Never replace the saved tag SHA.
+                    self.verify_publication(name)
+                    continue
                 current_sha = self.sha(name)
                 if current_sha != item.get('sha', item['initial_sha']):
                     if not self._adopt_prepared_repair(name, item, current_sha):
                         raise ValueError(f'{name}: checkout moved since the saved session; review instead of tagging different code')
-                if item.get('reused'):
-                    self.verify_publication(name)
             return
         requested = {'DanceRudiments': self.args.dancerudiments_version,
                      'react-timeline-sequence': self.args.timeline_version, 'stemlab': self.args.stemlab_version}
         for name in NAMES:
             repo = self.root / name
-            if self.args.execute:
+            reuse = self.args.reuse_published_companions and name != 'stemlab'
+            if self.args.execute and not reuse:
                 command(['git', 'fetch', 'origin', 'main', '--tags'], repo)
                 command(['git', 'merge', '--ff-only', 'origin/main'], repo)
                 if self.sha(name) != command(['git', 'rev-parse', 'origin/main'], repo, capture=True):
@@ -403,17 +409,23 @@ class ReleaseSuite:
             if latest.get('draft') or latest.get('prerelease') or not latest['tag_name'].startswith('v'):
                 raise ValueError(f'{name}: expected a stable vX.Y.Z latest release')
             old = latest['tag_name'][1:]
-            current = current_version(repo, name)
-            if self.args.reuse_published_companions and name != 'stemlab':
-                if current != old or self.patch(name):
-                    raise ValueError(f'{name}: reuse requires unmodified source at its current published version')
-                sha = self.sha(name)
+            if reuse:
+                if self.patch(name):
+                    raise ValueError(f'{name}: a companion patch cannot be applied when reusing a published release')
+                semver(old)
+                tag_sha = self.api(name, f'commits/v{old}')['sha']
+                if not isinstance(tag_sha, str) or not re.fullmatch(r'[0-9a-f]{40}', tag_sha):
+                    raise ValueError(f'{name}: invalid published tag commit identity for v{old}')
+                checkout_sha = self.sha(name)
+                print(f'{name}: reusing published v{old} at {tag_sha[:12]}; '
+                      f'local checkout {checkout_sha[:12]} is not the dependency source', flush=True)
                 self.state['projects'][name] = {
-                    'initial_sha': sha, 'sha': sha, 'version': old,
+                    'initial_sha': checkout_sha, 'sha': tag_sha, 'version': old,
                     'phase': 'released', 'reused': True, 'patch_sha256': None,
                 }
                 self.verify_publication(name)
                 continue
+            current = current_version(repo, name)
             target = requested[name] or next_minor(current, old)
             if semver(target) <= semver(old) or semver(target) < semver(current):
                 raise ValueError(f'{name}: choose a fresh version newer than {old} and no lower than source {current}')
@@ -637,8 +649,12 @@ class ReleaseSuite:
         print(f'{name}: verifying publication of {tag}', flush=True)
         published = self.api(name, f'releases/tags/{tag}')
         actual_sha = self.api(name, f'commits/{tag}')['sha']
-        if published.get('draft') or published.get('prerelease') or actual_sha != item['sha']:
-            raise ValueError('Published release does not identify the tested stable source')
+        if (published.get('draft') or published.get('prerelease') or published.get('tag_name') != tag
+                or actual_sha != item['sha']):
+            raise ValueError(f'{name} {tag}: published release does not identify the tested stable source; '
+                             f'expected tag commit {item["sha"]}, observed {actual_sha}, '
+                             f'release tag {published.get("tag_name")!r}, draft={published.get("draft")!r}, '
+                             f'prerelease={published.get("prerelease")!r}. Do not move or replace the tag.')
         latest = self.api(name, 'releases/latest')
         if latest.get('tag_name') != tag:
             raise ValueError(f'{name}: expected GitHub latest {tag}, observed {latest.get("tag_name")}; '

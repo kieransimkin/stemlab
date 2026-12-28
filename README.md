@@ -1417,7 +1417,7 @@ versions are only a preview proposal, never a claim that they are published.
 
 Use Node.js 24, Python 3.11+, PowerShell 5.1+, Git and authenticated GitHub CLI.
 Required main/registry/Pages jobs must pass; missing approvals and partial
-publication are blockers, not success. The default script releases all three
+publication are blockers, not success. With `-ReusePublishedCompanions`, the coordinator pins each published companion tag commit independently of its clean development checkout; local companion branches are not advanced or built. A moved tag or registry mismatch still stops the release. The default script releases all three
 projects, is opt-in via `-Execute`, and supports a saved exact-source `-Resume`
 session. The default journal is `.danceflow-release-<StemLab version>.json` beside the sibling checkouts. Historical journals are retained; resume with the same `-StemLabVersion` or an explicit `-StateFile`. If multiple journals exist, resume requires an explicit selection. A changed checkout or pre-commit build failure requires review rather
 than an automatic stash/reset or guessed recovery.

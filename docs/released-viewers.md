@@ -45,11 +45,15 @@ source version and latest stable GitHub release. Review the preview; explicit
 fresh MAJOR.MINOR.PATCH versions. Prereleases, existing local/remote tags and
 attempts to retag published versions are rejected.
 
-For a StemLab-only change, preview with `-ReusePublishedCompanions`. Both
-companion checkouts must match their current stable tags and public registries.
-The coordinator records those exact releases in the session, rebuilds StemLab
-against them and creates only the fresh StemLab tag. A moved tag, unpublished
-companion change or stale registry fails the existing gates.
+For a StemLab-only change, preview with `-ReusePublishedCompanions`. The
+coordinator resolves each latest stable GitHub tag to its exact release commit
+and verifies the corresponding public registries. Local companion checkouts
+must be clean and have the expected origin, but may have advanced beyond those
+tags; they are not fetched, merged, built or retagged in reuse mode. The journal
+records the observed checkout commit separately from the pinned published
+commit. Resume revalidates that published commit and version, not development
+HEAD. Moved tags, changed latest versions, stale registries and companion
+patches still block reuse. Only the fresh StemLab tag is created.
 
 For each repository the coordinator prepares a version commit, pushes main,
 waits for the required workflows for **that exact commit**, and only then pushes
