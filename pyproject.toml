@@ -64,6 +64,8 @@ separation = [
 speech = ["faster-whisper"]
 # Local AudioSet classification; checkpoint is provisioned separately.
 speech-events = ["transformers>=4.57.6,<5", "safetensors>=0.4,<1"]
+# Optional local diarization; weights are separately provisioned and hash-pinned.
+speech-diarization = ["sherpa-onnx>=1.13.6,<2"]
 lyric-alignment = ["faster-whisper>=1.2,<2", "stable-ts-whisperless==2.19.1"]
 # BeatNet's published wheel has obsolete NumPy/Numba metadata. StemLab's
 # checksum-verified bootstrap exposes its code without resolving those pins;

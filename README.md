@@ -17,6 +17,16 @@ No implicit model downloads, remote code or device fallback. Scores are
 evidence, not verified speech boundaries or speaker/accent labels.
 See [speech event analysis](docs/speech-events.md) for a runnable example.
 
+## Local speaker activity and overlap evidence
+
+The optional `speech-diarization` extra supplies a CPU-only resident
+`stemlab.speech_diarization.SherpaDiarizer` for normalized mono 16 kHz PCM.
+Use explicit local segmentation and embedding ONNX models, exact SHA-256
+pins and a pinned runtime version. The API returns anonymous analysis-local
+activity segments and a generic sample-clock partition retaining overlap and
+unknown gaps. No identity matching, stored embeddings or implicit downloads.
+See [speech diarization](docs/speech-diarization.md) for setup and limitations.
+
 ## Offline Beat This! comparisons
 
 Run a local checkpoint directly on the unmodified source audio and write a
