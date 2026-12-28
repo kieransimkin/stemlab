@@ -199,14 +199,102 @@ class ReleaseSuite:
     def __init__(self, args):
         self.args = args
         self.root = args.projects_root.expanduser().resolve()
-        self.state_path = (args.state_file or self.root / '.danceflow-release-session.json').resolve()
+        self.legacy_state_path = self.root / '.danceflow-release-session.json'
+        self.state_path = self.legacy_state_path
+        for version in (args.stemlab_version, args.timeline_version, args.dancerudiments_version):
+            if version:
+                semver(version)
+        if args.state_file:
+            self.state_path = args.state_file.resolve()
+        elif args.stemlab_version:
+            self.state_path = self.version_state_path(args.stemlab_version)
         self.state = {'schema': 'danceflow.release-session.v1', 'root': str(self.root), 'projects': {}, 'complete': False}
         self.timeout = args.timeout_minutes * 60
-        for name in NAMES:
-            if self.state_path.is_relative_to(self.root / name):
-                raise ValueError('Keep the release session file outside all three repository checkouts')
+        self.validate_state_path()
+
+    def validate_state_path(self):
+        if any(self.state_path.resolve().is_relative_to(self.root / name) for name in NAMES):
+            raise ValueError('Keep the release session file outside all three repository checkouts')
         if not self.state_path.parent.is_dir():
             raise ValueError('The release state directory does not exist')
+
+    def version_state_path(self, version):
+        semver(version)
+        return self.root / f'.danceflow-release-{version}.json'
+
+    @staticmethod
+    def read_session(path):
+        try:
+            state = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            raise ValueError(f'Cannot read release session {path}: {type(exc).__name__}; preserve and inspect it') from exc
+        if not isinstance(state, dict) or state.get('schema') != 'danceflow.release-session.v1':
+            raise ValueError(f'Unrecognised release session schema in {path}; preserve and inspect it')
+        if not isinstance(state.get('projects'), dict) or any(
+                not isinstance(item, dict) for item in state['projects'].values()):
+            raise ValueError(f'Invalid project records in release session {path}')
+        return state
+
+    @staticmethod
+    def session_summary(state):
+        versions = ', '.join(f'{name} v{item.get("version", "?")} ({item.get("phase", "?")})'
+                             for name, item in state['projects'].items())
+        return f'workspace={state.get("root", "?")!r}; complete={state.get("complete")!r}; {versions}'
+
+    def check_new_session(self, version):
+        if not self.args.state_file:
+            self.state_path = self.version_state_path(version)
+            self.validate_state_path()
+        if self.legacy_state_path.exists() and self.legacy_state_path != self.state_path:
+            previous = self.read_session(self.legacy_state_path)
+            print(f'Historical session retained: {self.legacy_state_path}: {self.session_summary(previous)}', flush=True)
+            if previous['projects'].get('stemlab', {}).get('version') == version:
+                raise ValueError(f'Legacy session already targets StemLab v{version}; inspect it and resume with '
+                                 f'-StateFile "{self.legacy_state_path}" -Execute -Resume; do not create a second journal')
+        if self.state_path.exists():
+            previous = self.read_session(self.state_path)
+            detail = f'Saved session {self.state_path}: {self.session_summary(previous)}'
+            if self.args.execute:
+                raise ValueError(f'{detail}. Use -StateFile "{self.state_path}" -Execute -Resume '
+                                 'for the same release, or a fresh version for a genuinely new release.')
+            print(f'{detail}. Preview only; execution requires resume or a fresh release version.', flush=True)
+
+    def select_resume_session(self):
+        if not self.args.state_file:
+            if self.args.stemlab_version:
+                if not self.state_path.exists() and self.legacy_state_path.exists():
+                    legacy = self.read_session(self.legacy_state_path)
+                    if legacy['projects'].get('stemlab', {}).get('version') == self.args.stemlab_version:
+                        self.state_path = self.legacy_state_path
+            else:
+                candidates = sorted(p for p in self.root.glob('.danceflow-release-*.json')
+                                    if p != self.legacy_state_path)
+                if self.legacy_state_path.exists():
+                    candidates.append(self.legacy_state_path)
+                if len(candidates) != 1:
+                    choices = '; '.join(p.name for p in candidates) or 'none found'
+                    raise ValueError('Choose the exact release session with -StemLabVersion or -StateFile; '
+                                     f'available sessions: {choices}')
+                self.state_path = candidates[0]
+        self.validate_state_path()
+        state = self.read_session(self.state_path)
+        saved_root = state.get('root')
+        if not isinstance(saved_root, str) or not Path(saved_root).is_absolute() or Path(saved_root).resolve() != self.root:
+            raise ValueError(f'Release session belongs to a different workspace: {self.session_summary(state)}; '
+                             f'current workspace={str(self.root)!r}. Preserve the saved session; use its original '
+                             'workspace or select a genuinely new release version.')
+        requested = {'stemlab': self.args.stemlab_version, 'DanceRudiments': self.args.dancerudiments_version,
+                     'react-timeline-sequence': self.args.timeline_version}
+        for name, version in requested.items():
+            item = state['projects'].get(name, {})
+            if version and version != item.get('version'):
+                raise ValueError(f'{name}: requested v{version}, but saved session targets v{item.get("version")}; '
+                                 'choose the matching release session instead')
+        if self.args.reuse_published_companions and not all(
+                state['projects'].get(name, {}).get('reused') for name in NAMES if name != 'stemlab'):
+            raise ValueError('Saved session does not reuse both companions; resume with its original release policy')
+        self.state = state
+        print(f'Resuming {self.state_path}: {self.session_summary(state)}', flush=True)
 
     def save(self):
         # Saved outside all three repos; contains IDs/versions, never credentials.
@@ -254,6 +342,14 @@ class ReleaseSuite:
         return True
 
     def preflight(self):
+        if self.args.resume:
+            self.select_resume_session()
+        elif self.args.stemlab_version:
+            self.check_new_session(self.args.stemlab_version)
+        elif self.args.execute and self.args.state_file and self.state_path.exists():
+            previous = self.read_session(self.state_path)
+            raise ValueError(f'Saved session {self.state_path}: {self.session_summary(previous)}. '
+                             f'Use -StateFile "{self.state_path}" -Execute -Resume or a fresh release version.')
         for tool in ('git', 'gh', 'node'):
             if not shutil.which(tool):
                 raise ValueError(f'Install {tool} and restart PowerShell before running the release script')
@@ -279,9 +375,6 @@ class ReleaseSuite:
         if pages.get('build_type') != 'workflow' or enabled != 'true':
             raise ValueError('StemLab Pages must use GitHub Actions and STEMLAB_PAGES_ENABLED=true. Configure these intentionally; this script never changes deployment protection/settings.')
         if self.args.resume:
-            self.state = json.loads(self.state_path.read_text(encoding='utf-8'))
-            if self.state.get('schema') != 'danceflow.release-session.v1' or self.state.get('root') != str(self.root):
-                raise ValueError('Release session belongs to a different workspace or schema')
             for name in NAMES:
                 item = self.state['projects'][name]
                 if self.patch(name) and hashlib.sha256(self.patch(name).read_bytes()).hexdigest() != item.get('patch_sha256'):
@@ -296,8 +389,6 @@ class ReleaseSuite:
                 if item.get('reused'):
                     self.verify_publication(name)
             return
-        if self.args.execute and self.state_path.exists():
-            raise ValueError('A saved release session exists. Use -Resume, or select a new -StateFile for a genuinely new release.')
         requested = {'DanceRudiments': self.args.dancerudiments_version,
                      'react-timeline-sequence': self.args.timeline_version, 'stemlab': self.args.stemlab_version}
         for name in NAMES:
@@ -338,12 +429,16 @@ class ReleaseSuite:
             self.state['projects'][name] = {'initial_sha': self.sha(name), 'version': target, 'phase': 'planned',
                                              'patch_sha256': hashlib.sha256(p.read_bytes()).hexdigest() if p else None}
 
+        if not self.args.stemlab_version:
+            self.check_new_session(self.state['projects']['stemlab']['version'])
+
     def plan(self):
         print('\nRelease order (existing GitHub Actions publish the registries):')
         for name in NAMES:
             item = self.state['projects'][name]
             state = 'reusing verified publication' if item.get('reused') else item['phase']
             print(f"  {name}: v{item['version']} [{state}]")
+        print(f'Release session: {self.state_path}', flush=True)
         print('Verify the two companions; then refresh the latest published packages, rebuild, test and release StemLab.')
         print('No force-push, moved tag, credentials change, automatic merge or deployment-protection change.')
         print('The final check requires all five Arcadians pages and HTTP/audio validation, not just a green tag job.\n')
@@ -620,7 +715,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--projects-root', type=Path, default=Path.cwd())
     parser.add_argument('--patch-dir', type=Path)
-    parser.add_argument('--state-file', type=Path)
+    parser.add_argument('--state-file', type=Path, help='explicit journal; defaults to .danceflow-release-<StemLab version>.json')
     parser.add_argument('--dancerudiments-version', default='')
     parser.add_argument('--timeline-version', default='')
     parser.add_argument('--stemlab-version', default='')
