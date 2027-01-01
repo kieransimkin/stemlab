@@ -38,6 +38,21 @@ jobs:
           python -m pytest tests/test_rig_motion_analysis.py tests/test_rig_motion_package.py tests/test_motion_loop_seams.py
           tests/test_rig_world_evidence.py tests/test_motion_alignment.py
 
+  speech-decode:
+    name: Native Whisper decode compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Resolve the actual speech extra without unrelated model dependencies
+        run: |
+          python -c "import sys,tomllib,subprocess; d=tomllib.load(open('pyproject.toml','rb'))['project']['optional-dependencies']['speech']; subprocess.check_call([sys.executable,'-m','pip','install',*d])"
+      - name: Exercise native decoder without model weights
+        run: python scripts/check_whisper_decode.py
+
   release-tools:
     name: Release coordinator and PowerShell syntax
     runs-on: ubuntu-latest

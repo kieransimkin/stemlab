@@ -152,6 +152,13 @@ illustrate the difference; word coverage is not acoustic accuracy.
 Full-audio transcription uses faster-whisper's own decoder and NumPy/file
 writing without importing Torch. Preserve this route and its no-Torch test;
 automatic device selection queries the actual CTranslate2 backend.
+Faster-whisper 1.2.1 requires compatible pre-19 PyAV because its decoder
+passes the removed metadata_errors argument. Keep the speech/lyric/all
+dependency and Docker constraints synchronized; use non-yanked stable
+releases (18.1.1+ on Python 3.11+). Only remove the constraint when an
+official faster-whisper release includes upstream PR #1495 and the real
+model-free decoder probe passes. Do not change the full-audio decoder
+or infer ASR qualification from import/decoder smoke.
 Observed single-word edge punctuation may normalize for lexical comparison;
 never change canonical text/evidence or split a multiword stamp into invented times.
 
