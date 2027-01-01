@@ -59,6 +59,8 @@ PY
 # Import success does not prove that torchaudio can decode an MP3. Exercise
 # TorchCodec + FFmpeg with generated audio before accepting this image.
 python /opt/stemlab/scripts/check_torchaudio_decode.py
+# Exercise actual faster-whisper file decoding before loading any weights.
+python /opt/stemlab/scripts/check_whisper_decode.py
 
 ffmpeg -version | head -n 1
 sonic-annotator --version

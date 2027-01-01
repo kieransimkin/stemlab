@@ -511,6 +511,14 @@ Relevant upstreams:
 
 ## Speech transcription
 
+**Runtime compatibility:** faster-whisper 1.2.1 uses the PyAV
+`metadata_errors` argument removed by PyAV 19 ([upstream fix #1495](https://github.com/SYSTRAN/faster-whisper/pull/1495)).
+The speech, lyric-alignment and all extras constrain PyAV to a compatible
+stable pre-19 release; Python 3.11+ uses the non-yanked 18.1.1 or later 18.x
+line. The container pins 18.1.1. Upgrade this constraint only after the
+upstream fix is in an official release and the native WAV decode smoke test
+passes; no model download is required for that test.
+
 The preferred vocal stem is passed through the Silero VAD implementation bundled with `faster-whisper`. Speech regions are used to create a timeline-preserving `spoken_word.wav` (non-speech is zeroed rather than concatenated), then Whisper is run with word timestamps. Outputs include `whisper.json`, `speech_regions.json`, `transcript.txt`, `transcript.srt`, and `words.tsv`.
 
 For singing, compare `--whisper-vad-mode full` when the speech mask removes
